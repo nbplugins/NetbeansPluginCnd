@@ -142,11 +142,6 @@
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.dlight.kit</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>org.netbeans.modules</groupId>
             <artifactId>org-netbeans-modules-ide-kit</artifactId>
         </dependency>
     </dependencies>
