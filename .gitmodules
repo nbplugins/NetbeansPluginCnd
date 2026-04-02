@@ -1,0 +1,4 @@
+[submodule "submodules/NetbeansCnd"]
+	path = submodules/NetbeansCnd
+	url = https://github.com/apache/netbeans.git
+	branch = cnd
