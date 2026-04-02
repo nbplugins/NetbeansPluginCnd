@@ -17,7 +17,6 @@
     <description>NetBeans C/C++ Development plugin Make Project UI</description>
 
     <properties>
-        <module.name>org.netbeans.modules.cnd.makeproject.ui</module.name>
     </properties>
 
     <dependencies>
@@ -94,13 +93,9 @@
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.dlight.libs.common</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.dlight.nativeexecution</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-dlight-nativeexecution</artifactId>
+            <version>${netbeans.version}</version>
+            
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
@@ -109,12 +104,8 @@
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.dlight.terminal</artifactId>
+            <artifactId>org-netbeans-modules-dlight-terminal</artifactId>
             <version>1.0.0-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org-netbeans-modules-editor-indent</artifactId>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
@@ -128,20 +119,8 @@
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org-netbeans-modules-options-api</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org-netbeans-modules-parsing-api</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.netbeans.modules</groupId>
             <artifactId>org.netbeans.modules.parsing.indexing</artifactId>
             <version>1.0.0-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org-netbeans-modules-projectapi</artifactId>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
@@ -157,6 +136,22 @@
             <groupId>org.netbeans.modules</groupId>
             <artifactId>org.netbeans.modules.queries</artifactId>
             <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.modules</groupId>
+            <artifactId>org-netbeans-modules-editor-indent</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.modules</groupId>
+            <artifactId>org-netbeans-modules-options-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.modules</groupId>
+            <artifactId>org-netbeans-modules-parsing-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.modules</groupId>
+            <artifactId>org-netbeans-modules-projectapi</artifactId>
         </dependency>
         <dependency>
             <groupId>org.netbeans.api</groupId>

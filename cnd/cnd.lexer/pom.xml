@@ -17,7 +17,6 @@
     <description>NetBeans C/C++ Development plugin Lexer</description>
 
     <properties>
-        <module.name>org.netbeans.modules.cnd.lexer</module.name>
     </properties>
 
     <dependencies>
@@ -28,8 +27,8 @@
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.lexer</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-lexer</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.api</groupId>

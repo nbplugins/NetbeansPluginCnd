@@ -74,40 +74,6 @@
         <module>NetbeansOldInternals/dlight.libs.common</module>
         <module>NetbeansOldInternals/dlight.remote</module>
         <module>NetbeansOldInternals/dlight.remote.ui</module>
-        <module>NetbeansOldInternals/extexecution</module>
-        <module>NetbeansOldInternals/extexecution.base</module>
-        <module>NetbeansOldInternals/terminal</module>
-        <module>NetbeansOldInternals/dlight.nativeexecution</module>
-        <module>NetbeansOldInternals/dlight.terminal</module>
-        <module>NetbeansOldInternals/csl.api</module>
-        <module>NetbeansOldInternals/csl.types</module>
-        <module>NetbeansOldInternals/options.editor</module>
-        <module>NetbeansOldInternals/parsing.indexing</module>
-        <module>NetbeansOldInternals/lexer</module>
-        <module>NetbeansOldInternals/editor</module>
-        <module>NetbeansOldInternals/editor.settings</module>
-        <module>NetbeansOldInternals/terminal.nb</module>
-        <module>NetbeansOldInternals/autoupdate.services</module>
-        <module>NetbeansOldInternals/autoupdate.ui</module>
-        <module>NetbeansOldInternals/favorites</module>
-        <module>NetbeansOldInternals/javahelp</module>
-        <module>NetbeansOldInternals/jumpto</module>
-        <module>NetbeansOldInternals/lsp.client</module>
-        <module>NetbeansOldInternals/projectuiapi</module>
-        <module>NetbeansOldInternals/projectuiapi.base</module>
-        <module>NetbeansOldInternals/queries</module>
-        <module>NetbeansOldInternals/core.ide</module>
-        <module>NetbeansOldInternals/json_simple</module>
-        <module>NetbeansOldInternals/terminalemulator</module>
-        <module>NetbeansOldInternals/api.annotations.lookup</module>
-        <module>NetbeansOldInternals/api.debugger</module>
-        <module>NetbeansOldInternals/api.io</module>
-        <module>NetbeansOldInternals/api.java.classpath</module>
-        <module>NetbeansOldInternals/api.search</module>
-        <module>NetbeansOldInternals/api.templates</module>
-        <module>NetbeansOldInternals/swing.outline</module>
-        <module>NetbeansOldInternals/projectapi</module>
-        <module>NetbeansOldInternals/options.api</module>
     </modules>
 
     <properties>

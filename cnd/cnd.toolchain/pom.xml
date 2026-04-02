@@ -17,7 +17,6 @@
     <description>NetBeans C/C++ Development plugin Toolchain</description>
 
     <properties>
-        <module.name>org.netbeans.modules.cnd.toolchain</module.name>
     </properties>
 
     <dependencies>
@@ -51,8 +50,9 @@
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.dlight.nativeexecution</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-dlight-nativeexecution</artifactId>
+            <version>${netbeans.version}</version>
+            
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>

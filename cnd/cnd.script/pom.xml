@@ -17,7 +17,6 @@
     <description>NetBeans C/C++ Development plugin Script</description>
 
     <properties>
-        <module.name>org.netbeans.modules.cnd.script</module.name>
     </properties>
 
     <dependencies>
@@ -47,63 +46,63 @@
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.csl.api</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-csl-api</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.csl.types</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-csl-types</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.editor</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-editor</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.editor.document</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-editor-document</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.editor.indent</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-editor-indent</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.editor.lib</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-editor-lib</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.editor.lib2</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-editor-lib2</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.editor.mimelookup</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-editor-mimelookup</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.editor.settings</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-editor-settings</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.lexer</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-lexer</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.parsing.api</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-parsing-api</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.queries</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-queries</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.api</groupId>

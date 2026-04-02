@@ -17,7 +17,6 @@
     <description>NetBeans C/C++ Development plugin Dwarfdump</description>
 
     <properties>
-        <module.name>org.netbeans.modules.cnd.dwarfdump</module.name>
     </properties>
 
     <dependencies>

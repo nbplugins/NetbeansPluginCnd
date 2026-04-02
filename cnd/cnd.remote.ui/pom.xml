@@ -17,7 +17,6 @@
     <description>NetBeans C/C++ Development plugin Remote UI</description>
 
     <properties>
-        <module.name>org.netbeans.modules.cnd.remote.ui</module.name>
     </properties>
 
     <dependencies>
@@ -31,8 +30,8 @@
         </dependency>
         <dependency>
             <groupId>org.netbeans.core</groupId>
-            <artifactId>org.netbeans.modules.core.ide</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-core-ide</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
@@ -76,27 +75,13 @@
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.dlight.libs.common</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-dlight-nativeexecution</artifactId>
+            <version>${netbeans.version}</version>
+            
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.dlight.nativeexecution</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.dlight.remote</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.dlight.remote.ui</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.dlight.terminal</artifactId>
+            <artifactId>org-netbeans-modules-dlight-terminal</artifactId>
             <version>1.0.0-SNAPSHOT</version>
         </dependency>
         <dependency>

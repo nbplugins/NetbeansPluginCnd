@@ -17,7 +17,6 @@
     <description>NetBeans C/C++ Development plugin API Project</description>
 
     <properties>
-        <module.name>org.netbeans.modules.cnd.api.project</module.name>
     </properties>
 
     <dependencies>

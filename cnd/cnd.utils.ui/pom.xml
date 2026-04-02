@@ -17,7 +17,6 @@
     <description>NetBeans C/C++ Development plugin Utils UI</description>
 
     <properties>
-        <module.name>org.netbeans.modules.cnd.utils.ui</module.name>
     </properties>
 
     <dependencies>
