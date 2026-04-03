@@ -296,9 +296,9 @@
         <pluginManagement>
             <plugins>
 <plugin>
-                <groupId>org.apache.netbeans.utilities</groupId>
+                <groupId>org.codehaus.mojo</groupId>
                 <artifactId>nbm-maven-plugin</artifactId>
-                <version>4.8</version>
+                <version>4.1</version>
                 <configuration>
                     <nbmGenerateClusterFile>true</nbmGenerateClusterFile>
                     <validateManifest>false</validateManifest>

@@ -68,7 +68,7 @@
                 <artifactId>maven-jar-plugin</artifactId>
                 <configuration>
                     <archive>
-                        <manifestFile>${project.build.outputDirectory}/META-INF/MANIFEST.MF</manifestFile>
+                        <manifestFile>${project.basedir}/src/main/java/META-INF/MANIFEST.MF</manifestFile>
                     </archive>
                 </configuration>
             </plugin>
@@ -78,6 +78,10 @@
                 <extensions>true</extensions>
                 <configuration>
                     <moduleName>org.netbeans.modules.cnd.utils</moduleName>
+                    <validateManifest>false</validateManifest>
+                    <extraDependencies>
+                        <extraDependency>org.netbeans.modules:dlight.libs.common</extraDependency>
+                    </extraDependencies>
                 </configuration>
             </plugin>
         </plugins>
