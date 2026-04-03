@@ -146,9 +146,10 @@
             <artifactId>org-netbeans-modules-options-api</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.netbeans.modules</groupId>
+            <groupId>org.netbeans.api</groupId>
             <artifactId>org-netbeans-modules-parsing-api</artifactId>
-        </dependency>
+        <version>\${netbeans.version}</version>
+</dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
             <artifactId>org-netbeans-modules-project</artifactId>
