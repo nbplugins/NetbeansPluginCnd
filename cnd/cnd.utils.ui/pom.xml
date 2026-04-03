@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>org.netbeans.modules.cnd.utils.ui</artifactId>
-    <packaging>nbm</packaging>
+    <packaging>jar</packaging>
 
     <name>CND - Utils UI</name>
     <description>NetBeans C/C++ Development plugin Utils UI</description>
@@ -70,31 +70,11 @@
                 <includes>
                     <include>**/*.properties</include>
                     <include>**/layer.xml</include>
-                    <include>**/MANIFEST.MF</include>
                 </includes>
                 <excludes>
                     <exclude>**/*.java</exclude>
                 </excludes>
             </resource>
         </resources>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-jar-plugin</artifactId>
-                <configuration>
-                    <archive>
-                        <manifestFile>${project.build.outputDirectory}/META-INF/MANIFEST.MF</manifestFile>
-                    </archive>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.netbeans.utilities</groupId>
-                <artifactId>nbm-maven-plugin</artifactId>
-                <extensions>true</extensions>
-                <configuration>
-                    <moduleName>org.netbeans.modules.cnd.utils.ui</moduleName>
-                </configuration>
-            </plugin>
-        </plugins>
     </build>
 </project>

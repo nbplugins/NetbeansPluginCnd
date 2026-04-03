@@ -10,6 +10,10 @@ public interface FileSystemProvider {
         return java.util.Optional.of(new ExecutionEnvironment());
     }
 
+    static ExecutionEnvironment getExecutionEnvironmentDirect(FileObject fo) {
+        return new ExecutionEnvironment();
+    }
+
     static ExecutionEnvironment getExecutionEnvironment(FileSystem fs) {
         return new ExecutionEnvironment();
     }

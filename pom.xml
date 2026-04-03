@@ -317,6 +317,7 @@
                 <configuration>
                     <nbmGenerateClusterFile>true</nbmGenerateClusterFile>
                     <validateManifest>false</validateManifest>
+                    <validateManifest>false</validateManifest>
                 </configuration>
             </plugin>
                 <plugin>

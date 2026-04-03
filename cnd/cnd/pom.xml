@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>org.netbeans.modules.cnd</artifactId>
-    <packaging>nbm</packaging>
+    <packaging>jar</packaging>
 
     <name>CND - Core</name>
     <description>NetBeans C/C++ Development plugin core module</description>
@@ -22,7 +22,7 @@
     <dependencies>
         <dependency>
             <groupId>org.netbeans.api</groupId>
-            <artifactId>org-netbeans-api-annotations-lookup</artifactId>
+            <artifactId>org-netbeans-api-annotations-common</artifactId>
         </dependency>
         <dependency>
             <groupId>org.netbeans.api</groupId>

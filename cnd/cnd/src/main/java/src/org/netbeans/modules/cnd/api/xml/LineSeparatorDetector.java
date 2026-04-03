@@ -47,7 +47,7 @@ public final class LineSeparatorDetector {
     private String defaultSeparator = System.getProperty("line.separator"); // NOI18N
 
     public LineSeparatorDetector(FileObject fo, FileObject projectDir) {
-        ExecutionEnvironment executionEnvironment = FileSystemProvider.getExecutionEnvironment(projectDir);
+        ExecutionEnvironment executionEnvironment = FileSystemProvider.getExecutionEnvironmentDirect(projectDir);
         if (executionEnvironment.isRemote()) {
             defaultSeparator = "\n";// NOI18N
         }

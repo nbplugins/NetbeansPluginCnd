@@ -81,6 +81,7 @@
                     <validateManifest>false</validateManifest>
                     <extraDependencies>
                         <extraDependency>org.netbeans.modules:dlight.libs.common</extraDependency>
+                        <extraDependency>org.netbeans.api:org-openide-progress</extraDependency>
                     </extraDependencies>
                 </configuration>
             </plugin>
