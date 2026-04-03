@@ -57,8 +57,8 @@ public class RemoteFileChooserUtil {
 
 
         // TODO support useParent or rework it
-        final FileChooserBuilder fileChooserBuilder = new FileChooserBuilder(execEnv).setPreferences(NbPreferences.forModule(RemoteFileChooserUtil.class));
-        JFileChooserEx fileChooser = fileChooserBuilder.createFileChooser(initialPath);
+        final FileChooserBuilder fileChooserBuilder = new FileChooserBuilder(titleText).setPreferences(NbPreferences.forModule(RemoteFileChooserUtil.class));
+        JFileChooser fileChooser = fileChooserBuilder.createFileChooser();
         fileChooser.setApproveButtonText(buttonText);
         fileChooser.setDialogTitle(titleText);
         fileChooser.setFileSelectionMode(mode);
@@ -89,8 +89,8 @@ public class RemoteFileChooserUtil {
 
 
         // TODO support useParent or rework it
-        final FileChooserBuilder fileChooserBuilder = new FileChooserBuilder(execEnv).setPreferences(NbPreferences.forModule(RemoteFileChooserUtil.class));
-        JFileChooserEx fileChooser = fileChooserBuilder.createFileChooser(initialPath);
+        final FileChooserBuilder fileChooserBuilder = new FileChooserBuilder(titleText);
+        JFileChooser fileChooser = fileChooserBuilder.createFileChooser();
         fileChooser.setApproveButtonText(buttonText);
         fileChooser.setDialogTitle(titleText);
         fileChooser.setFileSelectionMode(mode);
@@ -116,7 +116,7 @@ public class RemoteFileChooserUtil {
 //                fileChooser.setCurrentDirectory(new File(initialPath));
 //            }
 //        } else {
-            fileChooser = (JFileChooserEx) createFileChooser(execEnv,
+            fileChooser = createFileChooser(execEnv,
                           titleText, buttonText, JFileChooser.DIRECTORIES_ONLY, null, initialPath, true);
             fileChooser.setFileView(new ProjectSelectionFileView(fileChooser));
         //}
