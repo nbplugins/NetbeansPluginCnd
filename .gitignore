@@ -1,0 +1,14 @@
+
+# Maven build output
+target/
+
+# NetBeans build output
+**/nbm/
+*.nbm
+
+# IDE files
+.idea/
+*.iml
+.project
+.classpath
+.settings/

@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><module codename="org.netbeans.modules.dlight.libs.common">
-    <module_version install_time="1775160080032" last="true" origin="installer" specification_version="0">
-        <file crc="530976546" name="config/Modules/org-netbeans-modules-dlight-libs-common.xml"/>
-        <file crc="2940820433" name="modules/org-netbeans-modules-org-netbeans-modules-dlight-libs-common.jar"/>
-    </module_version>
-</module>

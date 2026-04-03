@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><module codename="org.netbeans.modules.dlight.remote">
-    <module_version install_time="1775161579078" last="true" origin="installer" specification_version="0">
-        <file crc="2440143919" name="config/Modules/org-netbeans-modules-dlight-remote.xml"/>
-        <file crc="3192338064" name="modules/org-netbeans-modules-org-netbeans-modules-dlight-remote-stub.jar"/>
-    </module_version>
-</module>
