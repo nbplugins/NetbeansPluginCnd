@@ -33,4 +33,8 @@ public class ExecutionEnvironment {
     public String getHost() {
         return host;
     }
+
+    public ExecutionEnvironment getExecutionEnvironment() {
+        return this;
+    }
 }

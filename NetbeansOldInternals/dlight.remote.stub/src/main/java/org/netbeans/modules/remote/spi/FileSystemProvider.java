@@ -2,12 +2,18 @@ package org.netbeans.modules.remote.spi;
 
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileSystem;
+import org.openide.filesystems.FileChangeListener;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
+import java.util.Optional;
 
 public interface FileSystemProvider {
 
-    static java.util.Optional<ExecutionEnvironment> getExecutionEnvironment(FileObject fo) {
-        return java.util.Optional.of(new ExecutionEnvironment());
+    static Optional<ExecutionEnvironment> getExecutionEnvironmentOptional(FileObject fo) {
+        return Optional.of(new ExecutionEnvironment());
+    }
+
+    static ExecutionEnvironment getExecutionEnvironment(FileObject fo) {
+        return new ExecutionEnvironment();
     }
 
     static ExecutionEnvironment getExecutionEnvironmentDirect(FileObject fo) {
@@ -41,6 +47,10 @@ public interface FileSystemProvider {
         return false;
     }
 
+    static boolean isAbsolute(String path) {
+        return path != null && (path.startsWith("/") || path.matches("^[a-zA-Z]:\\\\.*"));
+    }
+
     static FileObject getCanonicalFileObject(FileObject fo) {
         try {
             return fo != null ? fo.getCanonicalFileObject() : null;
@@ -69,6 +79,51 @@ public interface FileSystemProvider {
         return false;
     }
 
+    static void suspendWritesUpload(FileObject fo) throws java.lang.InterruptedException {
+    }
+
+    static void resumeWritesUpload(FileObject fo) throws java.lang.InterruptedException {
+    }
+
+    static void addFileChangeListener(FileChangeListener listener, FileSystem fs, String path) {
+    }
+
+    static void addRecursiveListener(Object folder, FileSystem fs, String path, java.io.FileFilter filter, java.util.concurrent.Callable<Boolean> callable) {
+    }
+
+    static char getFileSeparatorChar(FileSystem fs) {
+        return '/';
+    }
+
+    static char getFileSeparatorChar(ExecutionEnvironment env) {
+        return '/';
+    }
+
+    static void scheduleRefresh(FileObject fo) {
+    }
+
+    static boolean isLink(FileObject fo) {
+        return false;
+    }
+
+    static String resolveLink(FileObject fo) {
+        return null;
+    }
+
+    static void removeRecursiveListener(Object folder, FileSystem fs, String path) {
+    }
+
+    static String getCanonicalPath(FileSystem fs, String path) throws java.io.IOException {
+        return path;
+    }
+
+    static String getCanonicalPath(ExecutionEnvironment env, String path) throws java.io.IOException {
+        return path;
+    }
+
+    static void warmup(WarmupMode mode, ExecutionEnvironment env, java.util.List<String> paths, Object callback) throws java.io.IOException, InterruptedException {
+    }
+
     interface FileSystemProblemListener {
         void onError(String path, Throwable error);
     }
@@ -76,6 +131,8 @@ public interface FileSystemProvider {
     enum WarmupMode {
         NONE,
         LAZY,
-        EAGER
+        EAGER,
+        RECURSIVE_LS,
+        FILES_CONTENT
     }
 }

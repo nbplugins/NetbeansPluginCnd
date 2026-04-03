@@ -10,7 +10,7 @@
         <relativePath>../../pom.xml</relativePath>
     </parent>
 
-    <artifactId>cnd-utils</artifactId>
+    <artifactId>org.netbeans.modules.cnd.utils</artifactId>
     <packaging>nbm</packaging>
 
     <name>CND - Utils</name>

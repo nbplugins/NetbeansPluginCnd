@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>org.netbeans.modules.dlight.remote.stub</artifactId>
-    <packaging>nbm</packaging>
+    <packaging>jar</packaging>
 
     <name>NetBeans DLight Remote Stub</name>
 
@@ -59,14 +59,6 @@
                             <OpenIDE-Module-Specification-Version>1.0</OpenIDE-Module-Specification-Version>
                         </manifestEntries>
                     </archive>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.netbeans.utilities</groupId>
-                <artifactId>nbm-maven-plugin</artifactId>
-                <extensions>true</extensions>
-                <configuration>
-                    <moduleName>org.netbeans.modules.dlight.remote</moduleName>
                 </configuration>
             </plugin>
         </plugins>
