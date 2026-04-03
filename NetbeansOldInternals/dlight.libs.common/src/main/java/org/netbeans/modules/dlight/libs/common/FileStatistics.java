@@ -30,7 +30,6 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 import org.openide.filesystems.FileSystem;
-import org.openide.modules.OnStop;
 
 /**
  *
@@ -192,7 +191,7 @@ public class FileStatistics {
         out.flush();
     }
     
-    @OnStop
+    // @OnStop - removed, interface doesn't exist in NetBeans 23+
     public static class Reporter implements Runnable {
         @Override
         public void run() {

@@ -70,10 +70,8 @@
         <module>cnd/cnd.ui</module>
         <module>cnd/cnd.utils</module>
         <module>cnd/cnd.utils.ui</module>
-        <module>NetbeansOldInternals/dlight.kit</module>
         <module>NetbeansOldInternals/dlight.libs.common</module>
-        <module>NetbeansOldInternals/dlight.remote</module>
-        <module>NetbeansOldInternals/dlight.remote.ui</module>
+        <module>NetbeansOldInternals/dlight.remote.stub</module>
     </modules>
 
     <properties>
