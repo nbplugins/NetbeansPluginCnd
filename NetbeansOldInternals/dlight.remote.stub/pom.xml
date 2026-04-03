@@ -25,6 +25,11 @@
             <groupId>org.netbeans.api</groupId>
             <artifactId>org-openide-filesystems</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.netbeans.modules</groupId>
+            <artifactId>org-netbeans-modules-project</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -50,6 +55,8 @@
                         <manifestEntries>
                             <Manifest-Version>1.0</Manifest-Version>
                             <OpenIDE-Module>org.netbeans.modules.dlight.remote</OpenIDE-Module>
+                            <OpenIDE-Module-Name>org.netbeans.modules.dlight.remote</OpenIDE-Module-Name>
+                            <OpenIDE-Module-Specification-Version>1.0</OpenIDE-Module-Specification-Version>
                         </manifestEntries>
                     </archive>
                 </configuration>

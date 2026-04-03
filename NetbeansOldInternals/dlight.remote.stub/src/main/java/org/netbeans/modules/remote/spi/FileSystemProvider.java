@@ -2,19 +2,15 @@ package org.netbeans.modules.remote.spi;
 
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileSystem;
-import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 
-/**
- * Stub implementation of FileSystemProvider for local file system only.
- */
 public interface FileSystemProvider {
 
-    static java.util.Optional<ExecutionEnvironment> getExecutionEnvironment(FileObject fo) {
-        return new ExecutionEnvironment();
+    static java.util.Optional<org.netbeans.modules.nativeexecution.api.ExecutionEnvironment> getExecutionEnvironment(FileObject fo) {
+        return java.util.Optional.of(new org.netbeans.modules.nativeexecution.api.ExecutionEnvironment());
     }
 
-    static ExecutionEnvironment getExecutionEnvironment(FileSystem fs) {
-        return new ExecutionEnvironment();
+    static org.netbeans.modules.nativeexecution.api.ExecutionEnvironment getExecutionEnvironment(FileSystem fs) {
+        return new org.netbeans.modules.nativeexecution.api.ExecutionEnvironment();
     }
 
     static FileSystem getFileSystem(Object env) {
@@ -22,7 +18,7 @@ public interface FileSystemProvider {
     }
 
     static FileObject getFileObject(FileObject baseFileObject, String relativeOrAbsolutePath) {
-        return new org.netbeans.modules.remote.support.LocalFileSystemProvider().getFileObject(baseFileObject, relativeOrAbsolutePath);
+        return null;
     }
 
     static FileSystem getFileSystemForHost(Object host) {
@@ -34,23 +30,23 @@ public interface FileSystemProvider {
     }
 
     static FileObject getCanonicalFileObject(FileObject fo) {
-        return fo;
+        try {
+            return fo != null ? fo.getCanonicalFileObject() : null;
+        } catch (java.io.IOException e) {
+            return fo;
+        }
     }
 
     static FileSystem getFileSystem(FileObject fo) {
-        return fo != null ? fo.getFileSystem() : null;
+        try {
+            return fo != null ? fo.getFileSystem() : null;
+        } catch (org.openide.filesystems.FileStateInvalidException e) {
+            return null;
+        }
     }
 
     static String normalizeAbsolutePath(String absPath, Object host) {
         return absPath;
-    }
-
-    static Object getExecutionEnvironment(FileObject fo) {
-        return null;
-    }
-
-    static Object getExecutionEnvironment(FileSystem fs) {
-        return null;
     }
 
     static boolean isLocal(Object env) {

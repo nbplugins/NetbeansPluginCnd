@@ -42,6 +42,9 @@
                         <manifestEntries>
                             <Manifest-Version>1.0</Manifest-Version>
                             <OpenIDE-Module>org.netbeans.api.project</OpenIDE-Module>
+                            <OpenIDE-Module-Name>org.netbeans.api.project</OpenIDE-Module-Name>
+                            <OpenIDE-Module-Specification-Version>1.0</OpenIDE-Module-Specification-Version>
+                            <OpenIDE-Module-Public-Packages>org.netbeans.api.project.*,org.netbeans.modules.nativeexecution.api.*</OpenIDE-Module-Public-Packages>
                         </manifestEntries>
                     </archive>
                 </configuration>

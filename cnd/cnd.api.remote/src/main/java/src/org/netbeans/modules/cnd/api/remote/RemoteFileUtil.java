@@ -186,7 +186,8 @@ public class RemoteFileUtil {
 
     public static String getCanonicalPath(FileObject fo) throws IOException {
         //XXX:fullRemote
-        if (FileSystemProvider.getExecutionEnvironment(fo).isLocal()) {
+        var env = FileSystemProvider.getExecutionEnvironment(fo);
+        if (env.isPresent() && env.get().isLocal()) {
             File file = FileUtil.toFile(fo);
             return (file == null) ? fo.getPath() : file.getCanonicalPath();
         } else {
