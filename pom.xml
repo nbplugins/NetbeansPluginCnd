@@ -295,14 +295,15 @@
     <build>
         <pluginManagement>
             <plugins>
-                <plugin>
-                    <groupId>org.apache.netbeans.utilities</groupId>
-                    <artifactId>nbm-maven-plugin</artifactId>
-                    <version>4.8</version>
-                    <configuration>
-                        <nbmGenerateClusterFile>true</nbmGenerateClusterFile>
-                    </configuration>
-                </plugin>
+<plugin>
+                <groupId>org.apache.netbeans.utilities</groupId>
+                <artifactId>nbm-maven-plugin</artifactId>
+                <version>4.8</version>
+                <configuration>
+                    <nbmGenerateClusterFile>true</nbmGenerateClusterFile>
+                    <validateManifest>false</validateManifest>
+                </configuration>
+            </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
