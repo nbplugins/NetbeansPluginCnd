@@ -1,5 +1,4 @@
 <factorypath>
-    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-progress/RELEASE230/org-netbeans-api-progress-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-dlight-nativeexecution/RELEASE230/org-netbeans-modules-dlight-nativeexecution-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/external/com-jcraft-jsch/RELEASE230/com-jcraft-jsch-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/external/com-jcraft-jzlib/RELEASE230/com-jcraft-jzlib-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
@@ -12,6 +11,7 @@
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-annotations-common/RELEASE230/org-netbeans-api-annotations-common-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-io/RELEASE230/org-netbeans-api-io-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-intent/RELEASE230/org-netbeans-api-intent-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-progress/RELEASE230/org-netbeans-api-progress-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-libs-jna/RELEASE230/org-netbeans-libs-jna-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-extexecution/RELEASE230/org-netbeans-modules-extexecution-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
@@ -23,6 +23,8 @@
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-editor-mimelookup/RELEASE230/org-netbeans-modules-editor-mimelookup-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-io/RELEASE230/org-openide-io-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-modules/RELEASE230/org-openide-modules-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org.netbeans.modules.dlight.remote.stub/1.0.0-SNAPSHOT/org.netbeans.modules.dlight.remote.stub-1.0.0-SNAPSHOT.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-project/1.0.0-SNAPSHOT/org-netbeans-modules-project-1.0.0-SNAPSHOT.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-filesystems/RELEASE230/org-openide-filesystems-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-util/RELEASE230/org-openide-util-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-util-lookup/RELEASE230/org-openide-util-lookup-RELEASE230.jar" enabled="true" runInBatchMode="false"/>

@@ -1,31 +1,14 @@
 /*
- * Licensed to the Apache Software Foundation (ASF) under one
- * or more contributor license agreements.  See the NOTICE file
- * distributed with this work for additional information
- * regarding copyright ownership.  The ASF licenses this file
- * to you under the Apache License, Version 2.0 (the
- * "License"); you may not use this file except in compliance
- * with the License.  You may obtain a copy of the License at
- *
- *   http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing,
- * software distributed under the License is distributed on an
- * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
- * KIND, either express or implied.  See the License for the
- * specific language governing permissions and limitations
- * under the License.
+ * Stub implementation providing local file system only.
  */
 package org.netbeans.modules.remote.support;
 
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileSystem;
 import org.openide.filesystems.FileUtil;
+import org.openide.filesystems.FileStateInvalidException;
 import java.io.File;
 
-/**
- * Stub implementation providing local file system only.
- */
 public class LocalFileSystemProvider implements org.netbeans.modules.remote.spi.FileSystemProvider {
 
     @Override
@@ -62,7 +45,38 @@ public class LocalFileSystemProvider implements org.netbeans.modules.remote.spi.
     }
 
     @Override
+    public FileObject getFileObject(FileObject baseFileObject, String relativeOrAbsolutePath) {
+        return getFileObject(relativeOrAbsolutePath);
+    }
+
+    @Override
     public boolean isRemote(String path) {
-        return false; // Always local in this stub
+        return false;
+    }
+
+    @Override
+    public FileObject getCanonicalFileObject(FileObject fo) {
+        return fo;
+    }
+
+    @Override
+    public FileSystem getFileSystem(FileObject fo) {
+        return fo != null ? fo.getFileSystem() : null;
+    }
+
+    @Override
+    public String normalizeAbsolutePath(String absPath) {
+        if (absPath == null) return null;
+        return new File(absPath).getAbsolutePath();
+    }
+
+    @Override
+    public String normalizeAbsolutePath(String absPath, Object host) {
+        return normalizeAbsolutePath(absPath);
+    }
+
+    @Override
+    public FileSystem getFileSystemForHost(Object host) {
+        return null;
     }
 }
