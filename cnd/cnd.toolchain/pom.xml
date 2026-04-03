@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>org.netbeans.modules.cnd.toolchain</artifactId>
-    <packaging>nbm</packaging>
+    <packaging>jar</packaging>
 
     <name>CND - Toolchain</name>
     <description>NetBeans C/C++ Development plugin Toolchain</description>
@@ -64,9 +64,8 @@
             <artifactId>org-netbeans-modules-extexecution</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org-netbeans-modules-project</artifactId>
-            <version>${project.version}</version>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-netbeans-modules-projectapi</artifactId>
         </dependency>
         <dependency>
             <groupId>org.netbeans.api</groupId>
@@ -102,6 +101,7 @@
                 <extensions>true</extensions>
                 <configuration>
                     <moduleName>org.netbeans.modules.cnd.toolchain</moduleName>
+                    <validateManifest>false</validateManifest>
                 </configuration>
             </plugin>
         </plugins>

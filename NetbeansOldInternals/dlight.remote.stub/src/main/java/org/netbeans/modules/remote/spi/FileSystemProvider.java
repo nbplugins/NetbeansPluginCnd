@@ -2,18 +2,26 @@ package org.netbeans.modules.remote.spi;
 
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileSystem;
+import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 
 public interface FileSystemProvider {
 
-    static java.util.Optional<org.netbeans.modules.nativeexecution.api.ExecutionEnvironment> getExecutionEnvironment(FileObject fo) {
-        return java.util.Optional.of(new org.netbeans.modules.nativeexecution.api.ExecutionEnvironment());
+    static java.util.Optional<ExecutionEnvironment> getExecutionEnvironment(FileObject fo) {
+        return java.util.Optional.of(new ExecutionEnvironment());
     }
 
-    static org.netbeans.modules.nativeexecution.api.ExecutionEnvironment getExecutionEnvironment(FileSystem fs) {
-        return new org.netbeans.modules.nativeexecution.api.ExecutionEnvironment();
+    static ExecutionEnvironment getExecutionEnvironment(FileSystem fs) {
+        return new ExecutionEnvironment();
     }
 
     static FileSystem getFileSystem(Object env) {
+        return null;
+    }
+
+    static FileObject getFileObject(Object env, String path) {
+        if (env instanceof FileObject) {
+            return getFileObject((FileObject) env, path);
+        }
         return null;
     }
 
