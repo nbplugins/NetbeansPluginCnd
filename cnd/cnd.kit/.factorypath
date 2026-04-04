@@ -1,5 +1,7 @@
 <factorypath>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-annotations-common/RELEASE230/org-netbeans-api-annotations-common-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-progress/RELEASE230/org-netbeans-api-progress-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-template/RELEASE230/org-netbeans-modules-template-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-dlight-nativeexecution/RELEASE230/org-netbeans-modules-dlight-nativeexecution-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/external/com-jcraft-jsch/RELEASE230/com-jcraft-jsch-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/external/com-jcraft-jzlib/RELEASE230/com-jcraft-jzlib-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
@@ -9,12 +11,11 @@
     <factorypathentry kind="VARJAR" id="M2_REPO/com/kohlschutter/junixsocket/junixsocket-common/2.5.1/junixsocket-common-2.5.1.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-libs-jna-platform/RELEASE230/org-netbeans-libs-jna-platform-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar" enabled="true" runInBatchMode="false"/>
-    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-annotations-common/RELEASE230/org-netbeans-api-annotations-common-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-libs-jna/RELEASE230/org-netbeans-libs-jna-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar" enabled="true" runInBatchMode="false"/>
-    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-extexecution/RELEASE230/org-netbeans-modules-extexecution-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
-    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-extexecution-base/RELEASE230/org-netbeans-modules-extexecution-base-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-keyring/RELEASE230/org-netbeans-modules-keyring-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-extexecution/RELEASE230/org-netbeans-modules-extexecution-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-queries/RELEASE230/org-netbeans-modules-queries-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-filesystems/RELEASE230/org-openide-filesystems-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-util/RELEASE230/org-openide-util-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-util-lookup/RELEASE230/org-openide-util-lookup-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
@@ -22,7 +23,6 @@
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-dialogs/RELEASE230/org-openide-dialogs-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-progress-nb/RELEASE230/org-netbeans-api-progress-nb-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-debugger/RELEASE230/org-netbeans-api-debugger-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
-    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-projectapi/RELEASE230/org-netbeans-modules-projectapi-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-options-editor/RELEASE230/org-netbeans-modules-options-editor-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-editor/RELEASE230/org-netbeans-modules-editor-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-editor-document/RELEASE230/org-netbeans-modules-editor-document-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
@@ -30,7 +30,6 @@
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-editor-lib2/RELEASE230/org-netbeans-modules-editor-lib2-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-editor-mimelookup/RELEASE230/org-netbeans-modules-editor-mimelookup-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-editor-settings/RELEASE230/org-netbeans-modules-editor-settings-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
-    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-lexer/RELEASE230/org-netbeans-modules-lexer-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-options-api/RELEASE230/org-netbeans-modules-options-api-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-core-startup/RELEASE230/org-netbeans-core-startup-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-libs-asm/RELEASE230/org-netbeans-libs-asm-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
@@ -38,6 +37,7 @@
     <factorypathentry kind="VARJAR" id="M2_REPO/org/ow2/asm/asm-tree/9.7/asm-tree-9.7.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/ow2/asm/asm-commons/9.7/asm-commons-9.7.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-options-keymap/RELEASE230/org-netbeans-modules-options-keymap-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-projectuiapi-base/RELEASE230/org-netbeans-modules-projectuiapi-base-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-terminal/RELEASE230/org-netbeans-modules-terminal-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-terminal-nb/RELEASE230/org-netbeans-modules-terminal-nb-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-lib-terminalemulator/RELEASE230/org-netbeans-lib-terminalemulator-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
@@ -51,17 +51,26 @@
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-loaders/RELEASE230/org-openide-loaders-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-scripting/RELEASE230/org-netbeans-api-scripting-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-templates/RELEASE230/org-netbeans-api-templates-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
-    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-queries/RELEASE230/org-netbeans-modules-queries-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-filesystems-nb/RELEASE230/org-openide-filesystems-nb-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-modules/RELEASE230/org-openide-modules-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-nodes/RELEASE230/org-openide-nodes-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-text/RELEASE230/org-openide-text-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-windows/RELEASE230/org-openide-windows-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-lexer/RELEASE250/org-netbeans-modules-lexer-RELEASE250.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-java-classpath/RELEASE230/org-netbeans-api-java-classpath-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-extexecution-base/RELEASE230/org-netbeans-modules-extexecution-base-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-parsing-indexing/RELEASE230/org-netbeans-modules-parsing-indexing-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-libs-lucene/RELEASE230/org-netbeans-libs-lucene-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/apache/lucene/lucene-core/3.6.2/lucene-core-3.6.2.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-parsing-lucene/RELEASE230/org-netbeans-modules-parsing-lucene-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-project-indexingbridge/RELEASE230/org-netbeans-modules-project-indexingbridge-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-spi-tasklist/RELEASE230/org-netbeans-spi-tasklist-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-parsing-api/RELEASE230/org-netbeans-modules-parsing-api-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-search/RELEASE230/org-netbeans-api-search-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-openide-actions/RELEASE230/org-openide-actions-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/com/google/code/gson/gson/2.8.9/gson-2.8.9.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-io/RELEASE230/org-netbeans-api-io-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-projectapi/RELEASE230/org-netbeans-modules-projectapi-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-ide-kit/RELEASE230/org-netbeans-modules-ide-kit-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-core-ide/RELEASE230/org-netbeans-core-ide-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-core-ui/RELEASE230/org-netbeans-core-ui-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
@@ -69,7 +78,6 @@
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-core-windows/RELEASE230/org-netbeans-core-windows-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-settings/RELEASE230/org-netbeans-modules-settings-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-core-multitabs-project/RELEASE230/org-netbeans-core-multitabs-project-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
-    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-projectuiapi-base/RELEASE230/org-netbeans-modules-projectuiapi-base-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-core-kit/RELEASE230/org-netbeans-modules-core-kit-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-core/RELEASE230/org-netbeans-core-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-bootstrap/RELEASE230/org-netbeans-bootstrap-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
@@ -167,7 +175,6 @@
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-languages-yaml/RELEASE230/org-netbeans-modules-languages-yaml-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-libs-snakeyaml_engine/RELEASE230/org-netbeans-libs-snakeyaml_engine-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/snakeyaml/snakeyaml-engine/2.3/snakeyaml-engine-2.3.jar" enabled="true" runInBatchMode="false"/>
-    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-parsing-api/RELEASE230/org-netbeans-modules-parsing-api-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-properties/RELEASE230/org-netbeans-modules-properties-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-xml-core/RELEASE230/org-netbeans-modules-xml-core-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-xml-lexer/RELEASE230/org-netbeans-modules-xml-lexer-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
@@ -203,11 +210,6 @@
     <factorypathentry kind="VARJAR" id="M2_REPO/org/apache/tomcat/embed/tomcat-embed-core/9.0.71/tomcat-embed-core-9.0.71.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/apache/tomcat/tomcat-annotations-api/9.0.71/tomcat-annotations-api-9.0.71.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-jumpto/RELEASE230/org-netbeans-modules-jumpto-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
-    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-parsing-indexing/RELEASE230/org-netbeans-modules-parsing-indexing-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
-    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-libs-lucene/RELEASE230/org-netbeans-libs-lucene-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
-    <factorypathentry kind="VARJAR" id="M2_REPO/org/apache/lucene/lucene-core/3.6.2/lucene-core-3.6.2.jar" enabled="true" runInBatchMode="false"/>
-    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-spi-tasklist/RELEASE230/org-netbeans-spi-tasklist-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
-    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-parsing-lucene/RELEASE230/org-netbeans-modules-parsing-lucene-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-spi-quicksearch/RELEASE230/org-netbeans-spi-quicksearch-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-nativeimage-api/RELEASE230/org-netbeans-modules-nativeimage-api-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-print-editor/RELEASE230/org-netbeans-modules-print-editor-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
@@ -215,7 +217,6 @@
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-projectui/RELEASE230/org-netbeans-modules-projectui-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-api-dashboard/RELEASE230/org-netbeans-api-dashboard-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-core-execution/RELEASE230/org-netbeans-core-execution-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
-    <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/modules/org-netbeans-modules-project-indexingbridge/RELEASE230/org-netbeans-modules-project-indexingbridge-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-sendopts/RELEASE230/org-netbeans-modules-sendopts-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-refactoring-api/RELEASE230/org-netbeans-modules-refactoring-api-RELEASE230.jar" enabled="true" runInBatchMode="false"/>
     <factorypathentry kind="VARJAR" id="M2_REPO/org/netbeans/api/org-netbeans-modules-diff/RELEASE230/org-netbeans-modules-diff-RELEASE230.jar" enabled="true" runInBatchMode="false"/>

@@ -71,6 +71,10 @@ public interface FileSystemProvider {
         return absPath;
     }
 
+    static String getCanonicalPath(FileObject fo) throws java.io.IOException {
+        return fo != null ? fo.getPath() : null;
+    }
+
     static boolean isLocal(Object env) {
         return true;
     }
@@ -79,10 +83,14 @@ public interface FileSystemProvider {
         return false;
     }
 
-    static void suspendWritesUpload(FileObject fo) throws java.lang.InterruptedException {
+    static void suspendWritesUpload(FileObject fo) {
     }
 
-    static void resumeWritesUpload(FileObject fo) throws java.lang.InterruptedException {
+    static void resumeWritesUpload(FileObject fo) throws java.io.IOException, java.lang.InterruptedException, java.net.ConnectException {
+    }
+
+    static boolean isAbsolute(ExecutionEnvironment env, String path) {
+        return path != null && (path.startsWith("/") || path.matches("^[a-zA-Z]:\\\\.*"));
     }
 
     static void addFileChangeListener(FileChangeListener listener, FileSystem fs, String path) {
@@ -95,8 +103,16 @@ public interface FileSystemProvider {
         return '/';
     }
 
+    static char getFileSeparatorChar(FileObject fo) {
+        return '/';
+    }
+
     static char getFileSeparatorChar(ExecutionEnvironment env) {
         return '/';
+    }
+
+    static boolean canExecute(FileObject fo) {
+        return fo != null && fo.isData();
     }
 
     static void scheduleRefresh(FileObject fo) {
@@ -121,7 +137,7 @@ public interface FileSystemProvider {
         return path;
     }
 
-    static void warmup(WarmupMode mode, ExecutionEnvironment env, java.util.List<String> paths, Object callback) throws java.io.IOException, InterruptedException {
+    static void warmup(WarmupMode mode, ExecutionEnvironment env, java.util.Collection<String> paths, java.util.Collection<String> extensions) {
     }
 
     interface FileSystemProblemListener {

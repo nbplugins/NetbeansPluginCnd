@@ -3,6 +3,7 @@ package org.netbeans.modules.remote.api.ui;
 import java.io.File;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileFilter;
+import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 
 public class FileChooserBuilder {
 
@@ -15,13 +16,25 @@ public class FileChooserBuilder {
     private FileFilter fileFilter;
     private boolean directoriesOnly = false;
     private boolean multiSelection = false;
+    private ExecutionEnvironment env;
 
     public FileChooserBuilder(String title) {
         this.title = title;
     }
 
+    public FileChooserBuilder(ExecutionEnvironment env) {
+        this.env = env;
+    }
+
     public FileChooserBuilder setInitialDirectory(File dir) {
         this.initialDirectory = dir;
+        return this;
+    }
+
+    public FileChooserBuilder setInitialDirectory(String path) {
+        if (path != null) {
+            this.initialDirectory = new File(path);
+        }
         return this;
     }
 
@@ -53,6 +66,13 @@ public class FileChooserBuilder {
     }
 
     public JFileChooser createFileChooser() {
+        return createJFileChooser();
+    }
+
+    public JFileChooser createFileChooser(String path) {
+        if (path != null && !path.isEmpty()) {
+            this.initialDirectory = new File(path);
+        }
         return createJFileChooser();
     }
 
