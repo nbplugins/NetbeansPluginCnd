@@ -1,0 +1,3 @@
+Manifest-Version: 1.0
+OpenIDE-Module: org.netbeans.modules.dlight.remote
+OpenIDE-Module-Localizing-Bundle: org/netbeans/modules/remote/resources/Bundle.properties
