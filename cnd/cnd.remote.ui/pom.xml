@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>org.netbeans.modules.cnd.remote.ui</artifactId>
-    <packaging>nbm</packaging>
+    <packaging>jar</packaging>
 
     <name>CND - Remote UI</name>
     <description>NetBeans C/C++ Development plugin Remote UI</description>
@@ -29,8 +29,8 @@
             <artifactId>org-netbeans-api-progress</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.netbeans.core</groupId>
-            <artifactId>org-netbeans-modules-core-ide</artifactId>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-netbeans-core-ide</artifactId>
             <version>${netbeans.version}</version>
         </dependency>
         <dependency>
@@ -82,41 +82,48 @@
         <dependency>
             <groupId>org.netbeans.modules</groupId>
             <artifactId>org-netbeans-modules-dlight-terminal</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.favorites</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-dlight-nativeexecution-nb</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.javahelp</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>org-netbeans-modules-favorites</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.netbeans.modules</groupId>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-netbeans-modules-javahelp</artifactId>
+            <version>${netbeans.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-netbeans-core-ide</artifactId>
+            <version>${netbeans.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
             <artifactId>org-netbeans-modules-options-api</artifactId>
+            <version>${netbeans.version}</version>
+        </dependency>
+        <!-- Removed org-netbeans-modules-project - not available in Maven -->
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-netbeans-modules-projectuiapi</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org-netbeans-modules-project</artifactId>
-            <version>${project.version}</version>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-netbeans-modules-projectuiapi-base</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.projectuiapi</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.projectuiapi.base</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.queries</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-netbeans-modules-queries</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.api</groupId>

@@ -26,9 +26,25 @@
             <artifactId>org-openide-filesystems</artifactId>
         </dependency>
         <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-openide-util</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-openide-util-lookup</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-openide-windows</artifactId>
+        </dependency>
+        <dependency>
             <groupId>org.netbeans.modules</groupId>
             <artifactId>org-netbeans-modules-project</artifactId>
             <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-openide-nodes</artifactId>
         </dependency>
     </dependencies>
 
@@ -57,6 +73,7 @@
                             <OpenIDE-Module>org.netbeans.modules.dlight.remote</OpenIDE-Module>
                             <OpenIDE-Module-Name>org.netbeans.modules.dlight.remote</OpenIDE-Module-Name>
                             <OpenIDE-Module-Specification-Version>1.0</OpenIDE-Module-Specification-Version>
+                            <OpenIDE-Module-Friends>org.netbeans.modules.dlight.nativeexecution</OpenIDE-Module-Friends>
                         </manifestEntries>
                     </archive>
                 </configuration>

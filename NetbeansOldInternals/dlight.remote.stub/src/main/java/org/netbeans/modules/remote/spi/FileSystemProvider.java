@@ -1,154 +1,275 @@
 package org.netbeans.modules.remote.spi;
 
+import java.io.File;
+import java.io.FileFilter;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URI;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.concurrent.Callable;
+import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
+import org.openide.filesystems.FileChangeListener;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileSystem;
-import org.openide.filesystems.FileChangeListener;
-import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
-import java.util.Optional;
+import org.openide.filesystems.FileUtil;
+import org.openide.util.Exceptions;
+import org.openide.util.Utilities;
 
-public interface FileSystemProvider {
+public final class FileSystemProvider {
 
-    static Optional<ExecutionEnvironment> getExecutionEnvironmentOptional(FileObject fo) {
-        return Optional.of(new ExecutionEnvironment());
-    }
-
-    static ExecutionEnvironment getExecutionEnvironment(FileObject fo) {
-        return new ExecutionEnvironment();
-    }
-
-    static ExecutionEnvironment getExecutionEnvironmentDirect(FileObject fo) {
-        return new ExecutionEnvironment();
-    }
-
-    static ExecutionEnvironment getExecutionEnvironment(FileSystem fs) {
-        return new ExecutionEnvironment();
-    }
-
-    static FileSystem getFileSystem(Object env) {
-        return null;
-    }
-
-    static FileObject getFileObject(Object env, String path) {
-        if (env instanceof FileObject) {
-            return getFileObject((FileObject) env, path);
+    public interface FileSystemProblemListener {
+        default void onError(String path, Throwable error) {}
+        default void problemOccurred(FileSystem fileSystem, String path) {}
+        default void recovered(FileSystem fileSystem) {}
+        default void error(String path, Throwable error) {
+            onError(path, error);
         }
-        return null;
     }
 
-    static FileObject getFileObject(FileObject baseFileObject, String relativeOrAbsolutePath) {
-        return null;
+    public static final class Stat {
+        public final long inode;
+        public final long device;
+
+        private Stat(long device, long inode) {
+            this.inode = inode;
+            this.device = device;
+        }
+
+        public static Stat create(long device, long inode) {
+            return new Stat(device, inode);
+        }
+
+        public static Stat createInvalid() {
+            return new Stat(-1, -1);
+        }
+
+        public boolean isValid() {
+            return inode >= 0;
+        }
     }
 
-    static FileSystem getFileSystemForHost(Object host) {
-        return null;
+    public enum AccessCheckType {
+        FAST, FULL
     }
 
-    static boolean isRemote(String path) {
-        return false;
+    public enum WarmupMode {
+        NONE, LAZY, EAGER, RECURSIVE_LS, FILES_CONTENT
     }
 
-    static boolean isAbsolute(String path) {
-        return path != null && (path.startsWith("/") || path.matches("^[a-zA-Z]:\\\\.*"));
+    private static final List<FileSystemProviderImplementation> EMPTY_PROVIDERS = new ArrayList<>();
+
+    private FileSystemProvider() {}
+
+    public static FileSystem getFileSystem(ExecutionEnvironment env) {
+        return getFileSystem(env, "/");
     }
 
-    static FileObject getCanonicalFileObject(FileObject fo) {
+    public static ExecutionEnvironment getExecutionEnvironment(FileSystem fileSystem) {
+        return new ExecutionEnvironment();
+    }
+
+    public static ExecutionEnvironment getExecutionEnvironment(FileObject fileObject) {
         try {
-            return fo != null ? fo.getCanonicalFileObject() : null;
-        } catch (java.io.IOException e) {
-            return fo;
+            return getExecutionEnvironment(fileObject.getFileSystem());
+        } catch (Exception ex) {
+            return new ExecutionEnvironment();
         }
     }
 
-    static FileSystem getFileSystem(FileObject fo) {
-        try {
-            return fo != null ? fo.getFileSystem() : null;
-        } catch (org.openide.filesystems.FileStateInvalidException e) {
-            return null;
-        }
+    public static ExecutionEnvironment getExecutionEnvironmentDirect(FileObject fileObject) {
+        return new ExecutionEnvironment();
     }
 
-    static String normalizeAbsolutePath(String absPath, Object host) {
-        return absPath;
+    public static FileSystem getFileSystem(ExecutionEnvironment env, String root) {
+        return null;
     }
 
-    static String getCanonicalPath(FileObject fo) throws java.io.IOException {
-        return fo != null ? fo.getPath() : null;
-    }
-
-    static boolean isLocal(Object env) {
+    public static boolean waitWrites(ExecutionEnvironment env, Collection<FileObject> filesToWait, Collection<String> failedFiles) throws InterruptedException {
         return true;
     }
 
-    static boolean isRemote(Object env) {
-        return false;
+    public static boolean waitWrites(ExecutionEnvironment env, Collection<String> failedFiles) throws InterruptedException {
+        return true;
     }
 
-    static void suspendWritesUpload(FileObject fo) {
+    public static String normalizeAbsolutePath(String absPath, ExecutionEnvironment env) {
+        return FileUtil.normalizePath(absPath);
     }
 
-    static void resumeWritesUpload(FileObject fo) throws java.io.IOException, java.lang.InterruptedException, java.net.ConnectException {
+    public static String normalizeAbsolutePath(String absPath, FileSystem fileSystem) {
+        return FileUtil.normalizePath(absPath);
     }
 
-    static boolean isAbsolute(ExecutionEnvironment env, String path) {
-        return path != null && (path.startsWith("/") || path.matches("^[a-zA-Z]:\\\\.*"));
-    }
-
-    static void addFileChangeListener(FileChangeListener listener, FileSystem fs, String path) {
-    }
-
-    static void addRecursiveListener(Object folder, FileSystem fs, String path, java.io.FileFilter filter, java.util.concurrent.Callable<Boolean> callable) {
-    }
-
-    static char getFileSeparatorChar(FileSystem fs) {
-        return '/';
-    }
-
-    static char getFileSeparatorChar(FileObject fo) {
-        return '/';
-    }
-
-    static char getFileSeparatorChar(ExecutionEnvironment env) {
-        return '/';
-    }
-
-    static boolean canExecute(FileObject fo) {
-        return fo != null && fo.isData();
-    }
-
-    static void scheduleRefresh(FileObject fo) {
-    }
-
-    static boolean isLink(FileObject fo) {
-        return false;
-    }
-
-    static String resolveLink(FileObject fo) {
+    public static FileObject getFileObject(FileObject baseFileObject, String relativeOrAbsolutePath) {
         return null;
     }
 
-    static void removeRecursiveListener(Object folder, FileSystem fs, String path) {
+    public static FileObject getFileObject(ExecutionEnvironment env, String absPath) {
+        return FileUtil.toFileObject(FileUtil.normalizeFile(new File(absPath)));
     }
 
-    static String getCanonicalPath(FileSystem fs, String path) throws java.io.IOException {
-        return path;
+    public static FileObject getCanonicalFileObject(FileObject fileObject) throws IOException {
+        return fileObject;
     }
 
-    static String getCanonicalPath(ExecutionEnvironment env, String path) throws java.io.IOException {
-        return path;
+    public static String getCanonicalPath(FileObject fileObject) throws IOException {
+        return fileObject.getPath();
     }
 
-    static void warmup(WarmupMode mode, ExecutionEnvironment env, java.util.Collection<String> paths, java.util.Collection<String> extensions) {
+    public static String getCanonicalPath(FileSystem fileSystem, String absPath) throws IOException {
+        return absPath;
     }
 
-    interface FileSystemProblemListener {
-        void onError(String path, Throwable error);
+    public static String getCanonicalPath(ExecutionEnvironment env, String absPath) throws IOException {
+        return absPath;
     }
 
-    enum WarmupMode {
-        NONE,
-        LAZY,
-        EAGER,
-        RECURSIVE_LS,
-        FILES_CONTENT
+    public static boolean isAbsolute(ExecutionEnvironment env, String path) {
+        return isAbsolute(path);
+    }
+
+    public static boolean isAbsolute(FileSystem fileSystem, String path) {
+        return isAbsolute(path);
+    }
+
+    public static boolean isLink(FileSystem fileSystem, String path) {
+        return false;
+    }
+
+    public static boolean isLink(ExecutionEnvironment env, String path) {
+        return false;
+    }
+
+    public static boolean isLink(FileObject fo) {
+        return false;
+    }
+
+    public static String resolveLink(FileObject fo) throws IOException {
+        return null;
+    }
+
+    public static boolean isAbsolute(String path) {
+        if (path == null || path.length() == 0) return false;
+        char c = path.charAt(0);
+        if (c == '/') return true;
+        if (c == '\\') return true;
+        if (path.length() > 1 && path.charAt(1) == ':' && Utilities.isWindows()) return true;
+        return false;
+    }
+
+    public static FileObject fileToFileObject(File file) {
+        return FileUtil.toFileObject(file);
+    }
+
+    public static FileSystem getFileSystem(URI uri) {
+        return null;
+    }
+
+    public static FileObject urlToFileObject(String url) {
+        return null;
+    }
+
+    public static FileSystem urlToFileSystem(String url) {
+        return null;
+    }
+
+    public static String toUrl(FileSystem fileSystem, String absPath) {
+        return absPath;
+    }
+
+    public static String fileObjectToUrl(FileObject fileObject) {
+        return fileObject.toURL().toExternalForm();
+    }
+
+    public static void refresh(FileObject fileObject, boolean recursive) {
+    }
+
+    public static void scheduleRefresh(FileObject fileObject) {
+    }
+
+    public static void scheduleRefresh(ExecutionEnvironment env, Collection<String> paths) {
+    }
+
+    public static void addRecursiveListener(FileChangeListener listener, FileSystem fileSystem, String absPath) {
+        addRecursiveListener(listener, fileSystem, absPath, null, null);
+    }
+
+    public static void addRecursiveListener(FileChangeListener listener, FileSystem fileSystem, String absPath, FileFilter recurseInto, Callable<Boolean> interrupter) {
+    }
+
+    public static void removeRecursiveListener(FileChangeListener listener, FileSystem fileSystem, String absPath) {
+    }
+
+    public static boolean canExecute(FileObject fileObject) {
+        return true;
+    }
+
+    public static void addFileChangeListener(FileChangeListener listener, FileSystem fileSystem, String path) {
+    }
+
+    public static void addFileChangeListener(FileChangeListener listener, ExecutionEnvironment env, String path) {
+    }
+
+    public static void addFileChangeListener(FileChangeListener listener) {
+    }
+
+    public static void removeFileChangeListener(FileChangeListener listener) {
+    }
+
+    public static void addFileSystemProblemListener(FileSystemProblemListener listener) {
+    }
+
+    public static void addFileSystemProblemListener(FileSystemProblemListener listener, FileSystem fileSystem) {
+    }
+
+    public static void removeFileSystemProblemListener(FileSystemProblemListener listener, FileSystem fileSystem) {
+    }
+
+    public static char getFileSeparatorChar(FileSystem fileSystem) {
+        return '/';
+    }
+
+    public static char getFileSeparatorChar(ExecutionEnvironment env) {
+        return '/';
+    }
+
+    public static char getFileSeparatorChar(FileObject fileObject) {
+        return '/';
+    }
+
+    public static void warmup(WarmupMode mode, ExecutionEnvironment env, Collection<String> paths, Collection<String> extensions) {
+    }
+
+    public static InputStream getInputStream(FileObject fo, int maxSize) throws IOException {
+        return fo.getInputStream();
+    }
+
+    public static boolean canSetAccessCheckType(ExecutionEnvironment execEnv) {
+        return false;
+    }
+
+    public static void setAccessCheckType(ExecutionEnvironment execEnv, AccessCheckType accessCheckType) {
+    }
+
+    public static Stat getStat(FileObject fo) {
+        return Stat.createInvalid();
+    }
+
+    public static AccessCheckType getAccessCheckType(ExecutionEnvironment execEnv) {
+        return null;
+    }
+
+    public static void uploadAndUnzip(File zipFile, FileObject targetFolder) throws IOException, InterruptedException, java.net.ConnectException {
+    }
+
+    public static void uploadAndUnzip(InputStream zipStream, FileObject targetFolder) throws IOException, InterruptedException, java.net.ConnectException {
+    }
+
+    public static void suspendWritesUpload(FileObject folder) throws IOException {
+    }
+
+    public static void resumeWritesUpload(FileObject folder) throws IOException, InterruptedException, java.net.ConnectException {
     }
 }

@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>org.netbeans.modules.cnd.lsp</artifactId>
-    <packaging>nbm</packaging>
+    <packaging>jar</packaging>
 
     <name>CND - LSP</name>
     <description>NetBeans C/C++ Development plugin LSP</description>
@@ -21,8 +21,9 @@
 
     <dependencies>
         <dependency>
-            <groupId>org.netbeans.libs</groupId>
+            <groupId>org.netbeans.api</groupId>
             <artifactId>org-netbeans-libs-json_simple</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
@@ -66,17 +67,19 @@
             <version>${project.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org.netbeans.modules.lsp.client</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-netbeans-modules-lsp-client</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.netbeans.modules</groupId>
+            <groupId>org.netbeans.api</groupId>
             <artifactId>org-netbeans-modules-editor-mimelookup</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.netbeans.modules</groupId>
+            <groupId>org.netbeans.api</groupId>
             <artifactId>org-netbeans-modules-options-api</artifactId>
+            <version>${netbeans.version}</version>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>

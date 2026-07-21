@@ -9,7 +9,7 @@ import org.openide.util.Lookup;
 public interface Project extends Lookup.Provider {
     FileObject getProjectDirectory();
     Lookup getLookup();
-    Project[] getMainProject();
-    void addPropertyChangeListener(java.beans.PropertyChangeListener listener);
-    void removePropertyChangeListener(java.beans.PropertyChangeListener listener);
+    default Project[] getMainProject() { return new Project[0]; }
+    default void addPropertyChangeListener(java.beans.PropertyChangeListener listener) {}
+    default void removePropertyChangeListener(java.beans.PropertyChangeListener listener) {}
 }

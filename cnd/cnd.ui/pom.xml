@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>org.netbeans.modules.cnd.ui</artifactId>
-    <packaging>nbm</packaging>
+    <packaging>jar</packaging>
 
     <name>CND - UI</name>
     <description>NetBeans C/C++ Development plugin UI</description>
@@ -26,7 +26,7 @@
         </dependency>
         <dependency>
             <groupId>org.netbeans.api</groupId>
-            <artifactId>org-netbeans-modules-template</artifactId>
+            <artifactId>org-netbeans-api-templates</artifactId>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>

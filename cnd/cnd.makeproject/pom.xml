@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>org.netbeans.modules.cnd.makeproject</artifactId>
-    <packaging>nbm</packaging>
+    <packaging>jar</packaging>
 
     <name>CND - Make Project</name>
     <description>NetBeans C/C++ Development plugin Make Project</description>
@@ -136,6 +136,7 @@
                 <extensions>true</extensions>
                 <configuration>
                     <moduleName>org.netbeans.modules.cnd.makeproject</moduleName>
+                    <validateManifest>false</validateManifest>
                 </configuration>
             </plugin>
         </plugins>

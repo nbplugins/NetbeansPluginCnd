@@ -24,4 +24,6 @@ public class ConnectionNotifier {
     public static void notify(ExecutionEnvironment executionEnvironment, CharSequence message) {}
     public static void notify(ExecutionEnvironment executionEnvironment, CharSequence message, boolean important) {}
     public static void notify(ExecutionEnvironment executionEnvironment, CharSequence message, boolean important, ExplicitConnectionListener listener) {}
+    
+    public static void addExplicitConnectionListener(ExecutionEnvironment env, Object listener) {}
 }

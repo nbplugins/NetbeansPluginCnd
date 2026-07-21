@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>org.netbeans.modules.cnd.toolchain.ui</artifactId>
-    <packaging>nbm</packaging>
+    <packaging>jar</packaging>
 
     <name>CND - Toolchain UI</name>
     <description>NetBeans C/C++ Development plugin Toolchain UI</description>
@@ -62,13 +62,12 @@
         <dependency>
             <groupId>org.netbeans.modules</groupId>
             <artifactId>org.netbeans.modules.cnd.utils.ui</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <version>${project.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org-netbeans-modules-dlight-nativeexecution</artifactId>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-netbeans-spi-editor-hints</artifactId>
             <version>${netbeans.version}</version>
-            
         </dependency>
         <dependency>
             <groupId>org.netbeans.api</groupId>
@@ -139,6 +138,15 @@
                 <extensions>true</extensions>
                 <configuration>
                     <moduleName>org.netbeans.modules.cnd.toolchain.ui</moduleName>
+                    <validateManifest>false</validateManifest>
+                    <verifyManifest>false</verifyManifest>
+                    <extraDependencies>
+                        <extraDependency>org.netbeans.modules:org-netbeans-modules-project</extraDependency>
+                        <extraDependency>org.netbeans.modules:org.netbeans.modules.dlight.libs.common</extraDependency>
+                        <extraDependency>org.netbeans.modules:org.netbeans.modules.dlight.remote.stub</extraDependency>
+                        <extraDependency>org.netbeans.api:org-netbeans-api-progress</extraDependency>
+                        <extraDependency>org.netbeans.api:org-openide-dialogs</extraDependency>
+                    </extraDependencies>
                 </configuration>
             </plugin>
         </plugins>

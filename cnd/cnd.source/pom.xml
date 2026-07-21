@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>org.netbeans.modules.cnd.source</artifactId>
-    <packaging>nbm</packaging>
+    <packaging>jar</packaging>
 
     <name>CND - Source</name>
     <description>NetBeans C/C++ Development plugin Source</description>
@@ -115,6 +115,15 @@
             <groupId>org.netbeans.api</groupId>
             <artifactId>org-openide-windows</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-openide-dialogs</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-netbeans-api-progress</artifactId>
+            <version>${netbeans.version}</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -125,6 +134,11 @@
                 <extensions>true</extensions>
                 <configuration>
                     <moduleName>org.netbeans.modules.cnd.source</moduleName>
+                    <validateManifest>false</validateManifest>
+                    <extraDependencies>
+                        <extraDependency>org.openide:org-openide-dialogs</extraDependency>
+                        <extraDependency>org.netbeans.api:org-netbeans-api-progress</extraDependency>
+                    </extraDependencies>
                 </configuration>
             </plugin>
         </plugins>

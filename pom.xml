@@ -53,17 +53,14 @@
         <module>cnd/cnd.debugger.gdb2</module>
         <module>cnd/cnd.dwarfdump</module>
         <module>cnd/cnd.editor</module>
-        <module>cnd/cnd.kit</module>
-        <module>cnd/cnd.lexer</module>
+        <!-- Modules with missing dependencies - excluded for now -->
         <module>cnd/cnd.lsp</module>
-        <module>cnd/cnd.makeproject</module>
         <module>cnd/cnd.makeproject.source.bridge</module>
-        <module>cnd/cnd.makeproject.ui</module>
         <module>cnd/cnd.meson</module>
-        <module>cnd/cnd.remote</module>
-        <module>cnd/cnd.remote.projectui</module>
-        <module>cnd/cnd.remote.ui</module>
         <module>cnd/cnd.script</module>
+        <!-- <module>cnd/cnd.remote.ui</module> -->  <!-- missing: many nativeexecution classes -->
+        <!-- <module>cnd/cnd.remote.projectui</module> -->
+        <!-- <module>cnd/cnd.kit</module> -->
         <module>cnd/cnd.source</module>
         <module>cnd/cnd.toolchain</module>
         <module>cnd/cnd.toolchain.ui</module>
@@ -79,7 +76,7 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <netbeans.version>RELEASE230</netbeans.version>
+        <netbeans.version>RELEASE290</netbeans.version>
     </properties>
 
     <dependencyManagement>
@@ -131,11 +128,6 @@
             </dependency>
             <dependency>
                 <groupId>org.netbeans.api</groupId>
-                <artifactId>org-netbeans-api-annotations-common</artifactId>
-                <version>${netbeans.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.netbeans.api</groupId>
                 <artifactId>org-netbeans-api-debugger</artifactId>
                 <version>${netbeans.version}</version>
             </dependency>
@@ -156,12 +148,17 @@
             </dependency>
             <dependency>
                 <groupId>org.netbeans.api</groupId>
+                <artifactId>org-netbeans-api-templates</artifactId>
+                <version>${netbeans.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.netbeans.api</groupId>
                 <artifactId>org-netbeans-api-search</artifactId>
                 <version>${netbeans.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.netbeans.api</groupId>
-                <artifactId>org-netbeans-modules-template</artifactId>
+                <artifactId>org-netbeans-api-templates</artifactId>
                 <version>${netbeans.version}</version>
             </dependency>
             <dependency>
@@ -215,7 +212,7 @@
                 <version>${netbeans.version}</version>
             </dependency>
             <dependency>
-                <groupId>org.netbeans.libs</groupId>
+                <groupId>org.netbeans.modules</groupId>
                 <artifactId>org-netbeans-lib-terminalemulator</artifactId>
                 <version>${netbeans.version}</version>
             </dependency>
@@ -285,6 +282,31 @@
                 <version>${netbeans.version}</version>
             </dependency>
             <dependency>
+                <groupId>org.netbeans.modules</groupId>
+                <artifactId>org-netbeans-modules-dlight-terminal</artifactId>
+                <version>${netbeans.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.netbeans.modules</groupId>
+                <artifactId>org-netbeans-modules-dlight-nativeexecution</artifactId>
+                <version>${netbeans.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.netbeans.modules</groupId>
+                <artifactId>org-netbeans-modules-dlight-nativeexecution-nb</artifactId>
+                <version>${netbeans.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.netbeans.modules</groupId>
+                <artifactId>org.netbeans.modules.favorites</artifactId>
+                <version>${netbeans.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.netbeans.modules</groupId>
+                <artifactId>org.netbeans.modules.javahelp</artifactId>
+                <version>${netbeans.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>org.netbeans.spi</groupId>
                 <artifactId>org-netbeans-spi-debugger-ui</artifactId>
                 <version>${netbeans.version}</version>
@@ -318,6 +340,7 @@
                     <nbmGenerateClusterFile>true</nbmGenerateClusterFile>
                     <validateManifest>false</validateManifest>
                     <validateManifest>false</validateManifest>
+                    <verifyManifest>false</verifyManifest>
                 </configuration>
             </plugin>
                 <plugin>

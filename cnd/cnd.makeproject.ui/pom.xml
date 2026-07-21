@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>org.netbeans.modules.cnd.makeproject.ui</artifactId>
-    <packaging>nbm</packaging>
+    <packaging>jar</packaging>
 
     <name>CND - Make Project UI</name>
     <description>NetBeans C/C++ Development plugin Make Project UI</description>

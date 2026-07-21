@@ -4,6 +4,8 @@ public class ExecutionEnvironment {
 
     private final String displayName;
     private final String host;
+    private String user = "";
+    private int port = 22;
 
     public ExecutionEnvironment() {
         this("Local", "localhost");
@@ -32,6 +34,22 @@ public class ExecutionEnvironment {
 
     public String getHost() {
         return host;
+    }
+
+    public String getUser() {
+        return user;
+    }
+
+    public void setUser(String user) {
+        this.user = user;
+    }
+
+    public int getSSHPort() {
+        return port;
+    }
+
+    public void setSSHPort(int port) {
+        this.port = port;
     }
 
     public ExecutionEnvironment getExecutionEnvironment() {

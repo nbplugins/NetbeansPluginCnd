@@ -30,7 +30,7 @@
         </dependency>
         <dependency>
             <groupId>org.netbeans.api</groupId>
-            <artifactId>org-netbeans-modules-template</artifactId>
+            <artifactId>org-netbeans-api-templates</artifactId>
         </dependency>
         <dependency>
             <groupId>org.netbeans.modules</groupId>
