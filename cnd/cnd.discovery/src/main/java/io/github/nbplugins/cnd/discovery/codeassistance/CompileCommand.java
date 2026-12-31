@@ -56,7 +56,9 @@ final class CompileCommand {
      */
     static List<CompileCommand> parse(String directory, List<String> arguments) {
         List<String> files = new ArrayList<>();
-        // the include directories of the options, in the order the compiler searches them
+        // the include directories in the order of the command line, as the
+        // configuration gets them, and by kind, which the compiler searches them by
+        List<String> includes = new ArrayList<>();
         List<String> quoted = new ArrayList<>();
         List<String> plain = new ArrayList<>();
         List<String> system = new ArrayList<>();
@@ -78,7 +80,11 @@ final class CompileCommand {
                     List<String> list = option.equals("-iquote") ? quoted // NOI18N
                             : option.equals("-isystem") ? system // NOI18N
                             : option.equals("-idirafter") ? after : plain; // NOI18N
-                    list.add(Paths2.resolve(directory, path));
+                    String resolved = Paths2.resolve(directory, path);
+                    list.add(resolved);
+                    if (list != after) {
+                        includes.add(resolved);
+                    }
                 }
             } else if (argument.equals("-D")) { // NOI18N
                 if (next != null) {
@@ -102,11 +108,12 @@ final class CompileCommand {
             }
         }
         // only now all include directories are known
-        List<String> includes = new ArrayList<>(quoted);
-        includes.addAll(plain);
-        includes.addAll(system);
         includes.addAll(after);
-        includeFiles.replaceAll(name -> findIncludeFile(directory, includes, name));
+        List<String> searched = new ArrayList<>(quoted);
+        searched.addAll(plain);
+        searched.addAll(system);
+        searched.addAll(after);
+        includeFiles.replaceAll(name -> includeFile(directory, searched, includes, name));
         List<CompileCommand> result = new ArrayList<>(files.size());
         for (String file : files) {
             result.add(new CompileCommand(file, includes, includeFiles, macros, standard));
@@ -115,20 +122,32 @@ final class CompileCommand {
     }
 
     /**
-     * The compiler takes a file of {@code -include} from its working directory,
-     * else from the include directories.
+     * How to name a file of {@code -include} in the configuration. The compiler
+     * takes it from its working directory, else from the include directories. A
+     * file found in the latter keeps its name, so that {@code #include_next} in
+     * it goes on with the following directory, unless the configuration, which
+     * does not tell the kinds of directories apart, would find another file.
+     *
+     * @param searched the include directories in the order of the compiler
+     * @param configured the include directories in the order of the configuration
      */
-    private static String findIncludeFile(String directory, List<String> includes, String name) {
+    private static String includeFile(String directory, List<String> searched, List<String> configured,
+            String name) {
         String local = Paths2.resolve(directory, name);
         if (new File(local).isFile()) {
             return local;
         }
-        for (String include : includes) {
-            String found = Paths2.resolve(include, name);
+        String compiled = find(searched, name);
+        return compiled == null || compiled.equals(find(configured, name)) ? name : compiled;
+    }
+
+    private static String find(List<String> directories, String name) {
+        for (String directory : directories) {
+            String found = Paths2.resolve(directory, name);
             if (new File(found).isFile()) {
                 return found;
             }
         }
-        return name;
+        return null;
     }
 }
