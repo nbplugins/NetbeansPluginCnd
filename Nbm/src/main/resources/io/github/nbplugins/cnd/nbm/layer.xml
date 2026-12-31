@@ -4716,14 +4716,6 @@
                     <attr name="SystemFileSystem.icon" urlvalue="nbresloc:/org/netbeans/modules/cnd/makeproject/resources/projects-unmanaged.png" />
                     <attr name="instantiatingWizardURL" urlvalue="nbresloc:/org/netbeans/modules/cnd/makeproject/ui/resources/makefile.html" />
                 </file>
-                <file name="binary.xml">
-                    <attr name="position" intvalue="120" />
-                    <attr name="template" boolvalue="true" />
-                    <attr name="templateWizardIterator" methodvalue="org.netbeans.modules.cnd.makeproject.ui.wizards.NewMakeProjectWizardIterator.binary" />
-                    <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.makeproject.ui.wizards.Bundle" />
-                    <attr name="SystemFileSystem.icon" urlvalue="nbresloc:/org/netbeans/modules/cnd/makeproject/resources/projects-unmanaged.png" />
-                    <attr name="instantiatingWizardURL" urlvalue="nbresloc:/org/netbeans/modules/cnd/makeproject/ui/resources/binary.html" />
-                </file>
                 <file name="newApplication.xml">
                     <attr name="position" intvalue="200" />
                     <attr name="template" boolvalue="true" />

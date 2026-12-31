@@ -1,3 +1,4 @@
+- Restored the creation of projects from existing sources; code assistance takes include directories and macros from the build.
 - Added "Find Usages" and "Refactor" with renaming to the menu of the C/C++ editor.
 - Added support for Meson projects.
 - Restored the C/C++ colours of the old plugin in the standard profiles and added the "C/C++ Modern" profile with the newer ones. Restart the IDE after switching the profile to update the semantic highlighting.

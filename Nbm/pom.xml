@@ -431,6 +431,10 @@
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
+      <artifactId>org.netbeans.modules.cnd.discovery</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
       <artifactId>org.netbeans.modules.cnd.editor</artifactId>
     </dependency>
     <dependency>

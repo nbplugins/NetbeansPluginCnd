@@ -119,4 +119,43 @@
         </dependency>
     </dependencies>
 
+    <build>
+        <plugins>
+            <plugin>
+                <!-- the sample projects are shipped as zip files -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>zip-samples</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <property name="samples.src" location="src/main/samples"/>
+                                <property name="samples.dist" location="${project.build.outputDirectory}/org/netbeans/modules/cnd/makeproject/resources/samples"/>
+                                <mkdir dir="${samples.dist}"/>
+                                <zip destfile="${samples.dist}/args.zip" basedir="${samples.src}/args"/>
+                                <zip destfile="${samples.dist}/fractal.zip" basedir="${samples.src}/fractal"/>
+                                <zip destfile="${samples.dist}/freeway.zip" basedir="${samples.src}/freeway"/>
+                                <zip destfile="${samples.dist}/hello.zip" basedir="${samples.src}/hello"/>
+                                <zip destfile="${samples.dist}/helloapp.zip" basedir="${samples.src}/helloapp"/>
+                                <zip destfile="${samples.dist}/hellocmake.zip" basedir="${samples.src}/hellocmake"/>
+                                <zip destfile="${samples.dist}/helloqt.zip" basedir="${samples.src}/helloqt"/>
+                                <zip destfile="${samples.dist}/io.zip" basedir="${samples.src}/io"/>
+                                <zip destfile="${samples.dist}/lexyacc.zip" basedir="${samples.src}/lexyacc"/>
+                                <zip destfile="${samples.dist}/mp.zip" basedir="${samples.src}/mp"/>
+                                <zip destfile="${samples.dist}/pi.zip" basedir="${samples.src}/pi"/>
+                                <zip destfile="${samples.dist}/quote.zip" basedir="${samples.src}/quote"/>
+                                <zip destfile="${samples.dist}/welcome.zip" basedir="${samples.src}/welcome"/>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
 </project>

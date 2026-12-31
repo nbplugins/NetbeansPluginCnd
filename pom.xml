@@ -15,6 +15,7 @@
         <module>cnd/cnd</module>
         <module>cnd/cnd.api.project</module>
         <module>cnd/cnd.api.remote</module>
+        <module>cnd/cnd.discovery</module>
         <module>cnd/cnd.editor</module>
         <module>cnd/cnd.lexer</module>
         <module>cnd/cnd.makeproject.source.bridge</module>
@@ -435,6 +436,11 @@
             <dependency>
                 <groupId>${project.groupId}</groupId>
                 <artifactId>org.netbeans.modules.cnd.debugger.gdb2</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>org.netbeans.modules.cnd.discovery</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

@@ -26,7 +26,7 @@ There are no tests and no lint configuration. Upstream tests (`cnd/<module>/test
 ## Architecture
 
 - There is one NetBeans module, `Nbm` (`io.github.nbplugins.cnd`). The `cnd/*` and `dlight/*` jars are its `Class-Path` extensions and have no module manifest; the list is in `Nbm/pom.xml`.
-- `cnd/` holds the CND modules. Rough layering: `cnd.utils`, `cnd.lexer` at the bottom; then `cnd.api.*`, `cnd.toolchain`, `cnd` and `cnd.source`; then `cnd.makeproject`, the `*.ui` modules and `cnd.editor`; debuggers, `cnd.lsp` and `cnd.meson` on top.
+- `cnd/` holds the CND modules. Rough layering: `cnd.utils`, `cnd.lexer` at the bottom; then `cnd.api.*`, `cnd.toolchain`, `cnd` and `cnd.source`; then `cnd.makeproject`, the `*.ui` modules and `cnd.editor`; `cnd.discovery` (projects from existing sources), debuggers, `cnd.lsp` and `cnd.meson` on top.
 - `dlight/` holds upstream dlight sources that NetBeans releases do not provide. There are no hand-written API stubs: take a missing API from a NetBeans release or from the original code, do not imitate it.
 - There is no remote support, so the only build host is the local one, provided by the dummy list in `cnd.api.remote` `ServerList`.
 
@@ -60,6 +60,10 @@ There are no tests and no lint configuration. Upstream tests (`cnd/<module>/test
 `cnd.lsp` runs `clangd` (found on the `PATH` unless configured) through the NetBeans `lsp.client`, and writes `compile_commands.json` into the project directory, replacing an existing one. Semantic highlighting takes its colours from the `mod-<clangd token type>[-declaration]` categories.
 
 Colours (`cnd.editor` `resources/cplusplus`): the standard profiles repeat the released CND (`Netbeans-CC-fontsColors.xml`, and `*-CC-semanticColors.xml` taken from the removed `cnd.modelutil`); the "C/C++ Modern" profile (`Modern-CC-fontsColors.xml`) has the colours of the `cnd` branch. A new category in any of the former needs an entry in the latter, possibly an empty one: a profile takes what it lacks from the `NetBeans` profile. `lsp.client` caches semantic colours, so a profile change shows fully only after an IDE restart.
+
+For existing sources `cnd.discovery` takes include directories, macros and language standards from `compile_commands.json` of the build or from the compiler lines of the build log, and stores them in the project configuration. Upstream's discovery from DWARF and the parser is not ported, so there are no projects from binary files.
+
+The sample projects are the directories of `cnd/cnd.makeproject/src/main/samples`, zipped by the build.
 
 The `cnd.highlight` and `cnd.modelutil` sources are in the history of the original code before commit `d84e125315`.
 
