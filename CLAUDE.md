@@ -1,0 +1,109 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+Port of the Apache NetBeans C/C++ support (CND) from the upstream Ant build to Maven modules built against released NetBeans artifacts (`netbeans.version` in the root `pom.xml`, Java 17 target). The port is incomplete.
+
+The original code is the [`cnd` branch of apache/netbeans](https://github.com/apache/netbeans/tree/cnd); it was ported from revision `f04505c1e7`. It is not a part of this repository: clone it separately. Each `cnd/<module>` mirrors `cnd/<module>` there; take missing sources, manifests, module dependencies and tests from it. The same repository has the sources of NetBeans itself (for example `ide/lsp.client`); read the release that matches `netbeans.version`.
+
+Remote development (`cnd.remote`, `cnd.remote.ui`, `cnd.remote.projectui`) was removed on purpose: do not port it back. The old C/C++ parser and its semantic highlighter are replaced by `clangd`.
+
+## Build
+
+    mvn package                          # builds the plugin: Nbm/target/*.nbm
+    mvn compile -pl cnd/cnd.utils -am    # one module and its in-reactor dependencies
+    mvn package -P release               # also a sources jar of all modules in Nbm/target
+
+The dependencies and versions are checked with `maven-enforcer-plugin`, which is not bound to the build:
+
+    mvn package org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce \
+        -Denforcer.rules=banDuplicatePomDependencyVersions,dependencyConvergence,requireUpperBoundDeps,requirePluginVersions
+
+There are no tests and no lint configuration. Upstream tests (`cnd/<module>/test`) have not been ported.
+
+## Architecture
+
+- There is one NetBeans module, `Nbm` (`io.github.nbplugins.cnd`). The `cnd/*` and `dlight/*` jars are its `Class-Path` extensions and have no module manifest; the list is in `Nbm/pom.xml`.
+- `cnd/` holds the CND modules. Rough layering: `cnd.utils`, `cnd.lexer` at the bottom; then `cnd.api.*`, `cnd.toolchain`, `cnd` and `cnd.source`; then `cnd.makeproject`, the `*.ui` modules and `cnd.editor`; `cnd.discovery` (projects from existing sources), `cnd.callgraph`, debuggers, `cnd.lsp` and `cnd.meson` on top.
+- `dlight/` holds upstream dlight sources that NetBeans releases do not provide. There are no hand-written API stubs: take a missing API from a NetBeans release or from the original code, do not imitate it.
+- There is no remote support, so the only build host is the local one, provided by the dummy list in `cnd.api.remote` `ServerList`.
+
+## Modules of the plugin
+
+- To ship another module: add it to the dependencies of `Nbm/pom.xml` together with the NetBeans APIs it uses, merge its upstream `layer.xml` into `Nbm/src/main/resources/io/github/nbplugins/cnd/nbm/layer.xml` (relative `url=` become `nbres:/...`), and call its upstream `ModuleInstall` from an installer in `Nbm`.
+- Only direct dependencies of `Nbm` reach `OpenIDE-Module-Module-Dependencies`. A missing one shows only at run time (`NoClassDefFoundError`), also for classes that compile through a transitive one.
+- Annotation registrations in an extension jar (`META-INF/generated-layer.xml`, `META-INF/services`) are picked up by NetBeans. The compiler needs `<proc>full</proc>` (root POM); do not write `Bundle.java` by hand.
+- APIs that NetBeans opens to listed friends only need an implementation dependency (`moduleDependencies` in `Nbm/pom.xml`). That works for modules with a fixed implementation version (`dlight.*`, `lsp.client`), not for those whose version is the IDE build hash (`terminal`, `terminal.nb`, `terminalemulator`, `options.editor`): never declare such a dependency on the latter. The plugin gets these modules through `FriendAccess`, which adds it to their friend lists by reflection from `CndInstaller.validate()`.
+- Libraries that the IDE ships as OSGi bundles (`gson`) are dependencies on the bundle (`useOSGiDependencies`), not jars inside the NBM.
+- A `cnd/*` jar is no module of its own: do not look files up by the name of a module jar. A jar that has to be run separately is found through the code source of one of its classes.
+- Files that upstream ships next to a module (`release/`) go to `Nbm/src/main/release`; the executable bit is set by `CndInstaller.restored()`.
+
+## Dependencies
+
+- Every version number of a dependency or a Maven plugin is a property of the root POM. Properties are sorted by name.
+- Every dependency, including the modules of this project, is declared in the root `dependencyManagement`. Module POMs name dependencies without a version. The only version a module POM holds is that of the project itself (its parent).
+- In every list of dependencies, `dependencyManagement` included, the dependencies are split into groups separated by blank lines, in this order:
+  1. standard (`java`/`javax`), if there are any;
+  2. external;
+  3. NetBeans;
+  4. own modules.
+
+  Each group is sorted by `groupId`, then `artifactId`.
+- A module declares what its code uses directly, and no dependency is declared twice.
+- NetBeans APIs come from the release named by `netbeans.version`.
+- After a change of dependencies or versions run the enforcer (see Build).
+
+## Code model
+
+`cnd.lsp` runs `clangd` (found on the `PATH` unless configured) through the NetBeans `lsp.client`, and writes `compile_commands.json` into the project directory, replacing an existing one. Semantic highlighting takes its colours from the `mod-<clangd token type>[-declaration]` categories.
+
+Colours (`cnd.editor` `resources/cplusplus`): the standard profiles repeat the released CND (`Netbeans-CC-fontsColors.xml`, and `*-CC-semanticColors.xml` taken from the removed `cnd.modelutil`); the "C/C++ Modern" profile (`Modern-CC-fontsColors.xml`) has the colours of the `cnd` branch. A new category in any of the former needs an entry in the latter, possibly an empty one: a profile takes what it lacks from the `NetBeans` profile. `lsp.client` caches semantic colours, so a profile change shows fully only after an IDE restart.
+
+`cnd.callgraph` is the upstream window with a new model, `io.github.nbplugins.cnd.callgraph.lsp`, which asks clangd (`callHierarchy`) through `LSPBindings` of `lsp.client`; this needs an implementation dependency on the latter.
+
+For existing sources `cnd.discovery` takes include directories, macros and language standards from `compile_commands.json` of the build or from the compiler lines of the build log, and stores them in the project configuration. Upstream's discovery from DWARF and the parser is not ported, so there are no projects from binary files.
+
+The sample projects are the directories of `cnd/cnd.makeproject/src/main/samples`, zipped by the build.
+
+The `cnd.highlight` and `cnd.modelutil` sources are in the history of the original code before commit `d84e125315`.
+
+## Naming
+
+- New classes go to `io.github.nbplugins.cnd.<module code>` plus a functional subpackage. The code is the directory name without `cnd.` (`cnd.debugger.gdb2` → `...cnd.debugger.gdb2`, `Nbm` → `...cnd.nbm`, the module `cnd` → `...cnd.core`).
+- Upstream classes without substantial changes stay in `org.netbeans.*`. A substantially changed class moves to the new package and names the original in its comment: `Based on {@code org.netbeans.modules.cnd.<...>.Foo} (apache/netbeans, branch cnd).` Update references in `layer.xml`, manifests and `META-INF/services`. Build-only edits (imports, annotations, replaced API calls) are not substantial.
+- A test mirrors the package of its class: `Foo` → `FooTest`.
+
+## Copyright headers
+
+Modified or repackaged upstream files keep the ASF header and get `Modifications Copyright <year> nbplugins contributors` after it; new files get the nbplugins Apache 2.0 header; unmodified upstream files stay untouched. For Java files the pre-commit hooks (`pre-commit install`, also run by CI) do this: `build-scripts/update-copyright.py` adds the missing headers to the files changed since `main`, and [copyright-hook](https://github.com/nanoufo/copyright-hook) keeps the years at those of the last change (`2026-2027`). Other file types are edited by hand.
+
+## Changelog, commits and releases
+
+`CHANGELOG.md`: during development add bullets at the very top, newest first, without a heading. Each starts with a past-tense verb, describes the change as the user sees it and is committed together with that change. Every user-visible change needs one; refactorings, CI changes and fixes of unreleased features do not. A later change of an unreleased feature updates its bullet.
+
+Commit subjects start with a past-tense verb too.
+
+Releases are published on GitHub only, in [nbplugins/NetbeansPluginCnd](https://github.com/nbplugins/NetbeansPluginCnd) (`.github/workflows/build.yml`, `build-scripts/autotag.sh`); the scheme is that of [NetbeansPluginKotlin](https://github.com/nbplugins/NetbeansPluginKotlin).
+
+CI computes the version from git tags: the base tag `MAJOR.MINOR` plus the commit count, or the last release tag `MAJOR.MINOR.N` plus the commits after it. The POMs hold `MAJOR.MINOR.0-SNAPSHOT`, of which CI reads only `MAJOR.MINOR`. Change it only with Maven, never by hand:
+
+    mvn versions:set -DnewVersion=0.2.0-SNAPSHOT -DgenerateBackupPoms=false
+
+- Starting a release is only that bump: CI creates the base tag.
+- Finishing a release is only adding the heading `# MAJOR.MINOR` or `# MAJOR.MINOR (YYYY-MM-DD)`, matching the POM, to `CHANGELOG.md`; commit it as "Requested release MAJOR.MINOR". CI then tags, publishes a GitHub release and renames the heading to `MAJOR.MINOR.N`.
+
+## Working rules
+
+- Commit, push and open a pull request only when asked, each of them separately: a request to commit is not a request to push.
+- The repository is public: no paths of a developer's machine, host names or other references to local resources in files or commit messages.
+- IDE files (`.classpath`, `.factorypath`, `.project`, `.settings/`) and generated files (such as an effective POM) are not committed.
+- No submodules. A module that is in the repository is a part of the build and of the plugin; remove one that nothing needs together with its sources.
+- Check a user-visible change in a running IDE before reporting it as done, and say what was not checked. Do not try the plugin in the IDE the developer works in: use a test machine or at least a separate `--userdir`, and stop only the IDE you started.
+
+## Pitfalls
+
+- Sources are in `src/main/java`, everything else except `.form` files in `src/main/resources`.
+- A `#key` in an annotation must not come from a hand-written `Bundle.properties` in a package that also has `@Messages`: the build then depends on the classpath order. Declare the key in `@Messages`.
+- Compiling does not show that a module works inside the IDE: missing friend access, resources or release files appear only at run time. Check in an IDE with a fresh `--userdir` and without system `cnd`, `cndext` and `dlight` clusters. On a display without a window manager click into the editor: `lsp.client` opens a document in the language server only on a focus event.

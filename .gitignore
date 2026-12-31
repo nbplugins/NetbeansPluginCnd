@@ -2,8 +2,7 @@
 # Maven build output
 target/
 
-# NetBeans build output
-**/nbm/
+# NetBeans module packages
 *.nbm
 
 # IDE files
@@ -11,4 +10,5 @@ target/
 *.iml
 .project
 .classpath
+.factorypath
 .settings/

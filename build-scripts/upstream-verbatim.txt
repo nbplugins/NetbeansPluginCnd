@@ -1,0 +1,12 @@
+# Files identical to apache/netbeans (branch cnd) that differ from main: <git blob hash> <path>
+710f675692affc62bbff4bd02330a54cfa370356 cnd/cnd/src/main/java/org/netbeans/modules/cnd/api/xml/LineSeparatorDetector.java
+660966ab802aa17e326a9513e3951b9c939b5d66 dlight/dlight.libs.common/src/main/java/org/netbeans/modules/dlight/libs/common/FileStatistics.java
+ca99320566655249313153adfa02d9eb22b0cef8 dlight/dlight.libs.common/src/main/java/org/netbeans/modules/dlight/libs/common/InvalidFileObjectSupport.java
+af6c7e41beee796a5a8479ee662b660f729f7139 dlight/dlight.remote/src/main/java/org/netbeans/modules/remote/api/RemoteException.java
+7f43bcae789d0e59bc61f30dfa1f686044a62ff6 dlight/dlight.remote/src/main/java/org/netbeans/modules/remote/api/RemoteFile.java
+684335d5c32ffa8b7f6fbef7feea9905196fc2c1 dlight/dlight.remote/src/main/java/org/netbeans/modules/remote/spi/FileSystemProviderImplementation.java
+640045db03e5bbff3bb1b54100f21ae7e976d429 dlight/dlight.remote/src/main/java/org/netbeans/modules/remote/spi/ConnectionNotifierImplementation.java
+1115beb1600d0fe0c123de21070674e456cddb88 dlight/dlight.remote/src/main/java/org/netbeans/modules/remote/spi/FileSystemCacheProvider.java
+bf0e6265b9abf1edf0f19b9c72cded1f295d8a96 dlight/dlight.remote/src/main/java/org/netbeans/modules/remote/spi/RemoteFileSystemHintsProvider.java
+7299d1b81ce66328768f62b291f3e45fed529d9f dlight/dlight.remote/src/main/java/org/netbeans/modules/remote/spi/RemoteServerListProvider.java
+b73884de36b3e6d94b00a5a12be39a04b1b60c53 dlight/dlight.remote/src/main/java/org/netbeans/modules/remote/spi/ServerRecordLookupProvider.java

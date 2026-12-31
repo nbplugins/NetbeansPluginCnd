@@ -1,0 +1,50 @@
+# C/C++ plugin for Apache NetBeans
+
+C/C++ support for current Apache NetBeans releases: a port of the CND modules from the [`cnd` branch of apache/netbeans](https://github.com/apache/netbeans/tree/cnd). The port is incomplete.
+
+## History
+
+The C/C++ support (CND) was developed for NetBeans IDE and Sun Studio by Sun Microsystems, and later by Oracle. After NetBeans moved to the Apache Software Foundation, its code was donated too, but it never became a part of the Apache NetBeans releases: it stayed in the [`cnd` branch](https://github.com/apache/netbeans/tree/cnd).
+
+In 2026 development resumed as a plugin for current NetBeans releases at <https://github.com/nbplugins/NetbeansPluginCnd>.
+
+## Features
+
+- C, C++ and Fortran files with syntax highlighting, code folding and formatting settings.
+- Makefile projects, including those created by earlier NetBeans versions.
+- Meson projects.
+- New C/C++ applications and libraries, with generated makefiles.
+- Sample projects.
+- Projects from existing sources (CMake, `configure` or your own makefile); include directories and macros for code assistance are taken from the build.
+- Building from the IDE and debugging with gdb.
+- Code completion, error marks, navigation, semantic highlighting, finding usages and renaming through [clangd](https://clangd.llvm.org/).
+- Call graph of functions; the functions called by a function need clangd 20 or newer.
+
+Not supported: creating a project from a binary file.
+
+Remote development is not supported.
+
+## Requirements
+
+- Apache NetBeans 29 on Java 17 or newer. The plugin has been tried on Linux only.
+- A compiler, `make` and `gdb` for building and debugging.
+- `clangd` for code assistance. The plugin writes `compile_commands.json` to the project directory, replacing an existing one.
+- `meson` for Meson projects.
+
+## Installation
+
+Download the `.nbm` file from the [releases](https://github.com/nbplugins/NetbeansPluginCnd/releases), then choose **Tools → Plugins → Downloaded → Add Plugins** in NetBeans.
+
+The plugin conflicts with the C/C++ modules of old NetBeans releases (the `cnd`, `cndext` and `dlight` clusters): disable them if your installation has them.
+
+## Building
+
+    mvn package
+
+The plugin is built to `Nbm/target`.
+
+## Changes and license
+
+See [CHANGELOG.md](CHANGELOG.md). Licensed under the [Apache License 2.0](LICENSE); see [NOTICE](NOTICE).
+
+The adaptation to current NetBeans releases was done with the AI model **Claude Sonnet 5.6**.

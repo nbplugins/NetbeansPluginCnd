@@ -16,13 +16,15 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.api.project;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-import org.netbeans.modules.cnd.dwarfdump.source.Driver;
 import org.netbeans.modules.cnd.utils.FSPath;
 import org.openide.filesystems.FileSystem;
 
@@ -33,6 +35,9 @@ import org.openide.filesystems.FileSystem;
  *
  */
 public class IncludePath {
+
+    /** Suffix of the path of a macOS framework directory. */
+    public static final String FRAMEWORK = "/{framework}";
 
     private final FSPath fsPath;
     private final boolean isFramework;
@@ -75,15 +80,15 @@ public class IncludePath {
     @Override
     public String toString() {
         if (isFramework()) {
-            return getFSPath().getPath() + Driver.FRAMEWORK;
+            return getFSPath().getPath() + FRAMEWORK;
         } else {
             return getFSPath().getPath();
         }
     }
 
     public static IncludePath toIncludePath(FileSystem fileSystem, String path) {
-        if (path.endsWith(Driver.FRAMEWORK)) {
-            return new IncludePath(fileSystem, path.substring(0, path.length()-Driver.FRAMEWORK.length()), true);
+        if (path.endsWith(FRAMEWORK)) {
+            return new IncludePath(fileSystem, path.substring(0, path.length()-FRAMEWORK.length()), true);
         } else {
             return new IncludePath(fileSystem, path, false);
         }

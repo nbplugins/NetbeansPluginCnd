@@ -1,0 +1,6 @@
+Manifest-Version: 1.0
+OpenIDE-Module-Layer: io/github/nbplugins/cnd/nbm/layer.xml
+OpenIDE-Module-Install: io/github/nbplugins/cnd/nbm/installer/CndInstaller.class
+OpenIDE-Module-Name: C/C++ Support
+OpenIDE-Module-Display-Category: Programming
+OpenIDE-Module-Short-Description: C, C++ and Fortran language support for Apache NetBeans
