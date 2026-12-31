@@ -30,17 +30,21 @@ public final class CndInstaller extends ModuleInstall {
 
     private static final Logger LOG = Logger.getLogger(CndInstaller.class.getName());
 
-    /** Opens the terminal API to the debugger before any of its classes is loaded. */
+    /**
+     * Opens the terminal API to the debugger and the options API to the formatting
+     * settings before any class of these is loaded.
+     */
     @Override
     public void validate() {
         try {
             FriendAccess.befriend(CndInstaller.class,
                     "org.netbeans.lib.terminalemulator",
                     "org.netbeans.modules.terminal",
-                    "org.netbeans.modules.terminal.nb");
+                    "org.netbeans.modules.terminal.nb",
+                    "org.netbeans.modules.options.editor");
         } catch (ReflectiveOperationException | RuntimeException ex) {
-            // the rest of the plugin works without the terminal
-            LOG.log(Level.WARNING, "No access to the terminal API: the C/C++ debugger will not work", ex);
+            // the rest of the plugin works without them
+            LOG.log(Level.WARNING, "No access to friend APIs: the C/C++ debugger and formatting options will not work", ex);
         }
     }
 

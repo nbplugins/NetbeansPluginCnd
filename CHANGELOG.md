@@ -5,3 +5,4 @@
 - Added the gdb debugger for C/C++ projects.
 - Added building of projects from the IDE.
 - Added code completion, error marks, navigation and semantic highlighting in C/C++ projects through clangd, which has to be installed. The plugin writes `compile_commands.json` to the project directory.
+- Added the C, C++ and header formatting settings to the Options dialog.

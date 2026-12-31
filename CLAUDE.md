@@ -15,7 +15,7 @@ Port of the Apache NetBeans C/C++ support (CND) from the upstream Ant build to s
 
 There are no tests and no lint configuration. Upstream tests (`submodules/NetbeansCnd/cnd/<module>/test`) have not been ported.
 
-`cnd.remote`, `cnd.remote.ui` and `cnd.remote.projectui` are commented out of the root `<modules>` and have not been built since the stubs were removed. Their sources are not checked by any build.
+Remote development (`cnd.remote`, `cnd.remote.ui`, `cnd.remote.projectui`) was removed on purpose: do not port it back.
 
 ## Releases
 
@@ -26,11 +26,11 @@ GitHub only (`.github/workflows/build.yml`). The version is MAJOR.MINOR from the
 - There is one NetBeans module, `Nbm` (`io.github.nbplugins.cnd`). The `cnd/*` and `dlight/*` jars are its `Class-Path` extensions and have no module manifest; the list is in `Nbm/pom.xml`.
 - To ship another module: add it to the dependencies of `Nbm/pom.xml` together with the NetBeans APIs it uses (only direct dependencies reach `OpenIDE-Module-Module-Dependencies`), merge its upstream `layer.xml` into `Nbm/src/main/resources/io/github/nbplugins/cnd/nbm/layer.xml` (relative `url=` become `nbres:/...`), and call its upstream `ModuleInstall` from an installer in `Nbm`.
 - Annotation registrations in an extension jar (`META-INF/generated-layer.xml`, `META-INF/services`) are picked up by NetBeans. The compiler needs `<proc>full</proc>` (root POM); do not write `Bundle.java` by hand.
-- `cnd/` holds the CND modules. Rough layering: `cnd.utils`, `cnd.dwarfdump`, `cnd.lexer` at the bottom; then `cnd.api.*`, `cnd.toolchain`, `cnd` and `cnd.source`; then `cnd.makeproject`, the `*.ui` modules and `cnd.editor`; debuggers, `cnd.remote*`, `cnd.lsp` and `cnd.meson` on top.
+- `cnd/` holds the CND modules. Rough layering: `cnd.utils`, `cnd.dwarfdump`, `cnd.lexer` at the bottom; then `cnd.api.*`, `cnd.toolchain`, `cnd` and `cnd.source`; then `cnd.makeproject`, the `*.ui` modules and `cnd.editor`; debuggers, `cnd.lsp` and `cnd.meson` on top.
 - `dlight/` holds upstream dlight sources that NetBeans releases do not provide. There are no hand-written API stubs: take a missing API from a NetBeans release or from the submodule, do not imitate it.
-- APIs that NetBeans opens to listed friends only need an implementation dependency (`moduleDependencies` in `Nbm/pom.xml`). That works for modules with a fixed implementation version (`dlight.*`), not for those whose version is the IDE build hash (`terminal`, `terminal.nb`, `terminalemulator`, `options.editor`): never declare such a dependency on the latter. The debugger gets the terminal modules through `FriendAccess`, which adds the plugin to their friend lists by reflection from `CndInstaller.validate()`. `options.editor` is not opened this way yet, so the C/C++ formatting option pages are left out of `layer.xml`.
+- APIs that NetBeans opens to listed friends only need an implementation dependency (`moduleDependencies` in `Nbm/pom.xml`). That works for modules with a fixed implementation version (`dlight.*`), not for those whose version is the IDE build hash (`terminal`, `terminal.nb`, `terminalemulator`, `options.editor`): never declare such a dependency on the latter. The plugin gets these modules through `FriendAccess`, which adds it to their friend lists by reflection from `CndInstaller.validate()`.
 - A missing direct dependency shows only at run time (`NoClassDefFoundError`), also for classes that compile through a transitive one.
-- Without `cnd.remote`, the only build host is the local one, provided by the dummy list in `cnd.api.remote` `ServerList`.
+- There is no remote support, so the only build host is the local one, provided by the dummy list in `cnd.api.remote` `ServerList`.
 - Files that upstream ships next to a module (`release/`) go to `Nbm/src/main/release`; the executable bit is set by `CndInstaller.restored()`.
 - Dependency versions belong in the root `dependencyManagement`; several module POMs still repeat them inline.
 

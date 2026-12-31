@@ -23,8 +23,9 @@ import org.openide.modules.Modules;
 
 /**
  * Adds this plugin to the friend lists of NetBeans modules that open their API to
- * listed modules only. The debugger needs the terminal API, and the lists name the
- * original CND modules, not this plugin. An implementation dependency cannot be used
+ * listed modules only. The debugger needs the terminal API and the formatting
+ * settings need the options API; the lists name the original CND modules, not this
+ * plugin. An implementation dependency cannot be used
  * instead: the implementation version of these modules differs in every IDE build.
  *
  * <p>This changes the internal state of the NetBeans module system through
