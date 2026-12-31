@@ -1,0 +1,12 @@
+# Files identical to apache/netbeans (branch cnd) that differ from main: <git blob hash> <path>
+2520cc62ef2b1f8321e95a83cc86f4f1937d7037 cnd/cnd.api.remote.ui/src/main/java/org/netbeans/modules/cnd/api/remote/ui/RemoteFileChooserUtil.java
+7d54eb0daeb8b826d79f4cec398fc651a1894021 cnd/cnd.remote/src/main/java/org/netbeans/modules/cnd/remote/sync/RemoteBinaryServiceImpl.java
+710f675692affc62bbff4bd02330a54cfa370356 cnd/cnd/src/main/java/org/netbeans/modules/cnd/api/xml/LineSeparatorDetector.java
+660966ab802aa17e326a9513e3951b9c939b5d66 dlight/dlight.libs.common/src/main/java/org/netbeans/modules/dlight/libs/common/FileStatistics.java
+ca99320566655249313153adfa02d9eb22b0cef8 dlight/dlight.libs.common/src/main/java/org/netbeans/modules/dlight/libs/common/InvalidFileObjectSupport.java
+4ec0dad6439d82dda3beb21b9775df2a547a27f0 dlight/dlight.remote.ui/src/main/java/org/netbeans/modules/remote/api/ui/AutocompletionProvider.java
+dd14a59022c9054e305cff393466cc9b9173c9db dlight/dlight.remote.ui/src/main/java/org/netbeans/modules/remote/ui/spi/AutocompletionProviderFactory.java
+dbefa51cb1e16d5f9118769b3a9a229062a676d9 dlight/dlight.remote.ui/src/main/java/org/netbeans/modules/remote/ui/spi/ServerSetupWorker.java
+af6c7e41beee796a5a8479ee662b660f729f7139 dlight/dlight.remote/src/main/java/org/netbeans/modules/remote/api/RemoteException.java
+7f43bcae789d0e59bc61f30dfa1f686044a62ff6 dlight/dlight.remote/src/main/java/org/netbeans/modules/remote/api/RemoteFile.java
+684335d5c32ffa8b7f6fbef7feea9905196fc2c1 dlight/dlight.remote/src/main/java/org/netbeans/modules/remote/spi/FileSystemProviderImplementation.java

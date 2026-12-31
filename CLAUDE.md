@@ -10,25 +10,39 @@ Port of the Apache NetBeans C/C++ support (CND) from the upstream Ant build to s
 
 ## Build
 
-    mvn compile                          # all modules listed in the root pom
+    mvn package                          # builds the plugin: Nbm/target/*.nbm
     mvn compile -pl cnd/cnd.utils -am    # one module and its in-reactor dependencies
-    mvn install                          # also puts the module jars into ~/.m2
 
 There are no tests and no lint configuration. Upstream tests (`submodules/NetbeansCnd/cnd/<module>/test`) have not been ported.
 
-### The reactor is not self-contained
+`cnd.remote`, `cnd.remote.ui`, `cnd.remote.projectui`, `cnd.debugger.common2`, `cnd.debugger.gdb2` and `cnd.lsp` are commented out of the root `<modules>` and have not been built since the stubs were removed. Their sources are not checked by any build.
 
-`cnd.lexer`, `cnd.makeproject`, `cnd.makeproject.ui`, `cnd.remote`, `cnd.remote.ui`, `cnd.remote.projectui` and `cnd.kit` are not listed in the root `<modules>`, yet listed modules depend on some of them (e.g. `cnd.editor` on `cnd.lexer`, `cnd.lsp` on `cnd.makeproject`). Those dependencies resolve from snapshot jars already in `~/.m2`, which may be stale: `-am` will not rebuild them, and a machine with an empty `~/.m2` cannot resolve them. A successful build therefore does not show that all sources compile.
+## Releases
+
+GitHub only (`.github/workflows/build.yml`). The version is MAJOR.MINOR from the root POM plus the commit count. A first line `# MAJOR.MINOR (date)` in `CHANGELOG.md` is the release signal: `build-scripts/autotag.sh` then tags and publishes a release on `nbplugins/NetbeansPluginCnd`. Keep the heading `# Unreleased` otherwise. Changelog bullets are written in the past tense.
 
 ## Architecture
 
-- `cnd/` holds the CND modules. Rough layering: `cnd.utils`, `cnd.dwarfdump`, `cnd.lexer` at the bottom; then `cnd.api.*`, `cnd.toolchain`, `cnd` and `cnd.source`; then `cnd.makeproject`, the `*.ui` modules and `cnd.editor`; debuggers (`cnd.debugger.common2` → `gdb2`), `cnd.remote*`, `cnd.lsp` and `cnd.meson` on top. `cnd.kit` only aggregates.
-- `NetbeansOldInternals/` holds hand-written stand-ins for NetBeans APIs that are not available as released artifacts (`dlight.libs.common`, `dlight.remote.stub`, `project`). They reuse the real `org.netbeans.*` / `org.openide.*` package names and contain only what CND needs to compile. A "cannot find symbol" on such a class is normally fixed by adding the signature there, not by changing CND code.
+- There is one NetBeans module, `Nbm` (`io.github.nbplugins.cnd`). The `cnd/*` and `dlight/*` jars are its `Class-Path` extensions and have no module manifest; the list is in `Nbm/pom.xml`.
+- To ship another module: add it to the dependencies of `Nbm/pom.xml` together with the NetBeans APIs it uses (only direct dependencies reach `OpenIDE-Module-Module-Dependencies`), merge its upstream `layer.xml` into `Nbm/src/main/resources/io/github/nbplugins/cnd/nbm/layer.xml` (relative `url=` become `nbres:/...`), and call its upstream `ModuleInstall` from an installer in `Nbm`.
+- Annotation registrations in an extension jar (`META-INF/generated-layer.xml`, `META-INF/services`) are picked up by NetBeans. The compiler needs `<proc>full</proc>` (root POM); do not write `Bundle.java` by hand.
+- `cnd/` holds the CND modules. Rough layering: `cnd.utils`, `cnd.dwarfdump`, `cnd.lexer` at the bottom; then `cnd.api.*`, `cnd.toolchain`, `cnd` and `cnd.source`; then `cnd.makeproject`, the `*.ui` modules and `cnd.editor`; debuggers, `cnd.remote*`, `cnd.lsp` and `cnd.meson` on top.
+- `dlight/` holds upstream dlight sources that NetBeans releases do not provide. There are no hand-written API stubs: take a missing API from a NetBeans release or from the submodule, do not imitate it.
+- APIs that NetBeans opens to listed friends only need an implementation dependency (`moduleDependencies` in `Nbm/pom.xml`). That works for modules with a fixed implementation version (`dlight.*`), not for those whose version is the IDE build hash (`terminal`, `options.editor`): never depend on the latter. This is why the C/C++ formatting option pages are left out of `layer.xml`.
+- Files that upstream ships next to a module (`release/`) go to `Nbm/src/main/release`; the executable bit is set by `CndInstaller.restored()`.
 - Dependency versions belong in the root `dependencyManagement`; several module POMs still repeat them inline.
+
+## Naming
+
+- New classes go to `io.github.nbplugins.cnd.<submodule code>` plus a functional subpackage. The code is the directory name without `cnd.` (`cnd.debugger.gdb2` → `...cnd.debugger.gdb2`, `Nbm` → `...cnd.nbm`, the module `cnd` → `...cnd.core`).
+- Upstream classes without substantial changes stay in `org.netbeans.*`. A substantially changed class moves to the new package and names the original in its comment: `Based on {@code org.netbeans.modules.cnd.<...>.Foo} (apache/netbeans, branch cnd).` Update references in `layer.xml`, manifests and `META-INF/services`. Build-only edits (imports, annotations, replaced API calls) are not substantial.
+- A test mirrors the package of its class: `Foo` → `FooTest`.
+
+## Copyright headers
+
+Modified or repackaged upstream files keep the ASF header and get `Modifications Copyright <year> nbplugins contributors` after it; new files get the nbplugins Apache 2.0 header; unmodified upstream files stay untouched. `build-scripts/update-copyright.py` (pre-commit hook and CI) does this for Java files changed since `main`; other file types are edited by hand.
 
 ## Pitfalls
 
-- Two source layouts exist. Some modules have packages directly under `src/main/java/org/...`; most have an extra level, `src/main/java/src/org/...`. Check before adding a file.
-- Resources (`Bundle.properties`, `layer.xml`, icons) sit next to the Java sources, and only a few POMs declare `<resources>` (e.g. `cnd.utils`). In the other modules the Maven build leaves them out of the output. Compiling does not show that a module works inside the IDE.
-- Only `cnd.utils` wires a `META-INF/MANIFEST.MF` into the jar; the other modules have no NetBeans module manifest yet.
-- Module POMs use `org.apache.netbeans.utilities:nbm-maven-plugin` without a version. The `pluginManagement` entry in the root POM names `org.codehaus.mojo:nbm-maven-plugin`, so its configuration does not apply to them.
+- Sources are in `src/main/java`, everything else except `.form` files in `src/main/resources`.
+- Compiling does not show that a module works inside the IDE: missing friend access, resources or release files appear only at run time. Check on a test machine, not on the developer desktop, in an IDE with a fresh `--userdir` and without system `cnd`, `cndext` and `dlight` clusters.

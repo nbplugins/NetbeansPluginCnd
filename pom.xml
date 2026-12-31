@@ -3,73 +3,45 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.netbeans.modules</groupId>
+    <groupId>io.github.nbplugins</groupId>
     <artifactId>cnd-parent</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>0.1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <name>NetBeans C/C++ Plugin Parent</name>
     <description>Parent POM for NetBeans C/C++ Plugin</description>
-
-    <repositories>
-        <repository>
-            <id>central</id>
-            <url>https://repo.maven.apache.org/maven2/</url>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-        <repository>
-            <id>apache-netbeans</id>
-            <url>https://repo.maven.apache.org/maven2/</url>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-        <repository>
-            <id>netbeans</id>
-            <url>https://bits.netbeans.org/maven2/</url>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
 
     <modules>
         <module>cnd/cnd</module>
         <module>cnd/cnd.api.project</module>
         <module>cnd/cnd.api.remote</module>
         <module>cnd/cnd.api.remote.ui</module>
-        <module>cnd/cnd.debugger.common2</module>
-        <module>cnd/cnd.debugger.gdb2</module>
         <module>cnd/cnd.dwarfdump</module>
         <module>cnd/cnd.editor</module>
-        <!-- Modules with missing dependencies - excluded for now -->
-        <module>cnd/cnd.lsp</module>
+        <module>cnd/cnd.lexer</module>
         <module>cnd/cnd.makeproject.source.bridge</module>
+        <module>cnd/cnd.makeproject</module>
+        <module>cnd/cnd.makeproject.ui</module>
         <module>cnd/cnd.meson</module>
         <module>cnd/cnd.script</module>
-        <!-- <module>cnd/cnd.remote.ui</module> -->  <!-- missing: many nativeexecution classes -->
-        <!-- <module>cnd/cnd.remote.projectui</module> -->
-        <!-- <module>cnd/cnd.kit</module> -->
         <module>cnd/cnd.source</module>
         <module>cnd/cnd.toolchain</module>
         <module>cnd/cnd.toolchain.ui</module>
         <module>cnd/cnd.ui</module>
         <module>cnd/cnd.utils</module>
         <module>cnd/cnd.utils.ui</module>
-        <module>NetbeansOldInternals/dlight.libs.common</module>
-        <module>NetbeansOldInternals/dlight.remote.stub</module>
-        <module>NetbeansOldInternals/project</module>
+        <!-- Not ported yet: they need cnd.makeproject, which does not build.
+        <module>cnd/cnd.debugger.common2</module>
+        <module>cnd/cnd.debugger.gdb2</module>
+        <module>cnd/cnd.lsp</module>
+        <module>cnd/cnd.remote</module>
+        <module>cnd/cnd.remote.projectui</module>
+        <module>cnd/cnd.remote.ui</module>
+        -->
+        <module>dlight/dlight.libs.common</module>
+        <module>dlight/dlight.remote</module>
+        <module>dlight/dlight.remote.ui</module>
+        <module>Nbm</module>
     </modules>
 
     <properties>
@@ -77,6 +49,7 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <netbeans.version>RELEASE290</netbeans.version>
+        <nbm.maven.plugin.version>14.4</nbm.maven.plugin.version>
     </properties>
 
     <dependencyManagement>
@@ -248,11 +221,6 @@
             </dependency>
             <dependency>
                 <groupId>org.netbeans.modules</groupId>
-                <artifactId>org-netbeans-modules-project</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.netbeans.modules</groupId>
                 <artifactId>org-netbeans-modules-projectuiapi</artifactId>
                 <version>${netbeans.version}</version>
             </dependency>
@@ -333,20 +301,18 @@
         <pluginManagement>
             <plugins>
 <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>nbm-maven-plugin</artifactId>
-                <version>4.1</version>
-                <configuration>
-                    <nbmGenerateClusterFile>true</nbmGenerateClusterFile>
-                    <validateManifest>false</validateManifest>
-                    <validateManifest>false</validateManifest>
-                    <verifyManifest>false</verifyManifest>
-                </configuration>
-            </plugin>
+                    <groupId>org.apache.netbeans.utilities</groupId>
+                    <artifactId>nbm-maven-plugin</artifactId>
+                    <version>${nbm.maven.plugin.version}</version>
+                </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>3.11.0</version>
+                    <configuration>
+                        <!-- JDK 23+ does not run annotation processors unless asked to -->
+                        <proc>full</proc>
+                    </configuration>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
