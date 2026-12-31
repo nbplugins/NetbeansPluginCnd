@@ -109,11 +109,23 @@ jobs:
         run: mvn versions:set -DnewVersion=${{ needs.calc_ver.outputs.project_ver }} --batch-mode
       - name: Build and test
         run: mvn install --batch-mode
+      # A re-run must not fail on, or replace, an .nbm that is already on the release
+      - name: Check for an existing release asset
+        id: asset
+        if: needs.calc_ver.outputs.release_flag == 'ON'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COUNT=$(gh release view "${{ needs.calc_ver.outputs.release_tag }}" --json assets \
+            -q '[.assets[] | select(.name | endswith(".nbm"))] | length')
+          if [[ "$COUNT" != "0" ]]; then
+            echo "present=true" >> $GITHUB_OUTPUT
+          fi
       - name: Upload artifact and release asset
         uses: nanoufo/action-upload-artifacts-and-release-assets@v2
         with:
           path: Nbm/target/*.nbm
-          upload-release-files: ${{ needs.calc_ver.outputs.release_flag == 'ON' }}
+          upload-release-files: ${{ needs.calc_ver.outputs.release_flag == 'ON' && steps.asset.outputs.present != 'true' }}
           release-upload-url: ${{ needs.calc_ver.outputs.release_upload_url }}
 
   release:

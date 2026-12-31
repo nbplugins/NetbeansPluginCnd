@@ -12,6 +12,7 @@ Port of the Apache NetBeans C/C++ support (CND) from the upstream Ant build to s
 
     mvn package                          # builds the plugin: Nbm/target/*.nbm
     mvn compile -pl cnd/cnd.utils -am    # one module and its in-reactor dependencies
+    mvn package -P release               # also a sources jar of all modules in Nbm/target
 
 There are no tests and no lint configuration. Upstream tests (`submodules/NetbeansCnd/cnd/<module>/test`) have not been ported.
 
@@ -19,7 +20,18 @@ Remote development (`cnd.remote`, `cnd.remote.ui`, `cnd.remote.projectui`) was r
 
 ## Releases
 
-GitHub only (`.github/workflows/build.yml`). The version is MAJOR.MINOR from the root POM plus the commit count. A first line `# MAJOR.MINOR (date)` in `CHANGELOG.md` is the release signal: `build-scripts/autotag.sh` then tags and publishes a release on `nbplugins/NetbeansPluginCnd`. Keep the heading `# Unreleased` otherwise. Changelog bullets are written in the past tense.
+GitHub only (`.github/workflows/build.yml`, `build-scripts/autotag.sh`), releases are published on `nbplugins/NetbeansPluginCnd`. The scheme is that of NetbeansPluginKotlin.
+
+CI computes the version from git tags: the base tag `MAJOR.MINOR` plus the commit count, or the last release tag `MAJOR.MINOR.N` plus the commits after it. The POMs hold `MAJOR.MINOR.0-SNAPSHOT`, of which CI reads only `MAJOR.MINOR`. Change it only with Maven, never by hand:
+
+    mvn versions:set -DnewVersion=0.2.0-SNAPSHOT -DgenerateBackupPoms=false
+
+- Starting a release is only that bump: CI creates the base tag.
+- Finishing a release is only adding the heading `# MAJOR.MINOR` or `# MAJOR.MINOR (YYYY-MM-DD)`, matching the POM, to `CHANGELOG.md`; commit it as "Requested release MAJOR.MINOR". CI then tags, publishes a GitHub release and renames the heading to `MAJOR.MINOR.N`.
+
+`CHANGELOG.md`: during development add bullets at the very top, newest first, without a heading. Each starts with a past-tense verb, describes the change as the user sees it and is committed together with that change. Every user-visible change needs one; refactorings, CI changes and fixes of unreleased features do not. A later change of an unreleased feature updates its bullet.
+
+Commit subjects start with a past-tense verb too.
 
 ## Architecture
 

@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.meson.project;
 
 import com.google.gson.Gson;
@@ -37,7 +40,6 @@ import org.netbeans.spi.project.ActionProvider;
 import org.netbeans.spi.project.ui.support.ProjectSensitiveActions;
 import org.openide.LifecycleManager;
 import org.openide.filesystems.FileUtil;
-import org.openide.modules.InstalledFileLocator;
 import org.openide.util.Lookup;
 import org.openide.util.NbBundle;
 
@@ -74,7 +76,8 @@ public class ActionProviderImpl implements ActionProvider {
 
     @Override
     public void invokeAction(String action, Lookup context) throws IllegalArgumentException {
-        File module = InstalledFileLocator.getDefault().locate("modules/org-netbeans-modules-cnd-meson.jar", "org.netbeans.modules.cnd.meson", false);
+        // Runner is started in a separate JVM, from the jar it was loaded from
+        File module = FileUtil.archiveOrDirForURL(Runner.class.getProtectionDomain().getCodeSource().getLocation());
 
         ExecutionDescriptor executionDescriptor =
             new ExecutionDescriptor()

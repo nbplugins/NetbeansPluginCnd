@@ -42,6 +42,8 @@
           <licenseFile>../LICENSE</licenseFile>
           <licenseName>Apache License, Version 2.0</licenseName>
           <verifyRuntime>warn</verifyRuntime>
+          <!-- gson is an OSGi bundle of the IDE: depend on it instead of shipping a second copy -->
+          <useOSGiDependencies>true</useOSGiDependencies>
           <!-- files installed next to the modules, found through InstalledFileLocator -->
           <nbmResources>
             <nbmResource>
@@ -65,15 +67,83 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-jar-plugin</artifactId>
-        <configuration>
-          <archive>
-            <manifestFile>${project.build.outputDirectory}/META-INF/MANIFEST.MF</manifestFile>
-          </archive>
-        </configuration>
+        <executions>
+          <!-- only the main jar has the module manifest, not the sources jar -->
+          <execution>
+            <id>default-jar</id>
+            <configuration>
+              <archive>
+                <manifestFile>${project.build.outputDirectory}/META-INF/MANIFEST.MF</manifestFile>
+              </archive>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <profile>
+      <id>release</id>
+      <build>
+        <plugins>
+          <!-- one sources jar with the sources of all modules; submodules are not part of it -->
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-antrun-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>collect-sources</id>
+                <phase>prepare-package</phase>
+                <goals>
+                  <goal>run</goal>
+                </goals>
+                <configuration>
+                  <target>
+                    <delete dir="${project.build.directory}/all-sources"/>
+                    <copy todir="${project.build.directory}/all-sources">
+                      <fileset dir="${project.basedir}/.."
+                               includes="Nbm/src/main/java/**,Nbm/src/main/resources/**,cnd/*/src/main/java/**,cnd/*/src/main/resources/**,dlight/*/src/main/java/**,dlight/*/src/main/resources/**"/>
+                      <regexpmapper handledirsep="true" from="^.*/src/main/(java|resources)/(.*)$" to="\2"/>
+                    </copy>
+                    <copy todir="${project.build.directory}/all-sources/META-INF">
+                      <fileset dir="${project.basedir}/.." includes="LICENSE,NOTICE"/>
+                    </copy>
+                  </target>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-jar-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>all-sources-jar</id>
+                <phase>package</phase>
+                <goals>
+                  <goal>jar</goal>
+                </goals>
+                <configuration>
+                  <classesDirectory>${project.build.directory}/all-sources</classesDirectory>
+                  <classifier>sources</classifier>
+                  <!-- replaces the default exclusion of package.html -->
+                  <excludes>
+                    <exclude>**/*.orig</exclude>
+                  </excludes>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
   <dependencies>
+    <dependency>
+      <groupId>com.google.code.gson</groupId>
+      <artifactId>gson</artifactId>
+    </dependency>
+
     <dependency>
       <groupId>org.netbeans.api</groupId>
       <artifactId>org-netbeans-api-annotations-common</artifactId>
@@ -386,6 +456,10 @@
     <dependency>
       <groupId>${project.groupId}</groupId>
       <artifactId>org.netbeans.modules.cnd.makeproject.ui</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>org.netbeans.modules.cnd.meson</artifactId>
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
