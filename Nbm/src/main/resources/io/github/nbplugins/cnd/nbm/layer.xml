@@ -22,7 +22,7 @@
 <!--
     Modifications Copyright 2026 nbplugins contributors
 
-    Merged from the layers of cnd.utils, cnd.lexer, cnd.source, cnd.editor, cnd.toolchain, cnd.toolchain.ui, cnd.ui, cnd.script, cnd.makeproject, cnd.makeproject.ui
+    Merged from the layers of cnd.utils, cnd.lexer, cnd.source, cnd.editor, cnd.toolchain, cnd.toolchain.ui, cnd.ui, cnd.script, cnd.makeproject, cnd.makeproject.ui, cnd.debugger.common2
     (formatting option pages left out)
     (apache/netbeans, branch cnd).
 -->
@@ -2300,6 +2300,28 @@
                     <file name="generate-fold-popup">
                         <attr name="position" intvalue="4200" />
                     </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-actions-NewBreakpointAction.instance">
+                        <attr name="position" intvalue="200" />
+                    </file>
+                    <file name="org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.instance" />
+                        <attr name="position" intvalue="300" />
+                    </file>
+                    <file name="org-netbeans-modules-debugger-ui-actions-AddWatchAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-AddWatchAction.instance" />
+                        <attr name="position" intvalue="400" />
+                    </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-EvaluateAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-EvaluateAction.instance" />
+                        <attr name="position" intvalue="450" />
+                    </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-actions-DisassemblerWindowAction.instance">
+                        <attr name="position" intvalue="500" />
+                    </file>
+                    <file name="Separator0.instance">
+                        <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                        <attr name="position" intvalue="600" />
+                    </file>
                 </folder>
                 <folder name="Toolbars">
                     <folder name="Default">
@@ -2338,6 +2360,15 @@
                     <attr name="instanceOf" stringvalue="org.netbeans.modules.editor.indent.spi.IndentTask$Factory" />
                     <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.editor.indent.CppIndentFactory" />
                 </file>
+                <folder name="GlyphGutterActions">
+                    <file name="org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.instance" />
+                        <attr name="position" intvalue="500" />
+                    </file>
+                </folder>
+                <folder name="ToolTips">
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-EvalAnnotation.instance" />
+                </folder>
             </folder>
             <folder name="x-c++">
                 <file name="language.instance">
@@ -2457,6 +2488,28 @@
                     <file name="generate-fold-popup">
                         <attr name="position" intvalue="4200" />
                     </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-actions-NewBreakpointAction.instance">
+                        <attr name="position" intvalue="200" />
+                    </file>
+                    <file name="org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.instance" />
+                        <attr name="position" intvalue="300" />
+                    </file>
+                    <file name="org-netbeans-modules-debugger-ui-actions-AddWatchAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-AddWatchAction.instance" />
+                        <attr name="position" intvalue="400" />
+                    </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-EvaluateAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-EvaluateAction.instance" />
+                        <attr name="position" intvalue="450" />
+                    </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-actions-DisassemblerWindowAction.instance">
+                        <attr name="position" intvalue="500" />
+                    </file>
+                    <file name="Separator0.instance">
+                        <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                        <attr name="position" intvalue="600" />
+                    </file>
                 </folder>
                 <folder name="Toolbars">
                     <folder name="Default">
@@ -2495,6 +2548,15 @@
                     <attr name="instanceOf" stringvalue="org.netbeans.modules.editor.indent.spi.IndentTask$Factory" />
                     <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.editor.indent.CppIndentFactory" />
                 </file>
+                <folder name="GlyphGutterActions">
+                    <file name="org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.instance" />
+                        <attr name="position" intvalue="500" />
+                    </file>
+                </folder>
+                <folder name="ToolTips">
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-EvalAnnotation.instance" />
+                </folder>
             </folder>
             <folder name="x-h">
                 <file name="language.instance">
@@ -2614,6 +2676,28 @@
                     <file name="generate-fold-popup">
                         <attr name="position" intvalue="4200" />
                     </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-actions-NewBreakpointAction.instance">
+                        <attr name="position" intvalue="200" />
+                    </file>
+                    <file name="org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.instance" />
+                        <attr name="position" intvalue="300" />
+                    </file>
+                    <file name="org-netbeans-modules-debugger-ui-actions-AddWatchAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-AddWatchAction.instance" />
+                        <attr name="position" intvalue="400" />
+                    </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-EvaluateAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-EvaluateAction.instance" />
+                        <attr name="position" intvalue="450" />
+                    </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-actions-DisassemblerWindowAction.instance">
+                        <attr name="position" intvalue="500" />
+                    </file>
+                    <file name="Separator0.instance">
+                        <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                        <attr name="position" intvalue="600" />
+                    </file>
                 </folder>
                 <folder name="Toolbars">
                     <folder name="Default">
@@ -2652,6 +2736,15 @@
                     <attr name="instanceOf" stringvalue="org.netbeans.modules.editor.indent.spi.IndentTask$Factory" />
                     <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.editor.indent.CppIndentFactory" />
                 </file>
+                <folder name="GlyphGutterActions">
+                    <file name="org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.instance" />
+                        <attr name="position" intvalue="500" />
+                    </file>
+                </folder>
+                <folder name="ToolTips">
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-EvalAnnotation.instance" />
+                </folder>
             </folder>
             <folder name="x-fortran">
                 <file name="language.instance">
@@ -2732,6 +2825,28 @@
                         <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
                         <attr name="position" intvalue="4100" />
                     </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-actions-NewBreakpointAction.instance">
+                        <attr name="position" intvalue="200" />
+                    </file>
+                    <file name="org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.instance" />
+                        <attr name="position" intvalue="300" />
+                    </file>
+                    <file name="org-netbeans-modules-debugger-ui-actions-AddWatchAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-AddWatchAction.instance" />
+                        <attr name="position" intvalue="400" />
+                    </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-EvaluateAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-EvaluateAction.instance" />
+                        <attr name="position" intvalue="450" />
+                    </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-actions-DisassemblerWindowAction.instance">
+                        <attr name="position" intvalue="500" />
+                    </file>
+                    <file name="Separator0.instance">
+                        <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                        <attr name="position" intvalue="600" />
+                    </file>
                 </folder>
                 <folder name="Toolbars">
                     <folder name="Default">
@@ -2760,6 +2875,15 @@
                     <attr name="instanceOf" stringvalue="org.netbeans.modules.editor.indent.spi.IndentTask$Factory" />
                     <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.editor.fortran.indent.FortranIndentFactory" />
                 </file>
+                <folder name="GlyphGutterActions">
+                    <file name="org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.instance" />
+                        <attr name="position" intvalue="500" />
+                    </file>
+                </folder>
+                <folder name="ToolTips">
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-EvalAnnotation.instance" />
+                </folder>
             </folder>
             <folder name="x-cnd+sourcefile">
                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.Bundle" />
@@ -2944,6 +3068,111 @@
                     </folder>
                 </folder>
             </folder>
+            <folder name="x-yacc">
+                <folder name="Popup">
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-actions-NewBreakpointAction.instance">
+                        <attr name="position" intvalue="200" />
+                    </file>
+                    <file name="org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.instance" />
+                        <attr name="position" intvalue="300" />
+                    </file>
+                    <file name="org-netbeans-modules-debugger-ui-actions-AddWatchAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-AddWatchAction.instance" />
+                        <attr name="position" intvalue="400" />
+                    </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-EvaluateAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-EvaluateAction.instance" />
+                        <attr name="position" intvalue="450" />
+                    </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-actions-DisassemblerWindowAction.instance">
+                        <attr name="position" intvalue="500" />
+                    </file>
+                    <file name="Separator0.instance">
+                        <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                        <attr name="position" intvalue="600" />
+                    </file>
+                </folder>
+                <folder name="GlyphGutterActions">
+                    <file name="org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.instance" />
+                        <attr name="position" intvalue="500" />
+                    </file>
+                </folder>
+                <folder name="ToolTips">
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-EvalAnnotation.instance" />
+                </folder>
+            </folder>
+            <folder name="x-asm">
+                <folder name="SideBar">
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-assembly-DisInfoPanel$Factory.instance">
+                        <attr name="location" stringvalue="South" />
+                        <attr name="scrollable" boolvalue="false" />
+                        <attr name="position" intvalue="2500" />
+                    </file>
+                </folder>
+                <folder name="GlyphGutterActions">
+                    <file name="org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.instance" />
+                        <attr name="position" intvalue="500" />
+                    </file>
+                </folder>
+                <folder name="Popup">
+                    <file name="org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.instance" />
+                        <attr name="position" intvalue="300" />
+                    </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-actions-MemoryWindowAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-MemoryWindowAction.instance" />
+                        <attr name="position" intvalue="400" />
+                    </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-actions-RegistersWindowAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-RegistersWindowAction.instance" />
+                        <attr name="position" intvalue="500" />
+                    </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-actions-GoToSourceAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-GoToSourceAction.instance" />
+                        <attr name="position" intvalue="600" />
+                    </file>
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-actions-ShowCurrentDisStatementAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-ShowCurrentDisStatementAction.instance" />
+                        <attr name="position" intvalue="700" />
+                    </file>
+                    <file name="Separator800.instance">
+                        <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                        <attr name="position" intvalue="800" />
+                    </file>
+                </folder>
+                <folder name="ToolTips">
+                    <file name="org-netbeans-modules-cnd-debugger-common2-debugger-EvalAnnotation.instance" />
+                </folder>
+            </folder>
+        </folder>
+        <folder name="AnnotationTypes">
+            <file name="Dbx_PC.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_PC.xml" />
+            <file name="Dbx_Bpt.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt.xml" />
+            <file name="Dbx_Bpt_broken.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_broken.xml" />
+            <file name="Dbx_Bpt_broken_dis.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_broken_dis.xml" />
+            <file name="Dbx_Bpt_dis.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_dis.xml" />
+            <file name="Dbx_Bpt_cmpx.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_cmpx.xml" />
+            <file name="Dbx_Bpt_cmpx_broken.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_cmpx_broken.xml" />
+            <file name="Dbx_Bpt_cmpx_broken_dis.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_cmpx_broken_dis.xml" />
+            <file name="Dbx_Bpt_cmpx_dis.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_cmpx_dis.xml" />
+            <file name="Dbx_Bpt_diverse.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_diverse.xml" />
+            <file name="Dbx_Bpt_multi.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_multi.xml" />
+            <file name="Dbx_Bpt_multi_broken.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_multi_broken.xml" />
+            <file name="Dbx_Bpt_multi_broken_dis.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_multi_broken_dis.xml" />
+            <file name="Dbx_Bpt_multi_dis.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_multi_dis.xml" />
+            <file name="Dbx_Bpt_compound.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_compound.xml" />
+            <file name="Dbx_Bpt_compound_hit.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_compound_hit.xml" />
+            <file name="Dbx_Bpt_hit.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_hit.xml" />
+            <file name="Dbx_Bpt_hit_broken.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_hit_broken.xml" />
+            <file name="Dbx_Bpt_hit_broken_dis.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_hit_broken_dis.xml" />
+            <file name="Dbx_Bpt_hit_dis.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_hit_dis.xml" />
+            <file name="Dbx_Bpt_cmpx_hit.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_cmpx_hit.xml" />
+            <file name="Dbx_Bpt_cmpx_hit_broken.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_cmpx_hit_broken.xml" />
+            <file name="Dbx_Bpt_cmpx_hit_broken_dis.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_cmpx_hit_broken_dis.xml" />
+            <file name="Dbx_Bpt_cmpx_hit_dis.xml" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/annotations/Dbx_Bpt_cmpx_hit_dis.xml" />
         </folder>
     </folder>
     <folder name="Loaders">
@@ -3836,6 +4065,11 @@
                         <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
                         <attr name="position" intvalue="200" />
                     </file>
+                    <file name="DebugCoreNodeAction.instance">
+                        <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.DebugCoreNodeAction" />
+                        <attr name="position" intvalue="120" />
+                        <attr name="misplaced.action.allowed" boolvalue="true" />
+                    </file>
                 </folder>
             </folder>
         </folder>
@@ -4532,6 +4766,144 @@
                 <attr name="instanceCreate" methodvalue="org.netbeans.modules.cnd.makeproject.ui.actions.NewTestActionFactory.createNewTestsSubmenu" />
             </file>
         </folder>
+        <folder name="Debug">
+            <file name="org-netbeans-modules-debugger-ui-actions-KillAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction" />
+                <attr name="instanceCreate" methodvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction.createKillAction" />
+                <attr name="instanceOf" stringvalue="javax.swing.Action" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction" />
+                <attr name="instanceCreate" methodvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction.createToggleBreakpointAction" />
+                <attr name="instanceOf" stringvalue="javax.swing.Action" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-RunToCursorAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction" />
+                <attr name="instanceCreate" methodvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction.createRunToCursorAction" />
+                <attr name="instanceOf" stringvalue="javax.swing.Action" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-RunIntoMethodAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction" />
+                <attr name="instanceCreate" methodvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction.createRunIntoMethodAction" />
+                <attr name="instanceOf" stringvalue="javax.swing.Action" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-RunToFunctionAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.RunToFunctionAction" />
+                <attr name="instanceOf" stringvalue="javax.swing.Action" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-ContinueAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction" />
+                <attr name="instanceCreate" methodvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction.createContinueAction" />
+                <attr name="instanceOf" stringvalue="javax.swing.Action" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-StepIntoAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction" />
+                <attr name="instanceCreate" methodvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction.createStepIntoAction" />
+                <attr name="instanceOf" stringvalue="javax.swing.Action" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-StepOutAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction" />
+                <attr name="instanceCreate" methodvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction.createStepOutAction" />
+                <attr name="instanceOf" stringvalue="javax.swing.Action" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-StepOverAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction" />
+                <attr name="instanceCreate" methodvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction.createStepOverAction" />
+                <attr name="instanceOf" stringvalue="javax.swing.Action" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-PauseAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction" />
+                <attr name="instanceCreate" methodvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction.createPauseAction" />
+                <attr name="instanceOf" stringvalue="javax.swing.Action" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-PopLastDebuggerCallAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.PopLastDebuggerCallAction" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-ConnectAction.instance" />
+            <file name="org-netbeans-modules-debugger-ui-actions-AddBreakpointAction.instance" />
+            <file name="org-netbeans-modules-debugger-ui-actions-FixAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction" />
+                <attr name="instanceCreate" methodvalue="org.netbeans.modules.debugger.ui.actions.DebuggerAction.createFixAction" />
+                <attr name="instanceOf" stringvalue="javax.swing.Action" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-DebugCoreAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.DebugCoreAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-NewBreakpointAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.NewBreakpointAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-ClearAllBreakpointsAction.instance">
+                <attr name="instanceCreate" methodvalue="org.netbeans.modules.cnd.debugger.common2.debugger.breakpoints.BreakpointFilter$DeleteAllAction.getAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-DisableAllBreakpointsAction.instance">
+                <attr name="instanceCreate" methodvalue="org.netbeans.modules.cnd.debugger.common2.debugger.breakpoints.BreakpointFilter$DisableAllAction.getAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-EnableAllBreakpointsAction.instance">
+                <attr name="instanceCreate" methodvalue="org.netbeans.modules.cnd.debugger.common2.debugger.breakpoints.BreakpointFilter$EnableAllAction.getAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-DetachAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.DetachAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-RerunAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.RerunAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-TerminateProcessAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.TerminateProcessAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-MemoryWindowAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.MemoryWindowAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-RegistersWindowAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.RegistersWindowAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-EvaluateAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.EvaluateAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-EvaluationWindowAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.EvaluationWindowAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-ContinueAtAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.ContinueAtAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-DisassemblerWindowAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.DisassemblerWindowAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-StepInstAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.StepInstAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-StepOverInstAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.StepOverInstAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-StepOutInstAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.StepOutInstAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-RunToCursorInstAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.RunToCursorInstAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-PopToCurrentFrameAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.PopToCurrentFrameAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-ConsoleWindowAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.ConsoleWindowAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-CaptureListenAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.capture.CaptureListenAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-GoToSourceAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.GoToSourceAction" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-ShowCurrentDisStatementAction.instance">
+                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.debugger.common2.debugger.actions.ShowCurrentDisStatementAction" />
+            </file>
+        </folder>
+        <folder name="Window">
+            <file name="org-netbeans-modules-cnd-debugger-common2-debugger-io-ConsoleAction.instance">
+                <attr name="component" methodvalue="org.netbeans.modules.cnd.debugger.common2.debugger.io.ConsoleTopComponent.findInstance" />
+                <attr name="displayName" bundlevalue="org.netbeans.modules.cnd.debugger.common2.debugger.io.Bundle#CTL_ConsoleAction" />
+                <attr name="iconBase" stringvalue="org/netbeans/modules/cnd/debugger/common2/icons/debugger_console.png" />
+                <attr name="instanceCreate" methodvalue="org.openide.windows.TopComponent.openAction" />
+            </file>
+        </folder>
     </folder>
     <folder name="Menu">
         <folder name="BuildProject">
@@ -4539,6 +4911,169 @@
                 <attr name="originalFile" stringvalue="Actions/Project/org-netbeans-modules-cnd-makeproject-ui-actions-BatchBuildAction.instance" />
                 <attr name="position" intvalue="210" />
             </file>
+        </folder>
+        <folder name="Tools">
+	    
+	</folder>
+        <folder name="RunProject">
+            <file name="org-netbeans-modules-debugger-ui-actions-ConnectAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ConnectAction.instance" />
+                <attr name="position" intvalue="600" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-DebugCoreAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-DebugCoreAction.instance" />
+                <attr name="position" intvalue="610" />
+            </file>
+            <file name="Separator620.instance">
+                <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                <attr name="position" intvalue="615" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-KillAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-KillAction.instance" />
+                <attr name="position" intvalue="700" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-TerminateProcessAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-TerminateProcessAction.instance" />
+                <attr name="position" intvalue="720" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-DetachAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-DetachAction.instance" />
+                <attr name="position" intvalue="730" />
+            </file>
+            <file name="Separator11.instance">
+                <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                <attr name="position" intvalue="800" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-RerunAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-RerunAction.instance" />
+                <attr name="position" intvalue="890" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-PauseAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-PauseAction.instance" />
+                <attr name="position" intvalue="900" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-ContinueAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ContinueAction.instance" />
+                <attr name="position" intvalue="1000" />
+            </file>
+            <file name="Separator2.instance">
+                <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                <attr name="position" intvalue="1100" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-StepOverAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-StepOverAction.instance" />
+                <attr name="position" intvalue="1200" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-StepIntoAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-StepIntoAction.instance" />
+                <attr name="position" intvalue="1400" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-StepOutAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-StepOutAction.instance" />
+                <attr name="position" intvalue="1500" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-RunToCursorAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-RunToCursorAction.instance" />
+                <attr name="position" intvalue="1600" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-RunToFunctionAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-RunToFunctionAction.instance" />
+                <attr name="position" intvalue="1710" />
+            </file>
+            <file name="Separator3.instance">
+                <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                <attr name="position" intvalue="1800" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-FixAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-FixAction.instance" />
+                <attr name="position" intvalue="1900" />
+            </file>
+            <file name="Separator4.instance">
+                <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                <attr name="position" intvalue="2000" />
+            </file>
+            <folder name="Stack">
+                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.debugger.common2.Bundle" />
+                <attr name="SystemFileSystem.icon" urlvalue="nbresloc:/org/netbeans/modules/debugger/resources/actions/Folder.gif" />
+                <attr name="position" intvalue="2100" />
+                <file name="org-netbeans-modules-debugger-ui-actions-MakeCalleeCurrentAction.shadow">
+                    <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-MakeCalleeCurrentAction.instance" />
+                    <attr name="position" intvalue="100" />
+                </file>
+                <file name="org-netbeans-modules-debugger-ui-actions-MakeCallerCurrentAction.shadow">
+                    <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-MakeCallerCurrentAction.instance" />
+                    <attr name="position" intvalue="200" />
+                </file>
+                <file name="Separator5.instance">
+                    <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                    <attr name="position" intvalue="300" />
+                </file>
+                <file name="org-netbeans-modules-debugger-ui-actions-PopTopmostCallAction.shadow">
+                    <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-PopTopmostCallAction.instance" />
+                    <attr name="position" intvalue="400" />
+                </file>
+                <file name="org-netbeans-modules-cnd-debugger-common2-PopToCurrentFrameAction.shadow">
+                    <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-PopToCurrentFrameAction.instance" />
+                    <attr name="position" intvalue="410" />
+                </file>
+                <file name="org-netbeans-modules-cnd-debugger-common2-PopLastDebuggerCallAction.shadow">
+                    <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-PopLastDebuggerCallAction.instance" />
+                    <attr name="position" intvalue="420" />
+                </file>
+            </folder>
+            <file name="Separator6.instance">
+                <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                <attr name="position" intvalue="2200" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ToggleBreakpointAction.instance" />
+                <attr name="position" intvalue="2300" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-AddBreakpointAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-AddBreakpointAction.instance" />
+                <attr name="position" intvalue="2400" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-AddWatchAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-AddWatchAction.instance" />
+                <attr name="position" intvalue="2500" />
+            </file>
+        </folder>
+        <folder name="Window">
+            <folder name="Debug">
+                <attr name="position" intvalue="1000" />
+                <file name="org-netbeans-modules-cnd-debugger-common2-EvaluationWindowAction.shadow">
+                    <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-EvaluationWindowAction.instance" />
+                    <attr name="position" intvalue="850" />
+                </file>
+                <file name="Separator910.instance">
+                    <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                    <attr name="position" intvalue="910" />
+                </file>
+                <file name="org-netbeans-modules-cnd-debugger-common2-DisassemblerWindowAction.shadow">
+                    <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-DisassemblerWindowAction.instance" />
+                    <attr name="position" intvalue="950" />
+                </file>
+                <file name="org-netbeans-modules-cnd-debugger-common2-MemoryWindowAction.shadow">
+                    <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-MemoryWindowAction.instance" />
+                    <attr name="position" intvalue="1100" />
+                </file>
+                <file name="org-netbeans-modules-cnd-debugger-common2-RegistersWindowAction.shadow">
+                    <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-RegistersWindowAction.instance" />
+                    <attr name="position" intvalue="1200" />
+                </file>
+                <file name="Separator1210.instance">
+                    <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                    <attr name="position" intvalue="1210" />
+                </file>
+                <file name="ConsoleAction.shadow">
+                    <attr name="originalFile" stringvalue="Actions/Window/org-netbeans-modules-cnd-debugger-common2-debugger-io-ConsoleAction.instance" />
+                    <attr name="position" intvalue="1450" />
+                </file>
+                <file name="Separator1590.instance">
+                    <attr name="instanceClass" stringvalue="javax.swing.JSeparator" />
+                    <attr name="position" intvalue="1590" />
+                </file>
+            </folder>
         </folder>
     </folder>
     <folder name="Projects">
@@ -4708,5 +5243,115 @@
                 
             </folder>
         </folder>
+    </folder>
+    <folder name="Toolbars">
+        <folder name="Build">
+		
+
+		
+
+		 
+	    </folder>
+        <folder name="Debug">
+            <file name="org-netbeans-modules-debugger-ui-actions-KillAction.shadow">
+                <attr name="position" intvalue="100" />
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-KillAction.instance" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-RerunAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-RerunAction.instance" />
+                <attr name="position" intvalue="110" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-PauseAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-PauseAction.instance" />
+                <attr name="position" intvalue="200" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-ContinueAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-ContinueAction.instance" />
+                <attr name="position" intvalue="300" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-StepOverAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-StepOverAction.instance" />
+                <attr name="position" intvalue="400" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-StepIntoAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-StepIntoAction.instance" />
+                <attr name="position" intvalue="600" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-StepOutAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-StepOutAction.instance" />
+                <attr name="position" intvalue="700" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-RunToCursorAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-RunToCursorAction.instance" />
+                <attr name="position" intvalue="800" />
+            </file>
+            <file name="org-netbeans-modules-cnd-debugger-common2-RunToFunctionAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-cnd-debugger-common2-RunToFunctionAction.instance" />
+                <attr name="position" intvalue="855" />
+            </file>
+            <file name="org-netbeans-modules-debugger-ui-actions-FixAction.shadow">
+                <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-FixAction.instance" />
+                <attr name="position" intvalue="900" />
+            </file>
+        </folder>
+    </folder>
+    <folder name="DbxGui">
+	
+    </folder>
+    <folder name="Windows2">
+        <folder name="Components">
+            <file name="ConsoleTopComponent.settings" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/components/ConsoleTopComponentSettings.xml" />
+            <file name="EvaluationWindow.settings" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/components/EvaluationWindow.settings" />
+            <file name="MemoryWindow.settings" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/components/MemoryWindow.settings" />
+            <file name="RegistersWindow.settings" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/components/RegistersWindow.settings" />
+        </folder>
+        <folder name="Modes">
+            <folder name="output">
+                <file name="ConsoleTopComponent.wstcref" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/modes/output/ConsoleTopComponentWstcref.xml">
+                    <attr name="position" intvalue="114" />
+                </file>
+                <file name="watches.wstcref" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/modes/output/watches.wstcref">
+                    <attr name="position" intvalue="314" />
+                </file>
+                <file name="locals.wstcref" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/modes/output/locals.wstcref">
+                    <attr name="position" intvalue="714" />
+                </file>
+                <file name="sessions.wstcref" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/modes/output/sessions.wstcref">
+                    <attr name="position" intvalue="1014" />
+                </file>
+                <file name="threads.wstcref" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/modes/output/threads.wstcref">
+                    <attr name="position" intvalue="1114" />
+                </file>
+                <file name="MemoryWindow.wstcref" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/modes/debugger/MemoryWindow.wstcref">
+                    <attr name="position" intvalue="1314" />
+                </file>
+                <file name="RegistersWindow.wstcref" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/modes/debugger/RegistersWindow.wstcref">
+                    <attr name="position" intvalue="1414" />
+                </file>
+                <file name="EvaluationWindow.wstcref" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/modes/debugger/EvaluationWindow.wstcref">
+                    <attr name="position" intvalue="514" />
+                </file>
+            </folder>
+            <folder name="debugger">
+
+		
+
+	    </folder>
+            <folder name="editor">
+		
+	    </folder>
+        </folder>
+        <folder name="Groups">
+            <folder name="debugger">
+                <file name="MemoryWindow.wstcgrp" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/groups/debugger/MemoryWindow.wstcgrp" />
+                <file name="EvaluationWindow.wstcgrp" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/groups/debugger/EvaluationWindow.wstcgrp" />
+                <file name="RegistersWindow.wstcgrp" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/groups/debugger/RegistersWindow.wstcgrp" />
+            </folder>
+        </folder>
+    </folder>
+    <folder name="Shortcuts">
+        <file name="DA-Pause.shadow">
+            <attr name="originalFile" stringvalue="Actions/Debug/org-netbeans-modules-debugger-ui-actions-PauseAction.instance" />
+        </file>
     </folder>
 </filesystem>

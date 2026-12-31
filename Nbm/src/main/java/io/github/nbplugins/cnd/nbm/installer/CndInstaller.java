@@ -30,6 +30,20 @@ public final class CndInstaller extends ModuleInstall {
 
     private static final Logger LOG = Logger.getLogger(CndInstaller.class.getName());
 
+    /** Opens the terminal API to the debugger before any of its classes is loaded. */
+    @Override
+    public void validate() {
+        try {
+            FriendAccess.befriend(CndInstaller.class,
+                    "org.netbeans.lib.terminalemulator",
+                    "org.netbeans.modules.terminal",
+                    "org.netbeans.modules.terminal.nb");
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            // the rest of the plugin works without the terminal
+            LOG.log(Level.WARNING, "No access to the terminal API: the C/C++ debugger will not work", ex);
+        }
+    }
+
     /**
      * Makes the run wrapper script executable: the NBM is built without the list of
      * executable files, so the IDE unpacks the script as a plain file.
@@ -44,9 +58,10 @@ public final class CndInstaller extends ModuleInstall {
         }
     }
 
-    /** Lets the toolchain support know that the IDE is shutting down. */
+    /** Lets the toolchain support and the debugger know that the IDE is shutting down. */
     @Override
     public void close() {
         SharedClassObject.findObject(org.netbeans.modules.cnd.toolchain.Installer.class, true).close();
+        SharedClassObject.findObject(org.netbeans.modules.cnd.debugger.common2.DbgGuiModule.class, true).close();
     }
 }

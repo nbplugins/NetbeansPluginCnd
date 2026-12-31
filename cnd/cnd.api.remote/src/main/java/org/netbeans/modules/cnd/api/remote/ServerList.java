@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 
 package org.netbeans.modules.cnd.api.remote;
 
@@ -152,7 +155,8 @@ public class ServerList {
 
         @Override
         public boolean isDeleted() {
-            return true;
+            // this record stands for the local host when there is no remote support
+            return false;
         }
 
         @Override

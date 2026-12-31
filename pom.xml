@@ -30,9 +30,9 @@
         <module>cnd/cnd.ui</module>
         <module>cnd/cnd.utils</module>
         <module>cnd/cnd.utils.ui</module>
-        <!-- Not ported yet: they need cnd.makeproject, which does not build.
         <module>cnd/cnd.debugger.common2</module>
         <module>cnd/cnd.debugger.gdb2</module>
+        <!-- Not ported yet: not built.
         <module>cnd/cnd.lsp</module>
         <module>cnd/cnd.remote</module>
         <module>cnd/cnd.remote.projectui</module>
