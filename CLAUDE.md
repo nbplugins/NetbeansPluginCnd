@@ -92,7 +92,13 @@ CI computes the version from git tags: the base tag `MAJOR.MINOR` plus the commi
     mvn versions:set -DnewVersion=0.2.0-SNAPSHOT -DgenerateBackupPoms=false
 
 - Starting a release is only that bump: CI creates the base tag.
-- Finishing a release is only adding the heading `# MAJOR.MINOR` or `# MAJOR.MINOR (YYYY-MM-DD)`, matching the POM, to `CHANGELOG.md`; commit it as "Requested release MAJOR.MINOR". CI then tags, publishes a GitHub release and renames the heading to `MAJOR.MINOR.N`.
+- Finishing a release is only adding the heading `# MAJOR.MINOR` or `# MAJOR.MINOR (YYYY-MM-DD)`, matching the POM, as the first line of `CHANGELOG.md`; commit it as "Requested release MAJOR.MINOR". CI then tags, publishes a GitHub release and renames the heading to `MAJOR.MINOR.N`.
+
+CI creates tags and releases only in `nbplugins/NetbeansPluginCnd`, on a push to (or a manual run on) `main` or `release/*`: a release is requested by merging the heading there. Pull requests and forks only build the NBM.
+
+- The release notes are the bullets under the new heading, up to the next one. Without a date the heading gets that of the release.
+- CI commits "Released MAJOR.MINOR.N" to the branch it releases from: pull it before further work.
+- If publishing fails, the next run on that branch removes the draft release and its tag. The heading is already renamed by then, so request the release again.
 
 ## Working rules
 
