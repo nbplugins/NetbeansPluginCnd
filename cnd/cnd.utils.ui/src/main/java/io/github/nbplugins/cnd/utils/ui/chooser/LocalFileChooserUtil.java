@@ -22,6 +22,10 @@
 
 package io.github.nbplugins.cnd.utils.ui.chooser;
 
+import java.awt.Component;
+import java.awt.FileDialog;
+import java.awt.Frame;
+import java.awt.HeadlessException;
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
@@ -37,6 +41,7 @@ import org.openide.filesystems.FileSystem;
 import org.openide.util.Exceptions;
 import org.openide.util.ImageUtilities;
 import org.openide.util.RequestProcessor;
+import org.openide.util.Utilities;
 
 /**
  * File choosers of the local file system. The host arguments are kept from the
@@ -108,13 +113,7 @@ public final class LocalFileChooserUtil {
      * @param initialPath the directory to show, or the file to select
      */
     public static JFileChooser createFileChooser(String initialPath) {
-        JFileChooser fileChooser = new JFileChooser() {
-            @Override
-            public File getSelectedFile() {
-                File result = super.getSelectedFile();
-                return result == null ? getCurrentDirectory() : result;
-            }
-        };
+        JFileChooser fileChooser = new LocalFileChooser();
         fileChooser.setFileHidingEnabled(false);
         show(fileChooser, initialPath);
         return fileChooser;
@@ -161,6 +160,77 @@ public final class LocalFileChooserUtil {
     public static void setCurrentChooserFile(String path, ExecutionEnvironment env) {
         if (path != null) {
             FileChooser.setCurrentChooserFile(new File(path));
+        }
+    }
+
+    private static final class LocalFileChooser extends JFileChooser {
+
+        @Override
+        public File getSelectedFile() {
+            File result = super.getSelectedFile();
+            return result == null ? getCurrentDirectory() : result;
+        }
+
+        /**
+         * Shows the dialog of the system if {@code nb.native.filechooser} is set,
+         * see bz#82821. It cannot select directories, except on macOS.
+         */
+        @Override
+        public int showDialog(Component parent, String approveButtonText) throws HeadlessException {
+            if (Boolean.getBoolean("nb.native.filechooser")) { //NOI18N
+                FileDialog fileDialog = createFileDialog(parent, getCurrentDirectory());
+                if (null != fileDialog) {
+                    return showFileDialog(fileDialog, FileDialog.LOAD);
+                }
+            }
+            return super.showDialog(parent, approveButtonText);
+        }
+
+        private FileDialog createFileDialog(Component parentComponent, File currentDirectory) {
+            if (getFileSelectionMode() == FILES_AND_DIRECTORIES) {
+                //FileDialog does not support selection of files and directories
+                return null;
+            }
+            boolean dirsOnly = getFileSelectionMode() == DIRECTORIES_ONLY;
+            if (!Boolean.getBoolean("nb.native.filechooser")) { //NOI18N
+                return null;
+            }
+            if (dirsOnly && !Utilities.isMac()) {
+                return null;
+            }
+            Frame parentFrame = (Frame) SwingUtilities.getAncestorOfClass(Frame.class, parentComponent);
+            FileDialog fileDialog = new FileDialog(parentFrame);
+            String dialogTitle = getDialogTitle();
+            if (dialogTitle != null) {
+                fileDialog.setTitle(dialogTitle);
+            }
+            if (null != currentDirectory) {
+                fileDialog.setDirectory(currentDirectory.getAbsolutePath());
+            }
+            return fileDialog;
+        }
+
+        public int showFileDialog(FileDialog fileDialog, int mode) {
+            String oldFileDialogProp = System.getProperty("apple.awt.fileDialogForDirectories"); //NOI18N
+            boolean dirsOnly = getFileSelectionMode() == DIRECTORIES_ONLY;
+            if (dirsOnly) {
+                System.setProperty("apple.awt.fileDialogForDirectories", "true"); //NOI18N
+            }
+            fileDialog.setMode(mode);
+            fileDialog.setVisible(true);
+            if (dirsOnly) {
+                if (null != oldFileDialogProp) {
+                    System.setProperty("apple.awt.fileDialogForDirectories", oldFileDialogProp); //NOI18N
+                } else {
+                    System.clearProperty("apple.awt.fileDialogForDirectories"); //NOI18N
+                }
+            }
+            if (fileDialog.getDirectory() != null && fileDialog.getFile() != null) {
+                setSelectedFile(new File(fileDialog.getDirectory(), fileDialog.getFile()));
+                setSelectedFiles(new File[]{new File(fileDialog.getDirectory(), fileDialog.getFile())});
+                return JFileChooser.APPROVE_OPTION;
+            }
+            return JFileChooser.CANCEL_OPTION;
         }
     }
 
