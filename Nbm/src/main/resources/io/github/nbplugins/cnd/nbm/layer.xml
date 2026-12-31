@@ -2285,6 +2285,10 @@
                     </folder>
                 </folder>
                 <folder name="Popup">
+                    <file name="org-netbeans-modules-cnd-callgraph-impl-CallGraphPopupAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Edit/org-netbeans-modules-cnd-callgraph-impl-CallGraphPopupAction.instance"/>
+                        <attr name="position" intvalue="1150"/>
+                    </file>
                     <file name="org-netbeans-modules-refactoring-api-ui-WhereUsedAction.shadow">
                         <attr name="originalFile" stringvalue="Actions/Refactoring/org-netbeans-modules-refactoring-api-ui-WhereUsedAction.instance" />
                         <attr name="position" intvalue="1200" />
@@ -2496,6 +2500,10 @@
                     </folder>
                 </folder>
                 <folder name="Popup">
+                    <file name="org-netbeans-modules-cnd-callgraph-impl-CallGraphPopupAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Edit/org-netbeans-modules-cnd-callgraph-impl-CallGraphPopupAction.instance"/>
+                        <attr name="position" intvalue="1150"/>
+                    </file>
                     <file name="org-netbeans-modules-refactoring-api-ui-WhereUsedAction.shadow">
                         <attr name="originalFile" stringvalue="Actions/Refactoring/org-netbeans-modules-refactoring-api-ui-WhereUsedAction.instance" />
                         <attr name="position" intvalue="1200" />
@@ -2707,6 +2715,10 @@
                     </folder>
                 </folder>
                 <folder name="Popup">
+                    <file name="org-netbeans-modules-cnd-callgraph-impl-CallGraphPopupAction.shadow">
+                        <attr name="originalFile" stringvalue="Actions/Edit/org-netbeans-modules-cnd-callgraph-impl-CallGraphPopupAction.instance"/>
+                        <attr name="position" intvalue="1150"/>
+                    </file>
                     <file name="org-netbeans-modules-refactoring-api-ui-WhereUsedAction.shadow">
                         <attr name="originalFile" stringvalue="Actions/Refactoring/org-netbeans-modules-refactoring-api-ui-WhereUsedAction.instance" />
                         <attr name="position" intvalue="1200" />
@@ -4884,6 +4896,9 @@
         </folder>
     </folder>
     <folder name="Actions">
+        <folder name="Edit">
+            <file name="org-netbeans-modules-cnd-callgraph-impl-CallGraphPopupAction.instance"/>
+        </folder>
         <folder name="Build">
             <file name="org-netbeans-modules-cnd-actions-MakeAction.instance" />
             <file name="org-netbeans-modules-cnd-actions-MakeCleanAction.instance" />
@@ -5603,6 +5618,7 @@
     </folder>
     <folder name="Windows2">
         <folder name="Components">
+            <file name="CallGraphTopComponent.settings" url="nbres:/org/netbeans/modules/cnd/callgraph/CallGraphTopComponentSettings.xml" />
             <file name="ConsoleTopComponent.settings" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/components/ConsoleTopComponentSettings.xml" />
             <file name="EvaluationWindow.settings" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/components/EvaluationWindow.settings" />
             <file name="MemoryWindow.settings" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/components/MemoryWindow.settings" />
@@ -5610,6 +5626,9 @@
         </folder>
         <folder name="Modes">
             <folder name="output">
+                <file name="CallGraphTopComponent.wstcref" url="nbres:/org/netbeans/modules/cnd/callgraph/CallGraphTopComponentWstcref.xml">
+                    <attr name="position" intvalue="2250" />
+                </file>
                 <file name="ConsoleTopComponent.wstcref" url="nbres:/org/netbeans/modules/cnd/debugger/common2/resources/modes/output/ConsoleTopComponentWstcref.xml">
                     <attr name="position" intvalue="114" />
                 </file>

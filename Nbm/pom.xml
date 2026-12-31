@@ -61,6 +61,10 @@
               <id>org.netbeans.modules:org-netbeans-modules-dlight-terminal</id>
               <type>impl</type>
             </dependency>
+            <dependency>
+              <id>org.netbeans.api:org-netbeans-modules-lsp-client</id>
+              <type>impl</type>
+            </dependency>
           </moduleDependencies>
         </configuration>
       </plugin>
@@ -175,6 +179,10 @@
     <dependency>
       <groupId>org.netbeans.api</groupId>
       <artifactId>org-netbeans-api-templates</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.netbeans.api</groupId>
+      <artifactId>org-netbeans-api-visual</artifactId>
     </dependency>
     <dependency>
       <groupId>org.netbeans.api</groupId>
@@ -421,6 +429,10 @@
       <groupId>${project.groupId}</groupId>
       <artifactId>org.netbeans.modules.cnd.api.remote</artifactId>
     </dependency>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>org.netbeans.modules.cnd.callgraph</artifactId>
+        </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
       <artifactId>org.netbeans.modules.cnd.debugger.common2</artifactId>

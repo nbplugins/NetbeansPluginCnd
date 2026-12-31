@@ -18,6 +18,7 @@ In 2026 development resumed as a plugin for current NetBeans releases at <https:
 - Projects from existing sources (CMake, `configure` or your own makefile); include directories and macros for code assistance are taken from the build.
 - Building from the IDE and debugging with gdb.
 - Code completion, error marks, navigation, semantic highlighting, finding usages and renaming through [clangd](https://clangd.llvm.org/).
+- Call graph of functions; the functions called by a function need clangd 20 or newer.
 
 Not supported: creating a project from a binary file.
 

@@ -26,7 +26,7 @@ There are no tests and no lint configuration. Upstream tests (`cnd/<module>/test
 ## Architecture
 
 - There is one NetBeans module, `Nbm` (`io.github.nbplugins.cnd`). The `cnd/*` and `dlight/*` jars are its `Class-Path` extensions and have no module manifest; the list is in `Nbm/pom.xml`.
-- `cnd/` holds the CND modules. Rough layering: `cnd.utils`, `cnd.lexer` at the bottom; then `cnd.api.*`, `cnd.toolchain`, `cnd` and `cnd.source`; then `cnd.makeproject`, the `*.ui` modules and `cnd.editor`; `cnd.discovery` (projects from existing sources), debuggers, `cnd.lsp` and `cnd.meson` on top.
+- `cnd/` holds the CND modules. Rough layering: `cnd.utils`, `cnd.lexer` at the bottom; then `cnd.api.*`, `cnd.toolchain`, `cnd` and `cnd.source`; then `cnd.makeproject`, the `*.ui` modules and `cnd.editor`; `cnd.discovery` (projects from existing sources), `cnd.callgraph`, debuggers, `cnd.lsp` and `cnd.meson` on top.
 - `dlight/` holds upstream dlight sources that NetBeans releases do not provide. There are no hand-written API stubs: take a missing API from a NetBeans release or from the original code, do not imitate it.
 - There is no remote support, so the only build host is the local one, provided by the dummy list in `cnd.api.remote` `ServerList`.
 
@@ -35,7 +35,7 @@ There are no tests and no lint configuration. Upstream tests (`cnd/<module>/test
 - To ship another module: add it to the dependencies of `Nbm/pom.xml` together with the NetBeans APIs it uses, merge its upstream `layer.xml` into `Nbm/src/main/resources/io/github/nbplugins/cnd/nbm/layer.xml` (relative `url=` become `nbres:/...`), and call its upstream `ModuleInstall` from an installer in `Nbm`.
 - Only direct dependencies of `Nbm` reach `OpenIDE-Module-Module-Dependencies`. A missing one shows only at run time (`NoClassDefFoundError`), also for classes that compile through a transitive one.
 - Annotation registrations in an extension jar (`META-INF/generated-layer.xml`, `META-INF/services`) are picked up by NetBeans. The compiler needs `<proc>full</proc>` (root POM); do not write `Bundle.java` by hand.
-- APIs that NetBeans opens to listed friends only need an implementation dependency (`moduleDependencies` in `Nbm/pom.xml`). That works for modules with a fixed implementation version (`dlight.*`), not for those whose version is the IDE build hash (`terminal`, `terminal.nb`, `terminalemulator`, `options.editor`): never declare such a dependency on the latter. The plugin gets these modules through `FriendAccess`, which adds it to their friend lists by reflection from `CndInstaller.validate()`.
+- APIs that NetBeans opens to listed friends only need an implementation dependency (`moduleDependencies` in `Nbm/pom.xml`). That works for modules with a fixed implementation version (`dlight.*`, `lsp.client`), not for those whose version is the IDE build hash (`terminal`, `terminal.nb`, `terminalemulator`, `options.editor`): never declare such a dependency on the latter. The plugin gets these modules through `FriendAccess`, which adds it to their friend lists by reflection from `CndInstaller.validate()`.
 - Libraries that the IDE ships as OSGi bundles (`gson`) are dependencies on the bundle (`useOSGiDependencies`), not jars inside the NBM.
 - A `cnd/*` jar is no module of its own: do not look files up by the name of a module jar. A jar that has to be run separately is found through the code source of one of its classes.
 - Files that upstream ships next to a module (`release/`) go to `Nbm/src/main/release`; the executable bit is set by `CndInstaller.restored()`.
@@ -60,6 +60,8 @@ There are no tests and no lint configuration. Upstream tests (`cnd/<module>/test
 `cnd.lsp` runs `clangd` (found on the `PATH` unless configured) through the NetBeans `lsp.client`, and writes `compile_commands.json` into the project directory, replacing an existing one. Semantic highlighting takes its colours from the `mod-<clangd token type>[-declaration]` categories.
 
 Colours (`cnd.editor` `resources/cplusplus`): the standard profiles repeat the released CND (`Netbeans-CC-fontsColors.xml`, and `*-CC-semanticColors.xml` taken from the removed `cnd.modelutil`); the "C/C++ Modern" profile (`Modern-CC-fontsColors.xml`) has the colours of the `cnd` branch. A new category in any of the former needs an entry in the latter, possibly an empty one: a profile takes what it lacks from the `NetBeans` profile. `lsp.client` caches semantic colours, so a profile change shows fully only after an IDE restart.
+
+`cnd.callgraph` is the upstream window with a new model, `io.github.nbplugins.cnd.callgraph.lsp`, which asks clangd (`callHierarchy`) through `LSPBindings` of `lsp.client`; this needs an implementation dependency on the latter.
 
 For existing sources `cnd.discovery` takes include directories, macros and language standards from `compile_commands.json` of the build or from the compiler lines of the build log, and stores them in the project configuration. Upstream's discovery from DWARF and the parser is not ported, so there are no projects from binary files.
 

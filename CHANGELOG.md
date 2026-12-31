@@ -1,3 +1,4 @@
+- Restored the Call Graph window and "Show Call Graph" in the menu of the C/C++ editor; the calls are reported by clangd.
 - Restored the creation of projects from existing sources; code assistance takes include directories and macros from the build.
 - Added "Find Usages" and "Refactor" with renaming to the menu of the C/C++ editor.
 - Added support for Meson projects.
