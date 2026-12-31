@@ -16,13 +16,15 @@
 
 package io.github.nbplugins.cnd.discovery.codeassistance;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
 /**
  * The part of the compilation of one source file that the code model needs.
- * Include directories are absolute.
+ * Include directories are absolute, as are the files included by the command
+ * line that could be found.
  */
 final class CompileCommand {
 
@@ -30,12 +32,15 @@ final class CompileCommand {
 
     final String file;
     final List<String> includes;
+    final List<String> includeFiles;
     final List<String> macros;
     final String standard;
 
-    private CompileCommand(String file, List<String> includes, List<String> macros, String standard) {
+    private CompileCommand(String file, List<String> includes, List<String> includeFiles,
+            List<String> macros, String standard) {
         this.file = file;
         this.includes = includes;
+        this.includeFiles = includeFiles;
         this.macros = macros;
         this.standard = standard;
     }
@@ -50,6 +55,7 @@ final class CompileCommand {
     static List<CompileCommand> parse(String directory, List<String> arguments) {
         List<String> files = new ArrayList<>();
         List<String> includes = new ArrayList<>();
+        List<String> includeFiles = new ArrayList<>();
         List<String> macros = new ArrayList<>();
         String standard = null;
         for (int i = 1; i < arguments.size(); i++) {
@@ -73,17 +79,42 @@ final class CompileCommand {
                 macros.add(argument.substring(2));
             } else if (argument.startsWith("-std=")) { // NOI18N
                 standard = argument.substring("-std=".length()); // NOI18N
+            } else if (argument.equals("-include")) { // NOI18N
+                if (next != null) {
+                    includeFiles.add(next);
+                    i++;
+                }
             } else if (argument.equals("-o") || argument.equals("-MF") || argument.equals("-MT") // NOI18N
-                    || argument.equals("-MQ") || argument.equals("-include")) { // NOI18N
+                    || argument.equals("-MQ")) { // NOI18N
                 i++;
             } else if (!argument.startsWith("-") && SOURCE.matcher(argument).matches()) { // NOI18N
                 files.add(Paths2.resolve(directory, argument));
             }
         }
+        // only now all include directories are known
+        includeFiles.replaceAll(name -> findIncludeFile(directory, includes, name));
         List<CompileCommand> result = new ArrayList<>(files.size());
         for (String file : files) {
-            result.add(new CompileCommand(file, includes, macros, standard));
+            result.add(new CompileCommand(file, includes, includeFiles, macros, standard));
         }
         return result;
+    }
+
+    /**
+     * The compiler takes a file of {@code -include} from its working directory,
+     * else from the include directories.
+     */
+    private static String findIncludeFile(String directory, List<String> includes, String name) {
+        String local = Paths2.resolve(directory, name);
+        if (new File(local).isFile()) {
+            return local;
+        }
+        for (String include : includes) {
+            String found = Paths2.resolve(include, name);
+            if (new File(found).isFile()) {
+                return found;
+            }
+        }
+        return name;
     }
 }

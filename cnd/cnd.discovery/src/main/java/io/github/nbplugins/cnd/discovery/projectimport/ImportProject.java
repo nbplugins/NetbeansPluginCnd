@@ -457,7 +457,7 @@ final class ImportProject implements PropertyChangeListener {
             }
         } else {
             try {
-                ExecuteCommand ec = new ExecuteCommand(makeProject, workingDir, configureCommand);
+                ExecuteCommand ec = new ExecuteCommand(makeProject, configureDirectory(), configureCommand);
                 ec.setName(NbBundle.getMessage(ImportProject.class, "CONFIGURE_LABEL")); // NOI18N
                 if (ec.performAction(listener, null, null) == null) {
                     LOG.log(Level.INFO, "Cannot execute configure command"); // NOI18N
@@ -466,6 +466,22 @@ final class ImportProject implements PropertyChangeListener {
                 Exceptions.printStackTrace(ex);
             }
         }
+    }
+
+    /** Where a custom configure command runs: the folder the user chose, else the build folder. */
+    private String configureDirectory() {
+        if (configureRunFolder == null || configureRunFolder.isEmpty()) {
+            return workingDir;
+        }
+        File folder = new File(configureRunFolder);
+        if (!folder.isAbsolute()) {
+            folder = new File(nativeProjectPath, configureRunFolder);
+        }
+        if (!folder.isDirectory() && !folder.mkdirs()) {
+            LOG.log(Level.INFO, "Cannot create the configure folder {0}", folder); // NOI18N
+            return workingDir;
+        }
+        return folder.getPath();
     }
 
     private void postConfigure(Node node, ExecutionListener listener) throws Exception {
@@ -654,6 +670,10 @@ final class ImportProject implements PropertyChangeListener {
         vars.add("V=1"); // NOI18N
         // the build log is parsed, make names the directories it enters in the user's language
         vars.add("LC_MESSAGES=C"); // NOI18N
+        // keep what the jobs of a parallel build print together with their directory;
+        // only GNU make reads this variable
+        String makeFlags = System.getenv("GNUMAKEFLAGS"); // NOI18N
+        vars.add("GNUMAKEFLAGS=" + (makeFlags == null ? "" : makeFlags + " ") + "--output-sync=target"); // NOI18N
         LOG.log(Level.FINE, "#{0}", buildCommand); // NOI18N
         try {
             ExecuteCommand ec = new ExecuteCommand(makeProject, workingDir, buildCommand);

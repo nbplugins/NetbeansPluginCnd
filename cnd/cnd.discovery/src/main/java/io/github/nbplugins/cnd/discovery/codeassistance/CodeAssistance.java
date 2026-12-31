@@ -115,6 +115,13 @@ public final class CodeAssistance {
                 includes.add(CndPathUtilities.normalizeSlashes(CndPathUtilities.toRelativePath(base, include)));
             }
             compiler.getIncludeDirectories().setValue(includes);
+            List<String> includeFiles = new ArrayList<>(command.includeFiles.size());
+            for (String include : command.includeFiles) {
+                includeFiles.add(new File(include).isAbsolute()
+                        ? CndPathUtilities.normalizeSlashes(CndPathUtilities.toRelativePath(base, include))
+                        : include);
+            }
+            compiler.getIncludeFiles().setValue(includeFiles);
             compiler.getPreprocessorConfiguration().setValue(new ArrayList<>(command.macros));
             count++;
         }
