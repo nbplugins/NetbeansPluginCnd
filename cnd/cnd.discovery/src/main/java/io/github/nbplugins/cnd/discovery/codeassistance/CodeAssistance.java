@@ -116,12 +116,17 @@ public final class CodeAssistance {
             }
             compiler.getIncludeDirectories().setValue(includes);
             List<String> includeFiles = new ArrayList<>(command.includeFiles.size());
-            for (String include : command.includeFiles) {
+            for (String name : command.includeFiles) {
+                String include = notShadowed(base, name, command.foundFiles.get(name));
                 includeFiles.add(new File(include).isAbsolute()
                         ? CndPathUtilities.normalizeSlashes(CndPathUtilities.toRelativePath(base, include))
                         : include);
             }
             compiler.getIncludeFiles().setValue(includeFiles);
+            if (!command.includesAfter.isEmpty()) {
+                // the configuration has no such kind of include directories
+                compiler.getCommandLineConfiguration().setValue(includeAfterOptions(base, command.includesAfter));
+            }
             compiler.getPreprocessorConfiguration().setValue(new ArrayList<>(command.macros));
             count++;
         }
@@ -133,6 +138,29 @@ public final class CodeAssistance {
         LOG.log(Level.INFO, "Code assistance: {0} of {1} known compilations applied", // NOI18N
                 new Object[]{count, commands.size()});
         return count;
+    }
+
+    /**
+     * The code model runs the compiler in the project directory and looks there
+     * first: a name that stands for another file must not be found there.
+     *
+     * @param found the file of the name, null if the name is all that is known
+     */
+    private static String notShadowed(String base, String name, String found) {
+        if (found == null) {
+            return name;
+        }
+        String local = Paths2.resolve(base, name);
+        return new File(local).isFile() && !local.equals(found) ? found : name;
+    }
+
+    private static String includeAfterOptions(String base, List<String> directories) {
+        StringBuilder options = new StringBuilder();
+        for (String directory : directories) {
+            String path = CndPathUtilities.normalizeSlashes(CndPathUtilities.toRelativePath(base, directory));
+            options.append("-idirafter \"").append(path).append("\" "); // NOI18N
+        }
+        return options.toString().trim();
     }
 
     private static int cStandard(String standard) {

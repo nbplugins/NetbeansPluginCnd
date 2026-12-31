@@ -18,7 +18,9 @@ package io.github.nbplugins.cnd.discovery.codeassistance;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Pattern;
 
 /**
@@ -34,15 +36,21 @@ final class CompileCommand {
 
     final String file;
     final List<String> includes;
+    /** The directories of {@code -idirafter}, searched after those of the toolchain. */
+    final List<String> includesAfter;
     final List<String> includeFiles;
+    /** Where the compiler finds the include files that keep their name. */
+    final Map<String, String> foundFiles;
     final List<String> macros;
     final String standard;
 
-    private CompileCommand(String file, List<String> includes, List<String> includeFiles,
-            List<String> macros, String standard) {
+    private CompileCommand(String file, List<String> includes, List<String> includesAfter,
+            List<String> includeFiles, Map<String, String> foundFiles, List<String> macros, String standard) {
         this.file = file;
         this.includes = includes;
+        this.includesAfter = includesAfter;
         this.includeFiles = includeFiles;
+        this.foundFiles = foundFiles;
         this.macros = macros;
         this.standard = standard;
     }
@@ -108,15 +116,15 @@ final class CompileCommand {
             }
         }
         // only now all include directories are known
-        includes.addAll(after);
         List<String> searched = new ArrayList<>(quoted);
         searched.addAll(plain);
         searched.addAll(system);
         searched.addAll(after);
-        includeFiles.replaceAll(name -> includeFile(directory, searched, includes, name));
+        Map<String, String> foundFiles = new HashMap<>();
+        includeFiles.replaceAll(name -> includeFile(directory, searched, includes, name, foundFiles));
         List<CompileCommand> result = new ArrayList<>(files.size());
         for (String file : files) {
-            result.add(new CompileCommand(file, includes, includeFiles, macros, standard));
+            result.add(new CompileCommand(file, includes, after, includeFiles, foundFiles, macros, standard));
         }
         return result;
     }
@@ -130,15 +138,23 @@ final class CompileCommand {
      *
      * @param searched the include directories in the order of the compiler
      * @param configured the include directories in the order of the configuration
+     * @param found gets the file that the kept name stands for
      */
     private static String includeFile(String directory, List<String> searched, List<String> configured,
-            String name) {
+            String name, Map<String, String> found) {
         String local = Paths2.resolve(directory, name);
         if (new File(local).isFile()) {
             return local;
         }
         String compiled = find(searched, name);
-        return compiled == null || compiled.equals(find(configured, name)) ? name : compiled;
+        if (compiled == null) {
+            return name;
+        }
+        if (!compiled.equals(find(configured, name))) {
+            return compiled;
+        }
+        found.put(name, compiled);
+        return name;
     }
 
     private static String find(List<String> directories, String name) {
