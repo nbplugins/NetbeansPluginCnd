@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.lsp.server;
 
 import java.io.File;
@@ -60,9 +63,25 @@ public final class ClangdOptions {
         ClangdOptions options = new ClangdOptions();
         options.setLevel(level);
         options.setLogFile("".equals(logFile) ? null : new File(logFile));
-        options.setClangdExecutable("".equals(clangdExecutable) ? null : new File(clangdExecutable));
+        options.setClangdExecutable("".equals(clangdExecutable) ? findOnPath() : new File(clangdExecutable));
 
         return options;
+    }
+
+    /** The clangd to use when none is configured: the first one on the PATH, or null. */
+    private static File findOnPath() {
+        String path = System.getenv("PATH"); // NOI18N
+        if (path != null) {
+            for (String directory : path.split(File.pathSeparator)) {
+                for (String name : new String[] {"clangd", "clangd.exe"}) { // NOI18N
+                    File clangd = new File(directory, name);
+                    if (clangd.isFile() && clangd.canExecute()) {
+                        return clangd;
+                    }
+                }
+            }
+        }
+        return null;
     }
 
     /**

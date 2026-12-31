@@ -18,6 +18,8 @@
     specific language governing permissions and limitations
     under the License.
 
+    Modifications Copyright 2026 nbplugins contributors
+
 -->
 <!DOCTYPE fontscolors PUBLIC "-//NetBeans//DTD Editor Fonts and Colors settings 1.1//EN" "http://www.netbeans.org/dtds/EditorFontsColors-1_1.dtd" 
 [
@@ -77,9 +79,27 @@
     <fontcolor name="mod-member" default="identifier" foreColor="&PALEYELLOW;">
         <font style="italic" />
     </fontcolor>
-    <fontcolor name="mod-funcion" default="identifier" foreColor="&PALEYELLOW;">
+    <!-- the categories below are named after the semantic token types of clangd -->
+    <fontcolor name="mod-function" default="identifier" foreColor="&PALEYELLOW;">
         <font style="italic" />
     </fontcolor>
+    <fontcolor name="mod-method" default="mod-function"/>
+    <fontcolor name="mod-property" default="identifier" foreColor="&MAGENTA;"/>
+    <fontcolor name="mod-function-declaration" default="identifier">
+        <font style="bold" />
+    </fontcolor>
+    <fontcolor name="mod-method-declaration" default="identifier">
+        <font style="bold" />
+    </fontcolor>
+    <fontcolor name="mod-property-declaration" default="mod-property"/>
+    <fontcolor name="mod-variable-declaration" default="mod-variable"/>
+    <fontcolor name="mod-parameter-declaration" default="mod-parameter"/>
+    <fontcolor name="mod-class-declaration" default="mod-class"/>
+    <fontcolor name="mod-namespace-declaration" default="mod-namespace"/>
+    <fontcolor name="mod-typeParameter-declaration" default="mod-typeParameter"/>
+    <fontcolor name="mod-macro-declaration" default="mod-macro"/>
+    <fontcolor name="mod-enum-declaration" default="mod-enum"/>
+    <fontcolor name="mod-enumMember-declaration" default="mod-enumMember"/>
     <fontcolor name="mod-class" default="identifier">
         <font style="bold" />
     </fontcolor>

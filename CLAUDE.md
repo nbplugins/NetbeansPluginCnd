@@ -15,7 +15,7 @@ Port of the Apache NetBeans C/C++ support (CND) from the upstream Ant build to s
 
 There are no tests and no lint configuration. Upstream tests (`submodules/NetbeansCnd/cnd/<module>/test`) have not been ported.
 
-`cnd.remote`, `cnd.remote.ui`, `cnd.remote.projectui` and `cnd.lsp` are commented out of the root `<modules>` and have not been built since the stubs were removed. Their sources are not checked by any build.
+`cnd.remote`, `cnd.remote.ui` and `cnd.remote.projectui` are commented out of the root `<modules>` and have not been built since the stubs were removed. Their sources are not checked by any build.
 
 ## Releases
 
@@ -34,6 +34,12 @@ GitHub only (`.github/workflows/build.yml`). The version is MAJOR.MINOR from the
 - Files that upstream ships next to a module (`release/`) go to `Nbm/src/main/release`; the executable bit is set by `CndInstaller.restored()`.
 - Dependency versions belong in the root `dependencyManagement`; several module POMs still repeat them inline.
 
+## Code model
+
+`cnd.lsp` runs `clangd` (found on the `PATH` unless configured) through the NetBeans `lsp.client`, and writes `compile_commands.json` into the project directory, replacing an existing one. Semantic highlighting takes its colours from the `mod-<clangd token type>[-declaration]` categories of the `cnd.editor` `*fontsColors*.xml`.
+
+The sources of NetBeans itself (including `ide/lsp.client`) are in `~/tmp/netbeans/NetBeans`.
+
 ## Naming
 
 - New classes go to `io.github.nbplugins.cnd.<submodule code>` plus a functional subpackage. The code is the directory name without `cnd.` (`cnd.debugger.gdb2` → `...cnd.debugger.gdb2`, `Nbm` → `...cnd.nbm`, the module `cnd` → `...cnd.core`).
@@ -47,4 +53,4 @@ Modified or repackaged upstream files keep the ASF header and get `Modifications
 ## Pitfalls
 
 - Sources are in `src/main/java`, everything else except `.form` files in `src/main/resources`.
-- Compiling does not show that a module works inside the IDE: missing friend access, resources or release files appear only at run time. Check on a test machine, not on the developer desktop, in an IDE with a fresh `--userdir` and without system `cnd`, `cndext` and `dlight` clusters.
+- Compiling does not show that a module works inside the IDE: missing friend access, resources or release files appear only at run time. Check on a test machine, not on the developer desktop, in an IDE with a fresh `--userdir` and without system `cnd`, `cndext` and `dlight` clusters. On a display without a window manager click into the editor: `lsp.client` opens a document in the language server only on a focus event.

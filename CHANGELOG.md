@@ -4,3 +4,4 @@
 - Added support for existing C/C++ makefile projects created by earlier NetBeans versions: they open again and show their folders and files.
 - Added the gdb debugger for C/C++ projects.
 - Added building of projects from the IDE.
+- Added code completion, error marks, navigation and semantic highlighting in C/C++ projects through clangd, which has to be installed. The plugin writes `compile_commands.json` to the project directory.

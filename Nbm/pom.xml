@@ -171,6 +171,11 @@
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
+      <artifactId>org.netbeans.modules.cnd.lsp</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
       <artifactId>org.netbeans.modules.dlight.libs.common</artifactId>
       <version>${project.version}</version>
     </dependency>
@@ -230,18 +235,13 @@
       <version>${netbeans.version}</version>
     </dependency>
     <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org-netbeans-modules-terminal</artifactId>
-            <version>${netbeans.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.netbeans.modules</groupId>
-            <artifactId>org-netbeans-modules-terminal-nb</artifactId>
-            <version>${netbeans.version}</version>
-        </dependency>
-        <dependency>
       <groupId>org.netbeans.modules</groupId>
       <artifactId>org-netbeans-lib-terminalemulator</artifactId>
+      <version>${netbeans.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.netbeans.api</groupId>
+      <artifactId>org-netbeans-libs-json_simple</artifactId>
       <version>${netbeans.version}</version>
     </dependency>
     <dependency>
@@ -351,6 +351,11 @@
     </dependency>
     <dependency>
       <groupId>org.netbeans.api</groupId>
+      <artifactId>org-netbeans-modules-lsp-client</artifactId>
+      <version>${netbeans.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.netbeans.api</groupId>
       <artifactId>org-netbeans-modules-options-api</artifactId>
       <version>${netbeans.version}</version>
     </dependency>
@@ -387,6 +392,16 @@
     <dependency>
       <groupId>org.netbeans.api</groupId>
       <artifactId>org-netbeans-modules-settings</artifactId>
+      <version>${netbeans.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.netbeans.modules</groupId>
+      <artifactId>org-netbeans-modules-terminal</artifactId>
+      <version>${netbeans.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.netbeans.modules</groupId>
+      <artifactId>org-netbeans-modules-terminal-nb</artifactId>
       <version>${netbeans.version}</version>
     </dependency>
     <dependency>
