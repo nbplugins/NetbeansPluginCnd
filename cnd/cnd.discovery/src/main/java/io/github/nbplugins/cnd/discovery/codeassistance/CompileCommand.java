@@ -32,23 +32,19 @@ final class CompileCommand {
 
     private static final Pattern SOURCE = Pattern.compile(".*\\.(c|cc|cpp|cxx|c\\+\\+|C)"); // NOI18N
 
-    private static final List<String> INCLUDE_OPTIONS = List.of("-I", "-iquote", "-isystem", "-idirafter"); // NOI18N
+    private static final List<String> INCLUDE_OPTIONS = List.of("-I", "-iquote", "-isystem"); // NOI18N
 
     final String file;
     final List<String> includes;
-    /** The directories of {@code -idirafter}, searched after those of the toolchain. */
-    final List<String> includesAfter;
     final List<String> includeFiles;
     /** Where the compiler finds the include files that keep their name. */
     final Map<String, String> foundFiles;
     final List<String> macros;
     final String standard;
 
-    private CompileCommand(String file, List<String> includes, List<String> includesAfter,
-            List<String> includeFiles, Map<String, String> foundFiles, List<String> macros, String standard) {
+    private CompileCommand(String file, List<String> includes, List<String> includeFiles, Map<String, String> foundFiles, List<String> macros, String standard) {
         this.file = file;
         this.includes = includes;
-        this.includesAfter = includesAfter;
         this.includeFiles = includeFiles;
         this.foundFiles = foundFiles;
         this.macros = macros;
@@ -65,12 +61,14 @@ final class CompileCommand {
     static List<CompileCommand> parse(String directory, List<String> arguments) {
         List<String> files = new ArrayList<>();
         // the include directories in the order of the command line, as the
-        // configuration gets them, and by kind, which the compiler searches them by
+        // configuration gets them, and by kind, which the compiler searches them by.
+        // Those of -idirafter come after the ones of the toolchain, and the
+        // configuration of a makefile project has no setting that says so: they
+        // are not taken over, neither is a file of -include found only there.
         List<String> includes = new ArrayList<>();
         List<String> quoted = new ArrayList<>();
         List<String> plain = new ArrayList<>();
         List<String> system = new ArrayList<>();
-        List<String> after = new ArrayList<>();
         List<String> includeFiles = new ArrayList<>();
         List<String> macros = new ArrayList<>();
         String standard = null;
@@ -86,13 +84,10 @@ final class CompileCommand {
                 }
                 if (path != null) {
                     List<String> list = option.equals("-iquote") ? quoted // NOI18N
-                            : option.equals("-isystem") ? system // NOI18N
-                            : option.equals("-idirafter") ? after : plain; // NOI18N
+                            : option.equals("-isystem") ? system : plain; // NOI18N
                     String resolved = Paths2.resolve(directory, path);
                     list.add(resolved);
-                    if (list != after) {
-                        includes.add(resolved);
-                    }
+                    includes.add(resolved);
                 }
             } else if (argument.equals("-D")) { // NOI18N
                 if (next != null) {
@@ -119,12 +114,11 @@ final class CompileCommand {
         List<String> searched = new ArrayList<>(quoted);
         searched.addAll(plain);
         searched.addAll(system);
-        searched.addAll(after);
         Map<String, String> foundFiles = new HashMap<>();
         includeFiles.replaceAll(name -> includeFile(directory, searched, includes, name, foundFiles));
         List<CompileCommand> result = new ArrayList<>(files.size());
         for (String file : files) {
-            result.add(new CompileCommand(file, includes, after, includeFiles, foundFiles, macros, standard));
+            result.add(new CompileCommand(file, includes, includeFiles, foundFiles, macros, standard));
         }
         return result;
     }

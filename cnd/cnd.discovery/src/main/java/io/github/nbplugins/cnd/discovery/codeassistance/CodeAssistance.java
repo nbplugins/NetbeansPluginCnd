@@ -123,10 +123,6 @@ public final class CodeAssistance {
                         : include);
             }
             compiler.getIncludeFiles().setValue(includeFiles);
-            if (!command.includesAfter.isEmpty()) {
-                // the configuration has no such kind of include directories
-                compiler.getCommandLineConfiguration().setValue(includeAfterOptions(base, command.includesAfter));
-            }
             compiler.getPreprocessorConfiguration().setValue(new ArrayList<>(command.macros));
             count++;
         }
@@ -152,15 +148,6 @@ public final class CodeAssistance {
         }
         String local = Paths2.resolve(base, name);
         return new File(local).isFile() && !local.equals(found) ? found : name;
-    }
-
-    private static String includeAfterOptions(String base, List<String> directories) {
-        StringBuilder options = new StringBuilder();
-        for (String directory : directories) {
-            String path = CndPathUtilities.normalizeSlashes(CndPathUtilities.toRelativePath(base, directory));
-            options.append("-idirafter \"").append(path).append("\" "); // NOI18N
-        }
-        return options.toString().trim();
     }
 
     private static int cStandard(String standard) {
