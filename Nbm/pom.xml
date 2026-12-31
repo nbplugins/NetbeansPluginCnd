@@ -86,7 +86,7 @@
       <id>release</id>
       <build>
         <plugins>
-          <!-- one sources jar with the sources of all modules; submodules are not part of it -->
+          <!-- one sources jar with the sources of all modules -->
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-antrun-plugin</artifactId>

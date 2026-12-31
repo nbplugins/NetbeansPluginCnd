@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Port of the Apache NetBeans C/C++ support (CND) from the upstream Ant build to standalone Maven modules built against released NetBeans artifacts (`netbeans.version` in the root `pom.xml`, Java 17 target). The port is incomplete.
 
-`submodules/NetbeansCnd` is apache/netbeans, branch `cnd`: the reference for the original code. Each `cnd/<module>` mirrors `submodules/NetbeansCnd/cnd/<module>`; take missing sources, manifests, module dependencies and tests from there. It is not part of the Maven build.
+The original code is apache/netbeans, branch `cnd` (ported from revision `f04505c1e7`); a local clone is in `~/tmp/netbeans/NetBeans`, remote branch `apache/cnd`. Each `cnd/<module>` mirrors `cnd/<module>` there; take missing sources, manifests, module dependencies and tests from it, for example `git -C ~/tmp/netbeans/NetBeans show apache/cnd:cnd/cnd.utils/manifest.mf`.
 
 ## Build
 
@@ -14,7 +14,7 @@ Port of the Apache NetBeans C/C++ support (CND) from the upstream Ant build to s
     mvn compile -pl cnd/cnd.utils -am    # one module and its in-reactor dependencies
     mvn package -P release               # also a sources jar of all modules in Nbm/target
 
-There are no tests and no lint configuration. Upstream tests (`submodules/NetbeansCnd/cnd/<module>/test`) have not been ported.
+There are no tests and no lint configuration. Upstream tests (`cnd/<module>/test`) have not been ported.
 
 Remote development (`cnd.remote`, `cnd.remote.ui`, `cnd.remote.projectui`) was removed on purpose: do not port it back.
 
@@ -39,7 +39,7 @@ Commit subjects start with a past-tense verb too.
 - To ship another module: add it to the dependencies of `Nbm/pom.xml` together with the NetBeans APIs it uses (only direct dependencies reach `OpenIDE-Module-Module-Dependencies`), merge its upstream `layer.xml` into `Nbm/src/main/resources/io/github/nbplugins/cnd/nbm/layer.xml` (relative `url=` become `nbres:/...`), and call its upstream `ModuleInstall` from an installer in `Nbm`.
 - Annotation registrations in an extension jar (`META-INF/generated-layer.xml`, `META-INF/services`) are picked up by NetBeans. The compiler needs `<proc>full</proc>` (root POM); do not write `Bundle.java` by hand.
 - `cnd/` holds the CND modules. Rough layering: `cnd.utils`, `cnd.lexer` at the bottom; then `cnd.api.*`, `cnd.toolchain`, `cnd` and `cnd.source`; then `cnd.makeproject`, the `*.ui` modules and `cnd.editor`; debuggers, `cnd.lsp` and `cnd.meson` on top.
-- `dlight/` holds upstream dlight sources that NetBeans releases do not provide. There are no hand-written API stubs: take a missing API from a NetBeans release or from the submodule, do not imitate it.
+- `dlight/` holds upstream dlight sources that NetBeans releases do not provide. There are no hand-written API stubs: take a missing API from a NetBeans release or from the original code, do not imitate it.
 - APIs that NetBeans opens to listed friends only need an implementation dependency (`moduleDependencies` in `Nbm/pom.xml`). That works for modules with a fixed implementation version (`dlight.*`), not for those whose version is the IDE build hash (`terminal`, `terminal.nb`, `terminalemulator`, `options.editor`): never declare such a dependency on the latter. The plugin gets these modules through `FriendAccess`, which adds it to their friend lists by reflection from `CndInstaller.validate()`.
 - A missing direct dependency shows only at run time (`NoClassDefFoundError`), also for classes that compile through a transitive one.
 - There is no remote support, so the only build host is the local one, provided by the dummy list in `cnd.api.remote` `ServerList`.
@@ -52,9 +52,9 @@ Commit subjects start with a past-tense verb too.
 
 Colours (`cnd.editor` `resources/cplusplus`): the standard profiles repeat the released CND (`Netbeans-CC-fontsColors.xml`, and `*-CC-semanticColors.xml` taken from the removed `cnd.modelutil`); the "C/C++ Modern" profile (`Modern-CC-fontsColors.xml`) has the colours of the `cnd` branch. A new category in any of the former needs an entry in the latter, possibly an empty one: a profile takes what it lacks from the `NetBeans` profile. `lsp.client` caches semantic colours, so a profile change shows fully only after an IDE restart.
 
-The `cnd.highlight` and `cnd.modelutil` sources are in the submodule history before commit `d84e125315`.
+The `cnd.highlight` and `cnd.modelutil` sources are in the history of the original code before commit `d84e125315`.
 
-The sources of NetBeans itself (including `ide/lsp.client`) are in `~/tmp/netbeans/NetBeans`.
+The sources of NetBeans itself (including `ide/lsp.client`) are in the same clone.
 
 ## Naming
 
