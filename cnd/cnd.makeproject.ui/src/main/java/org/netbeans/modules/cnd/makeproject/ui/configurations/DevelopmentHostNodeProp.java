@@ -16,9 +16,11 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.makeproject.ui.configurations;
 
-import java.awt.Component;
 import java.beans.PropertyEditor;
 import java.beans.PropertyEditorSupport;
 import java.util.ArrayList;
@@ -26,9 +28,6 @@ import java.util.List;
 import org.netbeans.modules.cnd.api.remote.ServerList;
 import org.netbeans.modules.cnd.api.remote.ServerRecord;
 import org.netbeans.modules.cnd.makeproject.api.configurations.DevelopmentHostConfiguration;
-import org.netbeans.modules.cnd.makeproject.ui.customizer.DevelopmentHostCustomizer;
-import org.openide.explorer.propertysheet.ExPropertyEditor;
-import org.openide.explorer.propertysheet.PropertyEnv;
 import org.openide.nodes.Node;
 import org.openide.util.NbBundle;
 
@@ -123,9 +122,8 @@ public class DevelopmentHostNodeProp extends Node.Property {
         return new IntEditor();
     }
 
-    private class IntEditor extends PropertyEditorSupport implements ExPropertyEditor {
+    private class IntEditor extends PropertyEditorSupport {
 
-        private PropertyEnv env;
 
         @Override
         public String getJavaInitializationString() {
@@ -155,21 +153,6 @@ public class DevelopmentHostNodeProp extends Node.Property {
                 l.add(record.getDisplayName());
             });
             return l.toArray(new String[l.size()]);
-        }
-
-        @Override
-        public boolean supportsCustomEditor() {
-            return canWrite;
-        }
-
-        @Override
-        public Component getCustomEditor() {
-            return new DevelopmentHostCustomizer(configuration, this, env);
-        }
-
-        @Override
-        public void attachEnv(PropertyEnv env) {
-            this.env = env;
         }
     }
 }

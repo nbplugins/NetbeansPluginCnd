@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 
 /*
  * ToolCollectionPanel.java
@@ -66,7 +69,7 @@ import org.netbeans.modules.cnd.utils.CndPathUtilities;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.util.HostInfoUtils;
 import org.netbeans.modules.nativeexecution.api.util.Path;
-import org.netbeans.modules.remote.api.ui.FileChooserBuilder;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -624,7 +627,7 @@ import org.openide.util.Utilities;
         } else {
             seed = ToolsUtils.getDefaultDirectory(manager.getExecutionEnvironment());
         }
-        JFileChooser fileChooser = new FileChooserBuilder(manager.getExecutionEnvironment()).createFileChooser(seed);
+        JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(seed);
         fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
         fileChooser.setDialogTitle(ToolsPanel.getString("SELECT_TOOL_TITLE"));
         //fileChooser.setApproveButtonMnemonic(KeyEvent.VK_ENTER);

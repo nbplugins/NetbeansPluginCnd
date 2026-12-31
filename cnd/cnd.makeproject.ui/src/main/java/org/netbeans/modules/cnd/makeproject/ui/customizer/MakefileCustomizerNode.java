@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.makeproject.ui.customizer;
 
 import java.beans.PropertyChangeEvent;
@@ -33,7 +36,7 @@ import javax.swing.JFileChooser;
 import javax.swing.SwingUtilities;
 import javax.swing.filechooser.FileFilter;
 import org.netbeans.modules.cnd.api.remote.PathMap;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.makeproject.api.configurations.Configuration;
 import org.netbeans.modules.cnd.makeproject.api.configurations.MakeConfiguration;
 import org.netbeans.modules.cnd.makeproject.api.configurations.MakefileConfiguration;
@@ -201,7 +204,7 @@ class MakefileCustomizerNode extends CustomizerNode {
         private JFileChooser createDirPanel(String seed, final PropertyEditorSupport editor, PropertyEnv propenv) {
             String titleText = NbBundle.getMessage(MakefileCustomizerNode.class, "Run_Directory");
             String buttonText = NbBundle.getMessage(MakefileCustomizerNode.class, "SelectLabel");
-            final JFileChooser chooser = RemoteFileChooserUtil.createFileChooser(getSourceExecutionEnvironment(conf), titleText, buttonText,
+            final JFileChooser chooser = LocalFileChooserUtil.createFileChooser(getSourceExecutionEnvironment(conf), titleText, buttonText,
                     JFileChooser.DIRECTORIES_ONLY, null, seed, true);
             chooser.putClientProperty("title", chooser.getDialogTitle()); // NOI18N
             chooser.setControlButtonsAreShown(false);
@@ -276,7 +279,7 @@ class MakefileCustomizerNode extends CustomizerNode {
                     syncFactory.getPathMap(execEnv) : null;
             final CountDownLatch latch = new CountDownLatch(1);
             final List<FileFilter> filters = Collections.synchronizedList(new ArrayList<FileFilter>());
-            final JFileChooser chooser = RemoteFileChooserUtil.createFileChooser(execEnv,
+            final JFileChooser chooser = LocalFileChooserUtil.createFileChooser(execEnv,
                     "", "", JFileChooser.FILES_ONLY, null,  //NOI18N
                     new ElfChooserInitializer(execEnv, pathMap, seed, filters, latch),
                     true);

@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 
 package org.netbeans.modules.cnd.makeproject.ui.wizards;
 
@@ -27,7 +30,7 @@ import org.netbeans.api.project.Project;
 import org.netbeans.modules.cnd.api.remote.RemoteFileUtil;
 import org.netbeans.modules.cnd.api.remote.RemoteProject;
 import org.netbeans.modules.cnd.api.remote.ServerList;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.utils.CndUtils;
 import org.netbeans.modules.cnd.utils.cache.CndFileUtils;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
@@ -103,7 +106,7 @@ public class NewProjectWizardUtils {
                 execEnv = remoteProject.getSourceFileSystemHost();
             }
         }
-        return RemoteFileChooserUtil.createFileChooser(execEnv, titleText, buttonText, mode, filters, initialPath, useParent);
+        return LocalFileChooserUtil.createFileChooser(execEnv, titleText, buttonText, mode, filters, initialPath, useParent);
     }
     
     public static ExecutionEnvironment getDefaultSourceEnvironment() {
@@ -128,7 +131,7 @@ public class NewProjectWizardUtils {
                 execEnv = ExecutionEnvironmentFactory.fromUniqueID(hostUID);
             }
         }
-        return RemoteFileChooserUtil.createFileChooser(execEnv, titleText, buttonText, mode, filters, initialPath, useParent);
+        return LocalFileChooserUtil.createFileChooser(execEnv, titleText, buttonText, mode, filters, initialPath, useParent);
     }
 
 

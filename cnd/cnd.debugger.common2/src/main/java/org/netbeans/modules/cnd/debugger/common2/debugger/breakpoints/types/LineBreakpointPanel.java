@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 
 package org.netbeans.modules.cnd.debugger.common2.debugger.breakpoints.types;
 
@@ -33,7 +36,7 @@ import org.netbeans.modules.cnd.debugger.common2.debugger.breakpoints.NativeBrea
 import org.netbeans.modules.cnd.debugger.common2.debugger.remote.Host;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironmentFactory;
-import org.netbeans.modules.remote.api.ui.FileChooserBuilder;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.remote.spi.FileSystemProvider;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileStateInvalidException;
@@ -231,8 +234,7 @@ class LineBreakpointPanel extends BreakpointPanel {
             }
         }
         
-        FileChooserBuilder builder = new FileChooserBuilder(environment);
-        JFileChooser chooser = builder.createFileChooser();
+        JFileChooser chooser = LocalFileChooserUtil.createFileChooser();
         //	chooser.setDialogTitle("File Name");  Reasonable default???
 	chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
 	chooser.setMultiSelectionEnabled(false);

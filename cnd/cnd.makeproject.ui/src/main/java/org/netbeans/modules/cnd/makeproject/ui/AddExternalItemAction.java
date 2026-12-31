@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 
 package org.netbeans.modules.cnd.makeproject.ui;
 
@@ -25,7 +28,7 @@ import java.util.ArrayList;
 import javax.swing.AbstractAction;
 import javax.swing.JFileChooser;
 import org.netbeans.api.project.Project;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.makeproject.api.configurations.ConfigurationDescriptor;
 import org.netbeans.modules.cnd.makeproject.api.configurations.ConfigurationDescriptorProvider;
 import org.netbeans.modules.cnd.makeproject.api.configurations.Item;
@@ -59,11 +62,11 @@ public class AddExternalItemAction extends AbstractAction {
         }
         final String chooser_key = "AddExternalItem"; //NOI18N
         ExecutionEnvironment env = FileSystemProvider.getExecutionEnvironment(makeProjectDescriptor.getBaseDirFileSystem());
-        String seed = RemoteFileChooserUtil.getCurrentChooserFile(chooser_key, env);
+        String seed = LocalFileChooserUtil.getCurrentChooserFile(chooser_key, env);
 	if (seed == null) {
 	    seed = makeProjectDescriptor.getBaseDir();
 	}
-	JFileChooser fileChooser = RemoteFileChooserUtil.createFileChooser(
+	JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(
                 makeProjectDescriptor.getBaseDirFileSystem(), 
                 NbBundle.getBundle(getClass()).getString("LBL_FileChooserTitle"), 
                 NbBundle.getBundle(getClass()).getString("LBL_SelectButton"), 
@@ -80,7 +83,7 @@ public class AddExternalItemAction extends AbstractAction {
 	ArrayList<Item> items = new ArrayList<>();        
         if (files.length > 0) {
             File selectedFolder = files[0].isFile() ? files[0].getParentFile() : files[0];
-            RemoteFileChooserUtil.setCurrentChooserFile(chooser_key, selectedFolder.getPath(), env);
+            LocalFileChooserUtil.setCurrentChooserFile(chooser_key, selectedFolder.getPath(), env);
         }
         for (File file : files) {
             if (!file.exists()) {

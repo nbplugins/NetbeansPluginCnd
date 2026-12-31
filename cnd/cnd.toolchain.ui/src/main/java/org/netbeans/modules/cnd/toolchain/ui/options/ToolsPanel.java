@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.toolchain.ui.options;
 
 import java.awt.Component;
@@ -53,7 +56,6 @@ import org.netbeans.modules.cnd.api.toolchain.CompilerSet;
 import org.netbeans.modules.cnd.api.toolchain.CompilerSetManager;
 import org.netbeans.modules.cnd.api.toolchain.Tool;
 import org.netbeans.modules.cnd.api.toolchain.ToolsCacheManager;
-import org.netbeans.modules.cnd.api.toolchain.ui.ServerListUIEx;
 import org.netbeans.modules.cnd.api.toolchain.ui.ToolsPanelGlobalCustomizer;
 import org.netbeans.modules.cnd.api.toolchain.ui.ToolsPanelModel;
 import org.netbeans.modules.cnd.api.toolchain.ui.ToolsPanelSupport;
@@ -107,7 +109,8 @@ public final class ToolsPanel extends JPanel implements ActionListener,
     private static final Logger log = Logger.getLogger("cnd.remote.logger"); // NOI18N
     private static final RequestProcessor RP = new RequestProcessor(ToolsPanel.class.getName(), 1);
     //See Bug #215447
-    private static final boolean ENABLED_EDIT_HOST = true;
+    // there are no hosts to edit without remote development
+    private static final boolean ENABLED_EDIT_HOST = false;
 
     /** Creates new form ToolsPanel */
     public ToolsPanel(String helpContext) {
@@ -230,7 +233,6 @@ public final class ToolsPanel extends JPanel implements ActionListener,
             ServerRecord savedRecord = savedHostsIter.next();
             ServerRecord currentRecord = currentHostsIter.next();
             if (!savedRecord.getExecutionEnvironment().equals(currentRecord.getExecutionEnvironment())
-                    || !savedRecord.getSyncFactory().getID().equals(currentRecord.getSyncFactory().getID())
                     || savedRecord.getX11Forwarding() != currentRecord.getX11Forwarding()
                     || savedRecord.isRememberPassword() != currentRecord.isRememberPassword()
                     || !savedRecord.getDisplayName().equals(currentRecord.getDisplayName())) {
@@ -768,8 +770,6 @@ public final class ToolsPanel extends JPanel implements ActionListener,
                 removeCompilerSet();
             } else if (o == btDuplicate) {
                 duplicateCompilerSet();
-            } else if (o == btEditDevHost) {
-                editDevHosts();
             } else if (o == btDefault) {
                 setSelectedAsDefault();
             }
@@ -795,30 +795,6 @@ public final class ToolsPanel extends JPanel implements ActionListener,
             if (ev.getSource() == lstDirlist) {
                 onCompilerSetChanged();
             }
-        }
-    }
-
-    /**
-     * Show the Development Host Manager. Note that we assume serverList is non-null as the Edit
-     * button should <b>never</b> be enabled if its null.
-     */
-    private void editDevHosts() {
-        // Show the Dev Host Manager dialog
-        if (ServerListUIEx.showServerListDialog(tcm, null)) {
-            cbDevHost.removeItemListener(this);
-            log.fine("TP.editDevHosts: Removing all items from cbDevHost");
-            cbDevHost.removeAllItems();
-            log.log(Level.FINE, "TP.editDevHosts: Adding {0} items to cbDevHost", tcm.getHosts().size());
-            for (ServerRecord rec : tcm.getHosts()) {
-                log.log(Level.FINE, "    Adding {0}", rec);
-                cbDevHost.addItem(rec);
-            }
-            log.log(Level.FINE, "TP.editDevHosts: cbDevHost has {0} items", cbDevHost.getItemCount());
-            log.log(Level.FINE, "TP.editDevHosts: getDefaultHostRecord returns {0}", tcm.getDefaultHostRecord());
-            cbDevHost.setSelectedItem(tcm.getDefaultHostRecord());
-            ToolsUtils.ensureHostSetup(getSelectedRecord().getExecutionEnvironment());
-            cbDevHost.addItemListener(this);
-            onNewDevHostSelected();
         }
     }
 

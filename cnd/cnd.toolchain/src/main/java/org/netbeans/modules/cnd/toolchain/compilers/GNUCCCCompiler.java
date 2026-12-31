@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 
 package org.netbeans.modules.cnd.toolchain.compilers;
 
@@ -25,7 +28,7 @@ import java.io.IOException;
 import org.netbeans.modules.cnd.api.toolchain.CompilerFlavor;
 import org.netbeans.modules.cnd.api.toolchain.ToolKind;
 import org.netbeans.modules.cnd.api.toolchain.ToolchainManager.CompilerDescriptor;
-import org.netbeans.modules.cnd.dwarfdump.source.Driver;
+import org.netbeans.modules.cnd.api.project.IncludePath;
 import org.netbeans.modules.cnd.spi.utils.CndNotifier;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.util.WindowsSupport;;
@@ -182,7 +185,7 @@ import org.openide.util.Utilities;
                            }
                        } else {
                            if (line.endsWith(" (framework directory)")) { // NOI18N
-                               line = line.substring(0, line.lastIndexOf('(')).trim() + Driver.FRAMEWORK;
+                               line = line.substring(0, line.lastIndexOf('(')).trim() + IncludePath.FRAMEWORK;
                            }
                            addUnique(pair.systemIncludeDirectoriesList, normalizePath(line));
                        }

@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.makeproject.ui.wizards;
 
 import org.netbeans.modules.cnd.makeproject.api.ui.wizard.WizardConstants;
@@ -46,7 +49,7 @@ import javax.swing.event.DocumentListener;
 import org.netbeans.modules.cnd.api.remote.RemoteFileUtil;
 import org.netbeans.modules.cnd.api.remote.ServerList;
 import org.netbeans.modules.cnd.api.remote.ServerRecord;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.api.toolchain.CompilerSet;
 import org.netbeans.modules.cnd.api.toolchain.CompilerSetManager;
 import org.netbeans.modules.cnd.api.toolchain.ToolsCacheManager;
@@ -490,7 +493,7 @@ public class PanelProjectLocationVisual extends SettingsPanel implements HelpCtx
 
     private void browseLocationAction(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_browseLocationAction
         String path = this.projectLocationTextField.getText();
-        JFileChooser chooser = RemoteFileChooserUtil.createFileChooser(FileSystemProvider.getFileSystem(env),
+        JFileChooser chooser = LocalFileChooserUtil.createFileChooser(FileSystemProvider.getFileSystem(env),
                 NbBundle.getMessage(PanelProjectLocationVisual.class, "LBL_NWP1_SelectProjectLocation"),
                 null, JFileChooser.DIRECTORIES_ONLY, null, path, true);
         if (JFileChooser.APPROVE_OPTION == chooser.showOpenDialog(this)) { //NOI18N

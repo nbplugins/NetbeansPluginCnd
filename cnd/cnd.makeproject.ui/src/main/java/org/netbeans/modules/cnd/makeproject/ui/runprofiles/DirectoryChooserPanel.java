@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 
 package org.netbeans.modules.cnd.makeproject.ui.runprofiles;
 
@@ -23,7 +26,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyEditorSupport;
 import javax.swing.JFileChooser;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.openide.explorer.propertysheet.PropertyEnv;
 import org.openide.filesystems.FileSystem;
 import org.openide.util.NbBundle;
@@ -103,7 +106,7 @@ import org.openide.util.NbBundle;
 
 private void browseButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_browseButtonActionPerformed
 
-	    JFileChooser fileChooser = RemoteFileChooserUtil.createFileChooser(
+	    JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(
                     fileSystem, getString("Run_Directory"), getString("SelectLabel"), JFileChooser.DIRECTORIES_ONLY, null, seed, true);
 	    int ret = fileChooser.showOpenDialog(this);
 	    if (ret == JFileChooser.CANCEL_OPTION) {

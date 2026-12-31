@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.makeproject.ui.wizards;
 
 import org.netbeans.modules.cnd.makeproject.api.ui.wizard.WizardConstants;
@@ -36,7 +39,6 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.cnd.api.remote.RemoteFileUtil;
-import org.netbeans.modules.cnd.api.remote.ui.SelectHostWizardProvider;
 import org.netbeans.modules.cnd.api.toolchain.CompilerSet;
 import org.netbeans.modules.cnd.api.toolchain.PredefinedToolKind;
 import org.netbeans.modules.cnd.makeproject.api.wizards.ProjectGenerator;
@@ -93,7 +95,6 @@ public class NewMakeProjectWizardIterator implements WizardDescriptor.ProgressIn
 
     private Boolean lastSimpleMode = null;
 
-    private SelectHostWizardProvider selectHostWizardProvider;
     private WizardDescriptor.Panel<WizardDescriptor> selectBinaryPanel;
     
     private ProjectWizardPanels.MakeModePanel<WizardDescriptor> selectModePanel;
@@ -214,15 +215,6 @@ public class NewMakeProjectWizardIterator implements WizardDescriptor.ProgressIn
         } else {
             return o1.equals(o2);
         }
-    }
-
-    private SelectHostWizardProvider getSelectHostWizardProvider() {
-        if (selectHostWizardProvider == null) {
-            selectHostWizardProvider = SelectHostWizardProvider.createInstance(false, false, (ChangeEvent e) -> {
-                fireStateChanged();
-            });
-        }
-        return selectHostWizardProvider;
     }
 
     private void setupPanelsAndStepsIfNeed() {        

@@ -15,8 +15,6 @@
         <module>cnd/cnd</module>
         <module>cnd/cnd.api.project</module>
         <module>cnd/cnd.api.remote</module>
-        <module>cnd/cnd.api.remote.ui</module>
-        <module>cnd/cnd.dwarfdump</module>
         <module>cnd/cnd.editor</module>
         <module>cnd/cnd.lexer</module>
         <module>cnd/cnd.makeproject.source.bridge</module>
@@ -35,7 +33,6 @@
         <module>cnd/cnd.debugger.gdb2</module>
         <module>dlight/dlight.libs.common</module>
         <module>dlight/dlight.remote</module>
-        <module>dlight/dlight.remote.ui</module>
         <module>Nbm</module>
     </modules>
 
@@ -427,22 +424,12 @@
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.api.remote.ui</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>${project.groupId}</groupId>
                 <artifactId>org.netbeans.modules.cnd.debugger.common2</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
                 <artifactId>org.netbeans.modules.cnd.debugger.gdb2</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.dwarfdump</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
@@ -523,11 +510,6 @@
             <dependency>
                 <groupId>${project.groupId}</groupId>
                 <artifactId>org.netbeans.modules.dlight.remote</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.dlight.remote.ui</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>

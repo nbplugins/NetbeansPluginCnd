@@ -85,10 +85,6 @@
             <groupId>${project.groupId}</groupId>
             <artifactId>org.netbeans.modules.dlight.remote</artifactId>
         </dependency>
-        <dependency>
-            <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.dlight.remote.ui</artifactId>
-        </dependency>
     </dependencies>
 
 </project>

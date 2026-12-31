@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.debugger.common2.ui.processlist;
 
 
@@ -39,7 +42,6 @@ import javax.swing.event.ChangeListener;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.cnd.api.remote.ServerList;
-import org.netbeans.modules.cnd.api.remote.ui.ServerListUI;
 import org.netbeans.modules.cnd.debugger.common2.debugger.DialogManager;
 import org.netbeans.modules.cnd.debugger.common2.debugger.NativeDebuggerManager;
 import org.netbeans.modules.cnd.debugger.common2.debugger.actions.AttachPanel;
@@ -194,6 +196,8 @@ public final class AttachToProcessTopComponent extends AttachPanel{
 //        if (!NativeDebuggerManager.isStandalone()) {
 //            hostsButton.setEnabled(false);	// IZ 147543
 //        }
+        // there are no hosts to manage in the IDE
+        hostsButton.setVisible(NativeDebuggerManager.isStandalone());
         hostsButton.setText(Catalog.get("TITLE_Hosts"));	// NOI18N
         hostsButton.setMnemonic(Catalog.getMnemonic("MNEM_Hosts"));// NOI18N
         Catalog.setAccessibleDescription(hostsButton,
@@ -808,38 +812,12 @@ private void saveState() {
     }
 
     private void hostsButtonActionPerformed(java.awt.event.ActionEvent evt) {
-        if (NativeDebuggerManager.isStandalone()) {
-            // It's effect will come back to us via
-            // contentsChanged(RecordListEvent)
-            HostListEditor editor = new HostListEditor();
-            editor.showDialog(this);
-
-        } else {
-            ServerListUI.showServerListDialog();            
-            //and update combox box
-            updateRemoteHostList();
-//            // This doesn't really work. See IZ 147543.
-//            // The Hosts button is disabled under the IDE.
-//
-//            // Make copy of ServerList
-//            ServerUpdateCache suc = new ServerUpdateCache();
-//            suc.setHosts(ServerList.getRecords());
-//            suc.setDefaultRecord(ServerList.getDefaultRecord());
-//
-//            // Show editor
-//	    /*
-//            ToolsCacheManager cacheManager = ToolsCacheManager.get();
-//            cacheManager.setHosts(ServerList.getRecords());
-//            cacheManager.setDefaultRecord(ServerList.getDefaultRecord());
-//
-//            if (ServerListUIEx.showServerListDialog(cacheManager)) {
-//                // assign back to main ServerList
-//                cacheManager.applyChanges();
-//            }
-//	    */
-        }
+        // the button is shown only in the standalone debugger;
+        // the effect comes back to us via contentsChanged(RecordListEvent)
+        HostListEditor editor = new HostListEditor();
+        editor.showDialog(this);
     }
-    
+
     public static void fillHostsCombo(JComboBox combo) {
         String[] hostChoices = null;
         if (NativeDebuggerManager.isStandalone()) {

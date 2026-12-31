@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.makeproject.ui.configurations;
 
 import java.beans.PropertyChangeEvent;
@@ -28,7 +31,7 @@ import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileFilter;
 import org.netbeans.api.project.Project;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.makeproject.api.MakeArtifact;
 import org.netbeans.modules.cnd.makeproject.api.ProjectSupport;
 import org.netbeans.modules.cnd.makeproject.api.configurations.LibraryItem;
@@ -276,7 +279,7 @@ public class LibrariesPanel extends javax.swing.JPanel implements HelpCtx.Provid
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             final String chooser_key = "AddLibrary"; //NOI18N
             final ExecutionEnvironment env = FileSystemProvider.getExecutionEnvironment(baseDir.getFileSystem());
-            String seed = RemoteFileChooserUtil.getCurrentChooserFile(chooser_key, env);
+            String seed = LocalFileChooserUtil.getCurrentChooserFile(chooser_key, env);
             if (seed == null) {
                 seed = baseDir.getPath();
             }
@@ -284,7 +287,7 @@ public class LibrariesPanel extends javax.swing.JPanel implements HelpCtx.Provid
             if (lastSelectedFilter == null) {
                 lastSelectedFilter = filters[0];
             }
-            JFileChooser fileChooser = RemoteFileChooserUtil.createFileChooser(env, getString("SELECT_LIBRARY_CHOOSER_TITLE"), getString("SELECT_CHOOSER_BUTTON"),
+            JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(env, getString("SELECT_LIBRARY_CHOOSER_TITLE"), getString("SELECT_CHOOSER_BUTTON"),
                                        JFileChooser.FILES_ONLY, filters, seed, true);
             fileChooser.setMultiSelectionEnabled(true);
             fileChooser.setFileFilter(lastSelectedFilter);
@@ -298,7 +301,7 @@ public class LibrariesPanel extends javax.swing.JPanel implements HelpCtx.Provid
                 return;
             }            
             File selectedFolder = files[0].getParentFile();
-            RemoteFileChooserUtil.setCurrentChooserFile(chooser_key, selectedFolder.getPath(), env);
+            LocalFileChooserUtil.setCurrentChooserFile(chooser_key, selectedFolder.getPath(), env);
             for(File libFile: files) {
                 String libName = libFile.getName();
                 if (libName.startsWith("lib")) // NOI18N
@@ -326,7 +329,7 @@ public class LibrariesPanel extends javax.swing.JPanel implements HelpCtx.Provid
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             final String chooser_key = "AddLibraryFile"; //NOI18N
             final ExecutionEnvironment env = FileSystemProvider.getExecutionEnvironment(baseDir.getFileSystem());
-            String seed = RemoteFileChooserUtil.getCurrentChooserFile(chooser_key, env);
+            String seed = LocalFileChooserUtil.getCurrentChooserFile(chooser_key, env);
             if (seed == null) {
                 seed = baseDir.getPath();
             }
@@ -334,7 +337,7 @@ public class LibrariesPanel extends javax.swing.JPanel implements HelpCtx.Provid
             if (lastSelectedFilter == null) {
                 lastSelectedFilter = filters[0];
             }
-            JFileChooser fileChooser = RemoteFileChooserUtil.createFileChooser(env, getString("SELECT_LIBRARY_FILE_CHOOSER_TITLE"), getString("SELECT_CHOOSER_BUTTON"), JFileChooser.FILES_ONLY, filters, seed, true);
+            JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(env, getString("SELECT_LIBRARY_FILE_CHOOSER_TITLE"), getString("SELECT_CHOOSER_BUTTON"), JFileChooser.FILES_ONLY, filters, seed, true);
             fileChooser.setMultiSelectionEnabled(true);
             fileChooser.setFileFilter(lastSelectedFilter);
             PathPanel pathPanel = new PathPanel();
@@ -349,7 +352,7 @@ public class LibrariesPanel extends javax.swing.JPanel implements HelpCtx.Provid
                 return;
             }                        
             File selectedFolder = files[0].getParentFile();
-            RemoteFileChooserUtil.setCurrentChooserFile(chooser_key, selectedFolder.getPath(), env);            
+            LocalFileChooserUtil.setCurrentChooserFile(chooser_key, selectedFolder.getPath(), env);            
             for(File libFile: files) {
                 // FIXUP: why are baseDir UNIX path when remote?
                 String path = ProjectSupport.toProperPath(baseDir.getFileObject(), libFile.getPath(), project);

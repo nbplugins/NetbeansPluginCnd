@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.toolchain.ui.options;
 
 import java.awt.Color;
@@ -34,7 +37,7 @@ import javax.swing.JFileChooser;
 import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.api.toolchain.CompilerFlavor;
 import org.netbeans.modules.cnd.api.toolchain.CompilerSet;
 import org.netbeans.modules.cnd.api.toolchain.CompilerSetManager;
@@ -45,7 +48,6 @@ import org.netbeans.modules.cnd.utils.cache.CndFileUtils;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironmentFactory;
 import org.netbeans.modules.nativeexecution.api.util.ConnectionManager;
-import org.netbeans.modules.remote.api.ui.FileChooserBuilder;
 import org.netbeans.modules.remote.spi.FileSystemProvider;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -338,12 +340,12 @@ public final class AddCompilerSetPanel extends javax.swing.JPanel implements Doc
         final String chooser_key = "AddCompilerSet"; //NOI18N
         if (tfBaseDirectory.getText().trim().length() > 0) {
             seed = tfBaseDirectory.getText().trim();
-        } else if (RemoteFileChooserUtil.getCurrentChooserFile(chooser_key, csm.getExecutionEnvironment()) != null) {
-            seed = RemoteFileChooserUtil.getCurrentChooserFile(chooser_key, csm.getExecutionEnvironment());
+        } else if (LocalFileChooserUtil.getCurrentChooserFile(chooser_key, csm.getExecutionEnvironment()) != null) {
+            seed = LocalFileChooserUtil.getCurrentChooserFile(chooser_key, csm.getExecutionEnvironment());
         } else {
             seed = ToolsUtils.getDefaultDirectory(csm.getExecutionEnvironment());
         }
-        JFileChooser fileChooser = new FileChooserBuilder(csm.getExecutionEnvironment()).createFileChooser(seed);
+        JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(seed);
         fileChooser.setDialogTitle(NbBundle.getMessage(getClass(), "SELECT_BASE_DIRECTORY_TITLE"));
         fileChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
         int ret = fileChooser.showOpenDialog(this);
@@ -351,7 +353,7 @@ public final class AddCompilerSetPanel extends javax.swing.JPanel implements Doc
             return;
         }
         String dirPath = fileChooser.getSelectedFile().getPath();
-        RemoteFileChooserUtil.setCurrentChooserFile(chooser_key, dirPath, csm.getExecutionEnvironment());
+        LocalFileChooserUtil.setCurrentChooserFile(chooser_key, dirPath, csm.getExecutionEnvironment());
         tfBaseDirectory.setText(dirPath);
         //updateDataBaseDir();
     }

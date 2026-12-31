@@ -39,10 +39,6 @@
 
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.dwarfdump</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>${project.groupId}</groupId>
             <artifactId>org.netbeans.modules.cnd.utils</artifactId>
         </dependency>
     </dependencies>

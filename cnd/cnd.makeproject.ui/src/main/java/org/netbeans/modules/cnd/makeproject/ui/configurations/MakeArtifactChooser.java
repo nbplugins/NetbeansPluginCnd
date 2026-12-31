@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 
 package org.netbeans.modules.cnd.makeproject.ui.configurations;
 
@@ -38,7 +41,7 @@ import javax.swing.SwingUtilities;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.makeproject.api.MakeArtifact;
 import org.netbeans.modules.cnd.makeproject.api.MakeProject;
 import org.netbeans.modules.cnd.makeproject.api.configurations.MakeConfiguration;
@@ -217,8 +220,8 @@ public class MakeArtifactChooser extends JPanel implements PropertyChangeListene
     public static MakeArtifact[] showDialog(ArtifactType artifactType, Project master, FSPath baseDir, Component parent ) {
         ExecutionEnvironment env = FileSystemProvider.getExecutionEnvironment(baseDir.getFileSystem());
         final String chooser_key = "MakeArtifactChooser";//NOI18N
-        String seed = RemoteFileChooserUtil.getCurrentChooserFile(chooser_key, env);
-        JFileChooser chooser = RemoteFileChooserUtil.createProjectChooser(env,
+        String seed = LocalFileChooserUtil.getCurrentChooserFile(chooser_key, env);
+        JFileChooser chooser = LocalFileChooserUtil.createProjectChooser(env,
                 getString("ADD_PROJECT_DIALOG_TITLE"), getString("ADD_PROJECT_DIALOG_AD"), getString("ADD_BUTTON_TXT"), seed); // NOI18N
         MakeArtifactChooser accessory = new MakeArtifactChooser( artifactType, chooser, baseDir );
         chooser.setAccessory( accessory );
@@ -228,7 +231,7 @@ public class MakeArtifactChooser extends JPanel implements PropertyChangeListene
         if (option != JFileChooser.APPROVE_OPTION) {
             return null;
         }
-        RemoteFileChooserUtil.setCurrentChooserFile(chooser_key, chooser.getCurrentDirectory().getAbsolutePath(), env);
+        LocalFileChooserUtil.setCurrentChooserFile(chooser_key, chooser.getCurrentDirectory().getAbsolutePath(), env);
         MyDefaultListModel model = (MyDefaultListModel) accessory.listArtifacts.getModel();
         Project selectedProject = model.getProject();
 

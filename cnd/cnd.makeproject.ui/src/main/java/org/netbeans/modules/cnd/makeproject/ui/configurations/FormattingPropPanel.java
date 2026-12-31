@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.makeproject.ui.configurations;
 
 import java.io.File;
@@ -25,7 +28,7 @@ import java.util.TreeMap;
 import java.util.prefs.Preferences;
 import javax.swing.JFileChooser;
 import org.netbeans.api.project.Project;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.makeproject.api.CodeStyleWrapper;
 import org.netbeans.modules.cnd.makeproject.api.MakeProject;
 import org.netbeans.modules.cnd.makeproject.api.configurations.ConfigurationDescriptor;
@@ -552,7 +555,7 @@ public class FormattingPropPanel extends javax.swing.JPanel implements MakeConte
         String seed = baseDirFileObject.getPath();
         String title = NbBundle.getMessage(FormattingPropPanel.class, "FormattingPropPanel.SelectClangFormat"); //NOI18N
         String approve = NbBundle.getMessage(FormattingPropPanel.class, "FormattingPropPanel.Select"); //NOI18N
-        JFileChooser fileChooser = RemoteFileChooserUtil.createFileChooser(env, title, approve,
+        JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(env, title, approve,
                 JFileChooser.FILES_ONLY, null, seed, true);
         int ret = fileChooser.showOpenDialog(null);
         if (ret == JFileChooser.CANCEL_OPTION) {

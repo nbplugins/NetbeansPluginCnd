@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 
 package org.netbeans.modules.cnd.makeproject.api.ui.actions;
 
@@ -24,7 +27,7 @@ import java.util.ArrayList;
 import java.util.ResourceBundle;
 import javax.swing.JFileChooser;
 import org.netbeans.api.project.Project;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.utils.FileFilterFactory;
 import org.netbeans.modules.cnd.makeproject.api.configurations.ConfigurationDescriptorProvider;
 import org.netbeans.modules.cnd.makeproject.api.configurations.Folder;
@@ -96,11 +99,11 @@ public class AddExistingItemAction extends NodeAction {
         }
         final String chooser_key = "AddExistingItem"; //NOI18N
         ExecutionEnvironment env = FileSystemProvider.getExecutionEnvironment(projectDescriptor.getBaseDirFileSystem());
-        String seed = RemoteFileChooserUtil.getCurrentChooserFile(chooser_key, env);
+        String seed = LocalFileChooserUtil.getCurrentChooserFile(chooser_key, env);
         if (seed == null) {
             seed = projectDescriptor.getBaseDir();
         }
-        JFileChooser fileChooser = RemoteFileChooserUtil.createFileChooser(projectDescriptor.getBaseDirFileSystem(), getString("SelectItem"), getString("Select"),
+        JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(projectDescriptor.getBaseDirFileSystem(), getString("SelectItem"), getString("Select"),
                                    JFileChooser.FILES_ONLY, null, seed, false);                
 	PathPanel pathPanel = new PathPanel();
 	fileChooser.setAccessory(pathPanel);
@@ -121,7 +124,7 @@ public class AddExistingItemAction extends NodeAction {
 
         File[] files = fileChooser.getSelectedFiles();
         if (files.length > 0) {
-            RemoteFileChooserUtil.setCurrentChooserFile(chooser_key, files[0].getParent(), env);
+            LocalFileChooserUtil.setCurrentChooserFile(chooser_key, files[0].getParent(), env);
         }
         addFilesWorker(project, projectDescriptor, folder, files);
 //	boolean notifySources = false;

@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 
 package org.netbeans.modules.cnd.debugger.common2.utils.options;
 
@@ -27,7 +30,7 @@ import java.io.File;
 import javax.swing.JFileChooser;
 import javax.swing.JPanel;
 import org.netbeans.modules.cnd.api.remote.RemoteFileUtil;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.utils.CndPathUtilities;
 import org.netbeans.modules.cnd.utils.ui.FileChooser;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironmentFactory;
@@ -131,7 +134,7 @@ class OptionDirectoryEditor extends PropertyEditorSupport
 				String baseDir, String path,
                                 FileSystem fileSystem) {
             if (RemoteFileUtil.isRemote(fileSystem)) {
-                fileChooser = RemoteFileChooserUtil.createFileChooser(fileSystem,
+                fileChooser = LocalFileChooserUtil.createFileChooser(fileSystem,
                         "Experiment Directory", // NOI18N
                         "Select", // NOI18N
                         dirOrFile,

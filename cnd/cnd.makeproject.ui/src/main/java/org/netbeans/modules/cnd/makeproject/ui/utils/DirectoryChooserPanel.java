@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.makeproject.ui.utils;
 
 import java.beans.PropertyChangeEvent;
@@ -28,7 +31,7 @@ import java.util.List;
 import javax.swing.JFileChooser;
 import javax.swing.UIManager;
 import javax.swing.filechooser.FileFilter;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.makeproject.api.MakeProjectOptions;
 import org.netbeans.modules.cnd.makeproject.api.ProjectSupport;
 import org.netbeans.modules.cnd.makeproject.api.configurations.BooleanConfiguration;
@@ -212,21 +215,21 @@ public class DirectoryChooserPanel extends javax.swing.JPanel implements HelpCtx
         public Collection<String> addSeveralAction() {
             final String chooser_key = "makeproject.DirectoryChooser"; //NOI18N
             final ExecutionEnvironment env = FileSystemProvider.getExecutionEnvironment(baseDir.getFileSystem());
-            String seed = RemoteFileChooserUtil.getCurrentChooserFile(chooser_key, env);
+            String seed = LocalFileChooserUtil.getCurrentChooserFile(chooser_key, env);
             if (seed == null) {
                 seed = baseDir.getPath();
             }
             JFileChooser fileChooser;
             if (DirectoryChooserPanel.this.onlyFolders == JFileChooser.DIRECTORIES_ONLY) {
-                fileChooser = RemoteFileChooserUtil.createFileChooser(env, getString("ADD_DIRECTORY_DIALOG_TITLE"), getString("ADD_DIRECTORY_BUTTON_TXT"),
+                fileChooser = LocalFileChooserUtil.createFileChooser(env, getString("ADD_DIRECTORY_DIALOG_TITLE"), getString("ADD_DIRECTORY_BUTTON_TXT"),
                         JFileChooser.DIRECTORIES_ONLY, null, seed, true);
             } else if (DirectoryChooserPanel.this.onlyFolders == JFileChooser.FILES_AND_DIRECTORIES) {
-                fileChooser = RemoteFileChooserUtil.createFileChooser(env, getString("ADD_DIRECTORY_OR_FILE_DIALOG_TITLE"), getString("ADD_DIRECTORY_OR_FILE_BUTTON_TXT"),
+                fileChooser = LocalFileChooserUtil.createFileChooser(env, getString("ADD_DIRECTORY_OR_FILE_DIALOG_TITLE"), getString("ADD_DIRECTORY_OR_FILE_BUTTON_TXT"),
                         JFileChooser.FILES_AND_DIRECTORIES, null, seed, true);
                 fileChooser.addChoosableFileFilter(FileFilterFactory.getHeaderSourceFileFilter());
                 fileChooser.setFileFilter(fileChooser.getAcceptAllFileFilter());
             } else if (DirectoryChooserPanel.this.onlyFolders == JFileChooser.FILES_ONLY) {
-                fileChooser = RemoteFileChooserUtil.createFileChooser(env, getString("ADD_FILE_DIALOG_TITLE"), getString("ADD_FILE_BUTTON_TXT"),
+                fileChooser = LocalFileChooserUtil.createFileChooser(env, getString("ADD_FILE_DIALOG_TITLE"), getString("ADD_FILE_BUTTON_TXT"),
                         JFileChooser.FILES_ONLY, new FileFilter[]{FileFilterFactory.getHeaderSourceFileFilter()}, seed, true);
             } else {
                 throw new IllegalArgumentException("unsupported mode"); //NOI18N
@@ -245,7 +248,7 @@ public class DirectoryChooserPanel extends javax.swing.JPanel implements HelpCtx
             List<String> result = new ArrayList<>();
             for (File selectedFile : selectedFiles) {
                 String itemPath = CndPathUtilities.naturalizeSlashes(selectedFile.getPath());
-                RemoteFileChooserUtil.setCurrentChooserFile(chooser_key, selectedFile.isFile() ? selectedFile.getParentFile().getPath() : itemPath, env);
+                LocalFileChooserUtil.setCurrentChooserFile(chooser_key, selectedFile.isFile() ? selectedFile.getParentFile().getPath() : itemPath, env);
                 itemPath = ProjectSupport.toProperPath(
                         baseDir,
                         itemPath,

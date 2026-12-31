@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.makeproject.ui.customizer;
 
 import java.beans.PropertyChangeEvent;
@@ -27,7 +30,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.ResourceBundle;
 import javax.swing.JFileChooser;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.api.toolchain.CompilerSet;
 import org.netbeans.modules.cnd.api.toolchain.PredefinedToolKind;
 import org.netbeans.modules.cnd.api.toolchain.Tool;
@@ -169,7 +172,7 @@ public class PreBuildCustomizerNode extends CustomizerNode {
         private JFileChooser createDirPanel(String seed, final PropertyEditorSupport editor, PropertyEnv propenv) {
             String titleText = NbBundle.getMessage(MakefileCustomizerNode.class, "Run_Directory");
             String buttonText = NbBundle.getMessage(MakefileCustomizerNode.class, "SelectLabel");
-            final JFileChooser chooser = RemoteFileChooserUtil.createFileChooser(getSourceExecutionEnvironment(conf), titleText, buttonText,
+            final JFileChooser chooser = LocalFileChooserUtil.createFileChooser(getSourceExecutionEnvironment(conf), titleText, buttonText,
                     JFileChooser.DIRECTORIES_ONLY, null, seed, true);
             chooser.putClientProperty("title", chooser.getDialogTitle()); // NOI18N
             chooser.setControlButtonsAreShown(false);

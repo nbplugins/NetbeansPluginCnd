@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 
 package org.netbeans.modules.cnd.debugger.common2.debugger.actions;
 
@@ -76,7 +79,7 @@ import org.netbeans.modules.cnd.utils.MIMENames;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironmentFactory;
 import org.netbeans.modules.nativeexecution.api.util.ConnectionManager;
 import org.netbeans.modules.nativeexecution.api.util.HostInfoUtils;
-import org.netbeans.modules.remote.api.ui.FileChooserBuilder;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.openide.util.RequestProcessor;
 
 /**
@@ -585,8 +588,7 @@ final class DebugCorePanel extends javax.swing.JPanel {
                     return;
                 }
 
-                FileChooserBuilder fcb = new FileChooserBuilder(exEnv);
-                final JFileChooser fileChooser = fcb.createFileChooser(startF);
+                final JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(startF);
                 fileChooser.setDialogTitle(getString("SelectExecutable"));
                 fileChooser.setApproveButtonText(getString("CHOOSER_BUTTON"));
                 fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
@@ -635,8 +637,7 @@ final class DebugCorePanel extends javax.swing.JPanel {
                     return;
                 }
 
-                FileChooserBuilder fcb = new FileChooserBuilder(exEnv);
-                final JFileChooser fileChooser = fcb.createFileChooser(startF);
+                final JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(startF);
                 fileChooser.setDialogTitle(getString("CorefileChooser"));
                 fileChooser.setApproveButtonText(getString("CHOOSER_BUTTON"));
                 fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);

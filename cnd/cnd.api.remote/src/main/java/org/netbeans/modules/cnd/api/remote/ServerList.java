@@ -145,7 +145,7 @@ public class ServerList {
 
         @Override
         public RemoteSyncFactory getSyncFactory() {
-            return RemoteSyncFactory.getDefault();
+            return null; // the local host needs no synchronization
         }
 
         @Override

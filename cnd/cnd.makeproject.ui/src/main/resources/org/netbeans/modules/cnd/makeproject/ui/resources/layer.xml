@@ -287,9 +287,6 @@
             <file name="org-netbeans-modules-cnd-makeproject-ui-actions-MakeProjectConfigurationAction.instance">
                 <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.makeproject.ui.actions.MakeProjectConfigurationAction"/>
             </file>                                    
-            <file name="org-netbeans-modules-cnd-makeproject-ui-actions-MakeProjectBuildHostAction.instance">
-                <attr name="instanceClass" stringvalue="org.netbeans.modules.cnd.makeproject.ui.actions.MakeProjectBuildHostAction"/>
-            </file>                                                
             <file name="org-netbeans-modules-cnd-makeproject-ui-UploadAction.instance">
                 <attr name="instanceCreate" methodvalue="org.netbeans.modules.cnd.makeproject.ui.RemoteSyncActions.createUploadAction"/>
             </file>                                                                        
@@ -452,10 +449,6 @@
                     <attr name="originalFile" stringvalue="Actions/Project/org-netbeans-modules-cnd-makeproject-ui-actions-MakeProjectConfigurationAction.instance"/>
                     <attr name="position" intvalue="1000"/>
                 </file>                                        
-                <file name="org-netbeans-modules-cnd-makeproject-ui-actions-MakeProjectBuildHostAction.shadow">
-                    <attr name="originalFile" stringvalue="Actions/Project/org-netbeans-modules-cnd-makeproject-ui-actions-MakeProjectBuildHostAction.instance"/>
-                    <attr name="position" intvalue="1100"/>
-                </file>                                    
                 <file name="org-netbeans-modules-cnd-makeproject-ui-UploadAction.shadow">
                     <attr name="originalFile" stringvalue="Actions/Project/org-netbeans-modules-cnd-makeproject-ui-UploadAction.instance"/>
                     <attr name="position" intvalue="1120"/>

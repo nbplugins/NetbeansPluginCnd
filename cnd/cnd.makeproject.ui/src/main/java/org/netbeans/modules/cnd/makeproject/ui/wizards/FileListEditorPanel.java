@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.makeproject.ui.wizards;
 
 import java.io.File;
@@ -26,7 +29,7 @@ import javax.swing.JFileChooser;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.filechooser.FileFilter;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.utils.FSPath;
 import org.netbeans.modules.cnd.utils.FileFilterFactory;
 import org.netbeans.modules.cnd.utils.MIMENames;
@@ -221,7 +224,7 @@ public class FileListEditorPanel extends javax.swing.JPanel {
         if (path.isEmpty()) { 
             path = SelectModePanel.getDefaultDirectory(env);
         }
-        JFileChooser fileChooser = RemoteFileChooserUtil.createFileChooser(env,
+        JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(env,
                 NbBundle.getMessage(FileListEditorPanel.class, "SelectBinaryPanelVisual.Browse.Multi.Title"), // NOI18N
                 NbBundle.getMessage(FileListEditorPanel.class, "SelectBinaryPanelVisual.Browse.Multi.Select"), // NOI18N
                 JFileChooser.FILES_ONLY, filters, path, false);
@@ -272,7 +275,7 @@ public class FileListEditorPanel extends javax.swing.JPanel {
         if (path.isEmpty()) { 
             path = SelectModePanel.getDefaultDirectory(env);
         }
-        JFileChooser fileChooser = RemoteFileChooserUtil.createFileChooser(env,
+        JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(env,
                 NbBundle.getMessage(FileListEditorPanel.class, "SelectBinaryPanelVisual.Browse.Title"), // NOI18N
                 NbBundle.getMessage(FileListEditorPanel.class, "SelectBinaryPanelVisual.Browse.Select"), // NOI18N
                 JFileChooser.FILES_ONLY, filters, path, false);
@@ -329,7 +332,7 @@ public class FileListEditorPanel extends javax.swing.JPanel {
         if (path.isEmpty()) { 
             path = SelectModePanel.getDefaultDirectory(env);
         }
-        JFileChooser fileChooser = RemoteFileChooserUtil.createFileChooser(env,
+        JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(env,
                 NbBundle.getMessage(FileListEditorPanel.class, "SelectBinaryPanelVisual.Browse.Folder.Title"), // NOI18N
                 NbBundle.getMessage(FileListEditorPanel.class, "SelectBinaryPanelVisual.Browse.Folder.Select"), // NOI18N
                 JFileChooser.DIRECTORIES_ONLY, null, path, true);

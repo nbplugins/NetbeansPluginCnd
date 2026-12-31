@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.toolchain.ui.compiler;
 
 import java.awt.Component;
@@ -29,7 +32,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.SwingUtilities;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.api.toolchain.AbstractCompiler;
 import org.netbeans.modules.cnd.toolchain.support.CompilerDefinition;
 import org.netbeans.modules.cnd.utils.ui.ListEditorPanel;
@@ -265,11 +268,11 @@ public class PredefinedPanel extends javax.swing.JPanel {
         @Override
         public String addAction() {
             final String chooser_key = "IncludesPanel"; // NOI18N
-            String seed = RemoteFileChooserUtil.getCurrentChooserFile(chooser_key, env);
+            String seed = LocalFileChooserUtil.getCurrentChooserFile(chooser_key, env);
             if (seed == null) {
                 seed = System.getProperty("user.home"); // NOI18N
             }
-            JFileChooser fileChooser = RemoteFileChooserUtil.createFileChooser(env, getString("SelectDirectoryTxt"), getString("SelectTxt"), // NOI18N
+            JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(env, getString("SelectDirectoryTxt"), getString("SelectTxt"), // NOI18N
                                                       JFileChooser.DIRECTORIES_ONLY, null, seed, true); // NOI18N
             int ret = fileChooser.showOpenDialog(this);
             if (ret == JFileChooser.CANCEL_OPTION) {
@@ -277,7 +280,7 @@ public class PredefinedPanel extends javax.swing.JPanel {
             }
             final File selectedFile = fileChooser.getSelectedFile();
             String itemPath = selectedFile.getPath();
-            RemoteFileChooserUtil.setCurrentChooserFile(chooser_key, selectedFile.isFile() ? selectedFile.getParentFile().getPath() : itemPath, env);
+            LocalFileChooserUtil.setCurrentChooserFile(chooser_key, selectedFile.isFile() ? selectedFile.getParentFile().getPath() : itemPath, env);
             if (defs != null) {
                 defs.setUserAdded(true, getListDataSize());
             }

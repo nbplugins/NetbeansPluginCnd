@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.makeproject.ui;
 
 import java.awt.event.HierarchyEvent;
@@ -38,7 +41,7 @@ import javax.swing.filechooser.FileFilter;
 import org.netbeans.modules.cnd.api.remote.PathMap;
 import org.netbeans.modules.cnd.api.remote.RemoteFileUtil;
 import org.netbeans.modules.cnd.api.remote.RemoteSyncSupport;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.api.toolchain.PlatformTypes;
 import org.netbeans.modules.cnd.makeproject.api.ProjectActionEvent;
 import org.netbeans.modules.cnd.makeproject.api.configurations.MakeConfiguration;
@@ -418,8 +421,8 @@ public class SelectExecutablePanel extends javax.swing.JPanel implements SelectE
         String seed;
         if (executableTextField.getText().length() > 0) {
             seed = executableTextField.getText();
-        } else if (RemoteFileChooserUtil.getCurrentChooserFile(chooser_key, conf.getDevelopmentHost().getExecutionEnvironment()) != null) {
-            seed = RemoteFileChooserUtil.getCurrentChooserFile(chooser_key, conf.getDevelopmentHost().getExecutionEnvironment());
+        } else if (LocalFileChooserUtil.getCurrentChooserFile(chooser_key, conf.getDevelopmentHost().getExecutionEnvironment()) != null) {
+            seed = LocalFileChooserUtil.getCurrentChooserFile(chooser_key, conf.getDevelopmentHost().getExecutionEnvironment());
         } else {
             seed = System.getProperty("user.home"); // NOI18N
         }
@@ -431,7 +434,7 @@ public class SelectExecutablePanel extends javax.swing.JPanel implements SelectE
         } else {
             filters = new FileFilter[]{FileFilterFactory.getElfExecutableFileFilter()};
         }
-        JFileChooser fileChooser = RemoteFileChooserUtil.createFileChooser(
+        JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(
                 conf.getDevelopmentHost().getExecutionEnvironment(),
                 getString("CHOOSER_TITLE_TXT"),
                 getString("CHOOSER_BUTTON_TXT"),
@@ -447,7 +450,7 @@ public class SelectExecutablePanel extends javax.swing.JPanel implements SelectE
         final File selectedFile = fileChooser.getSelectedFile();
 
         String path = CndPathUtilities.normalizeSlashes(selectedFile.getPath());
-        RemoteFileChooserUtil.setCurrentChooserFile(chooser_key, selectedFile.getParentFile().getPath(), conf.getDevelopmentHost().getExecutionEnvironment());
+        LocalFileChooserUtil.setCurrentChooserFile(chooser_key, selectedFile.getParentFile().getPath(), conf.getDevelopmentHost().getExecutionEnvironment());
         executableTextField.setText(path);
     }//GEN-LAST:event_browseButtonActionPerformed
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -419,19 +419,11 @@
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>org.netbeans.modules.cnd.api.remote.ui</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>${project.groupId}</groupId>
       <artifactId>org.netbeans.modules.cnd.debugger.common2</artifactId>
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
       <artifactId>org.netbeans.modules.cnd.debugger.gdb2</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>${project.groupId}</groupId>
-      <artifactId>org.netbeans.modules.cnd.dwarfdump</artifactId>
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
@@ -496,10 +488,6 @@
     <dependency>
       <groupId>${project.groupId}</groupId>
       <artifactId>org.netbeans.modules.dlight.remote</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>${project.groupId}</groupId>
-      <artifactId>org.netbeans.modules.dlight.remote.ui</artifactId>
     </dependency>
   </dependencies>
 </project>

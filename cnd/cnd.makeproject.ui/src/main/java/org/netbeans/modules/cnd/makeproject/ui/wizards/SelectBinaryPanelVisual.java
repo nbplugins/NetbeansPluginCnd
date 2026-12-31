@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 
 /*
  * SelectBinaryPanelVisual.java
@@ -73,7 +76,7 @@ import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumnModel;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressHandleFactory;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.api.toolchain.CompilerSet;
 import org.netbeans.modules.cnd.api.toolchain.CompilerSetManager;
 import org.netbeans.modules.cnd.makeproject.api.MakeProjectOptions;
@@ -780,7 +783,7 @@ public class SelectBinaryPanelVisual extends javax.swing.JPanel {
 
     private void sourcesButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sourcesButtonActionPerformed
         String seed = sourcesField.getText();
-        JFileChooser fileChooser = RemoteFileChooserUtil.createFileChooser(
+        JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(
                 env,
                 getString("SelectBinaryPanelVisual.Source.Browse.Title"), // NOI18N
                 getString("SelectBinaryPanelVisual.Source.Browse.Select"), // NOI18N

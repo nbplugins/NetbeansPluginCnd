@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 
 package org.netbeans.modules.cnd.makeproject.ui.actions;
 
@@ -42,7 +45,7 @@ import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.ui.OpenProjects;
-import org.netbeans.modules.cnd.api.remote.ui.RemoteFileChooserUtil;
+import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
 import org.netbeans.modules.cnd.api.toolchain.CompilerSet;
 import org.netbeans.modules.cnd.api.toolchain.CompilerSetManager;
 import org.netbeans.modules.cnd.makeproject.api.MakeProjectOptions;
@@ -451,7 +454,7 @@ public final class RunDialogPanel extends javax.swing.JPanel implements Property
             seed = getExecutablePath();
         }
         // Show the file chooser
-        JFileChooser fileChooser = RemoteFileChooserUtil.createFileChooser(fileSystem,
+        JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(fileSystem,
                 getString("SelectWorkingDir"),
                 getString("SelectLabel"),
                 JFileChooser.DIRECTORIES_ONLY,
@@ -519,8 +522,8 @@ public final class RunDialogPanel extends javax.swing.JPanel implements Property
         ExecutionEnvironment executionEnvironment = FileSystemProvider.getExecutionEnvironment(fileSystem);
         String seed = getExecutablePath();
         final String chooser_key = "makeproject.run.executable"; //NOI18N
-        if (seed.length() == 0 && RemoteFileChooserUtil.getCurrentChooserFile(chooser_key, executionEnvironment) != null) {
-            String s = RemoteFileChooserUtil.getCurrentChooserFile(chooser_key, executionEnvironment);
+        if (seed.length() == 0 && LocalFileChooserUtil.getCurrentChooserFile(chooser_key, executionEnvironment) != null) {
+            String s = LocalFileChooserUtil.getCurrentChooserFile(chooser_key, executionEnvironment);
             if (s != null) {
                 seed = s;
             }
@@ -564,7 +567,7 @@ public final class RunDialogPanel extends javax.swing.JPanel implements Property
             }
         }
         // Show the file chooser
-        JFileChooser fileChooser = RemoteFileChooserUtil.createFileChooser(fileSystem,
+        JFileChooser fileChooser = LocalFileChooserUtil.createFileChooser(fileSystem,
                 getString("SelectExecutable"),
                 getString("SelectLabel"),
                 JFileChooser.FILES_ONLY,
@@ -577,13 +580,13 @@ public final class RunDialogPanel extends javax.swing.JPanel implements Property
             return;
         }
         final File selectedFile = fileChooser.getSelectedFile();
-        RemoteFileChooserUtil.setCurrentChooserFile(chooser_key, selectedFile.getParentFile().getPath(), executionEnvironment);
+        LocalFileChooserUtil.setCurrentChooserFile(chooser_key, selectedFile.getParentFile().getPath(), executionEnvironment);
         executableTextField.setText(selectedFile.getPath());
     }//GEN-LAST:event_executableBrowseButtonActionPerformed
 
     private void projectLocationButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_projectLocationButtonActionPerformed
         String path = this.projectLocationField.getText();
-        JFileChooser chooser = RemoteFileChooserUtil.createFileChooser(fileSystem,
+        JFileChooser chooser = LocalFileChooserUtil.createFileChooser(fileSystem,
                 getString("RunDialogPanel.Title_SelectProjectLocation"),
                 null, JFileChooser.DIRECTORIES_ONLY, null, path, true);
         if (JFileChooser.APPROVE_OPTION == chooser.showOpenDialog(this)) { //NOI18N
