@@ -77,7 +77,7 @@ The `cnd.highlight` and `cnd.modelutil` sources are in the history of the origin
 
 ## Copyright headers
 
-Modified or repackaged upstream files keep the ASF header and get `Modifications Copyright <year> nbplugins contributors` after it; new files get the nbplugins Apache 2.0 header; unmodified upstream files stay untouched. `build-scripts/update-copyright.py` (pre-commit hook and CI) does this for Java files changed since `main`; other file types are edited by hand.
+Modified or repackaged upstream files keep the ASF header and get `Modifications Copyright <year> nbplugins contributors` after it; new files get the nbplugins Apache 2.0 header; unmodified upstream files stay untouched. For Java files the pre-commit hooks (`pre-commit install`, also run by CI) do this: `build-scripts/update-copyright.py` adds the missing headers to the files changed since `main`, and [copyright-hook](https://github.com/nanoufo/copyright-hook) keeps the years at those of the last change (`2026-2027`). Other file types are edited by hand.
 
 ## Changelog, commits and releases
 

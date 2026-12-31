@@ -17,7 +17,7 @@
  * under the License.
  */
 /*
- * Modifications Copyright 2026 nbplugins contributors
+ * Modifications Copyright 2026-2027 nbplugins contributors
  */
 package org.netbeans.modules.cnd.callgraph.impl;
 

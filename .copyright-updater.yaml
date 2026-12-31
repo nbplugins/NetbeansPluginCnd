@@ -1,0 +1,3 @@
+# also matches "Modifications Copyright" of the modified upstream files
+pattern: 'Copyright {years} nbplugins contributors'
+ignore_commits_before: 2026-01-01

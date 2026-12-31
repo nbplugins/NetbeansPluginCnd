@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Manage copyright headers in Java source files changed by this project.
+"""Add missing copyright headers to Java source files changed by this project.
+
+The years of the present headers are kept up to date by the copyright-hook of
+pre-commit (see .pre-commit-config.yaml).
 
 Rules:
   - upstream file (ASF header) that was modified or repackaged: keep the ASF header
@@ -21,7 +24,7 @@ from pathlib import Path
 
 YEAR = datetime.date.today().year
 ASF_MARK = "Licensed to the Apache Software Foundation"
-OWN_LINE = re.compile(r"(Copyright )(\d{4})(?:-(\d{4}))?( nbplugins contributors)")
+OWN_LINE = re.compile(r"Copyright \d{4}(?:-\d{4})? nbplugins contributors")
 
 MODIFICATIONS = f"""/*
  * Modifications Copyright {YEAR} nbplugins contributors
@@ -64,7 +67,12 @@ def changed_files() -> list[tuple[str, Path]]:
     result = []
     for line in git("diff", "--name-status", "-M", base_commit()).splitlines():
         parts = line.split("\t")
-        result.append((parts[0], Path(parts[-1])))
+        status, path = parts[0], Path(parts[-1])
+        # files of the original code are so much alike that git takes a fresh copy
+        # for a renamed removed one: a real move keeps the name of the file
+        if status.startswith("R") and status != "R100" and Path(parts[1]).name != path.name:
+            status = "A"
+        result.append((status, path))
     for name in git("ls-files", "--others", "--exclude-standard").splitlines():
         result.append(("A", Path(name)))
     return result
@@ -87,11 +95,8 @@ def update(status: str, path: Path) -> str | None:
     text = path.read_text(encoding="utf-8")
     if status == "R100" or is_verbatim_upstream(path):
         return None
-    own = OWN_LINE.search(text)
-    if own:
-        if int(own.group(3) or own.group(2)) >= YEAR:
-            return None
-        return OWN_LINE.sub(rf"\g<1>\g<2>-{YEAR}\g<4>", text, count=1)
+    if OWN_LINE.search(text):
+        return None
     if ASF_MARK in text:
         # a plain addition is an unmodified import, unless it is a repackaged class
         if status == "A" and "io/github/nbplugins" not in path.as_posix():
