@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2026 nbplugins contributors
+ */
 @TemplateRegistrations({
     @TemplateRegistration(folder = "meson",
                           targetName = "meson",
@@ -32,6 +35,7 @@
                           displayName = "meson.options",
                           iconBase = MesonOptionsDataObject.ICON),
 })
+@org.openide.util.NbBundle.Messages("Source=&Source")
 package org.netbeans.modules.cnd.meson.editor.file;
 
 import org.netbeans.api.templates.TemplateRegistration;

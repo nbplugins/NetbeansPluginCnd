@@ -32,7 +32,7 @@ GitHub only (`.github/workflows/build.yml`). The version is MAJOR.MINOR from the
 - A missing direct dependency shows only at run time (`NoClassDefFoundError`), also for classes that compile through a transitive one.
 - There is no remote support, so the only build host is the local one, provided by the dummy list in `cnd.api.remote` `ServerList`.
 - Files that upstream ships next to a module (`release/`) go to `Nbm/src/main/release`; the executable bit is set by `CndInstaller.restored()`.
-- Dependency versions belong in the root `dependencyManagement`; several module POMs still repeat them inline.
+- Version numbers are properties of the root POM. Every dependency, including the modules of this project, is declared in the root `dependencyManagement`; module POMs name dependencies without a version. Dependency lists are split by blank lines into the groups standard (java/javax), external, NetBeans and own modules, each sorted by `groupId` and `artifactId`.
 
 ## Code model
 
@@ -57,4 +57,5 @@ Modified or repackaged upstream files keep the ASF header and get `Modifications
 ## Pitfalls
 
 - Sources are in `src/main/java`, everything else except `.form` files in `src/main/resources`.
+- A `#key` in an annotation must not come from a hand-written `Bundle.properties` in a package that also has `@Messages`: the build then depends on the classpath order. Declare the key in `@Messages`.
 - Compiling does not show that a module works inside the IDE: missing friend access, resources or release files appear only at run time. Check on a test machine, not on the developer desktop, in an IDE with a fresh `--userdir` and without system `cnd`, `cndext` and `dlight` clusters. On a display without a window manager click into the editor: `lsp.client` opens a document in the language server only on a focus event.
