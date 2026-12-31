@@ -6,3 +6,4 @@
 - Added building of projects from the IDE.
 - Added code completion, error marks, navigation and semantic highlighting in C/C++ projects through clangd, which has to be installed. The plugin writes `compile_commands.json` to the project directory.
 - Added the C, C++ and header formatting settings to the Options dialog.
+- Restored the C/C++ colours of the old plugin in the standard profiles and added the "C/C++ Modern" profile with the newer ones. Restart the IDE after switching the profile to update the semantic highlighting.

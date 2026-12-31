@@ -36,7 +36,11 @@ GitHub only (`.github/workflows/build.yml`). The version is MAJOR.MINOR from the
 
 ## Code model
 
-`cnd.lsp` runs `clangd` (found on the `PATH` unless configured) through the NetBeans `lsp.client`, and writes `compile_commands.json` into the project directory, replacing an existing one. Semantic highlighting takes its colours from the `mod-<clangd token type>[-declaration]` categories of the `cnd.editor` `*fontsColors*.xml`.
+`cnd.lsp` runs `clangd` (found on the `PATH` unless configured) through the NetBeans `lsp.client`, and writes `compile_commands.json` into the project directory, replacing an existing one. Semantic highlighting takes its colours from the `mod-<clangd token type>[-declaration]` categories.
+
+Colours (`cnd.editor` `resources/cplusplus`): the standard profiles repeat the released CND (`Netbeans-CC-fontsColors.xml`, and `*-CC-semanticColors.xml` taken from the removed `cnd.modelutil`); the "C/C++ Modern" profile (`Modern-CC-fontsColors.xml`) has the colours of the `cnd` branch. A new category in any of the former needs an entry in the latter, possibly an empty one: a profile takes what it lacks from the `NetBeans` profile. `lsp.client` caches semantic colours, so a profile change shows fully only after an IDE restart.
+
+The `cnd.highlight` and `cnd.modelutil` sources are in the submodule history before commit `d84e125315`.
 
 The sources of NetBeans itself (including `ide/lsp.client`) are in `~/tmp/netbeans/NetBeans`.
 

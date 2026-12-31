@@ -23,18 +23,18 @@
 -->
 <!DOCTYPE fontscolors PUBLIC "-//NetBeans//DTD Editor Fonts and Colors settings 1.1//EN" "http://www.netbeans.org/dtds/EditorFontsColors-1_1.dtd" 
 [
-    <!ENTITY YELLOW "ffffc66d">
-    <!ENTITY ORANGE "ffcc7832">
-    <!ENTITY PALEBLUE "ff7fb7f3">
-    <!ENTITY PALEMAGENTA "ff9876aa">
-    <!ENTITY PALEYELLOW "ffdadeb2">
-    <!ENTITY MAGENTA "ffdb92ed">
+    <!ENTITY ORANGE "ffcf7d03">
+    <!ENTITY PALEBLUE "ff336bdd">
+    <!ENTITY MARINEBLUE "ff298aa6">
+    <!ENTITY DARKBLUE "ff295abd">
+    <!ENTITY MAGENTA "ffba2ca3">
+    <!ENTITY BROWN "ff78492a">
 ]>
 
 <fontscolors>
 
     <!-- Comments, errors, whitespace -->
-    <fontcolor name="comment" default="comment" foreColor="ff4dc6ac">
+    <fontcolor name="comment" default="comment" foreColor="ff008400">
     </fontcolor>
     <fontcolor name="errors" default="error">
     </fontcolor>
@@ -49,11 +49,11 @@
     <!-- Constants (strings, literals, characters, numbers -->
     <fontcolor name="literal" default="literal" >
     </fontcolor>
-    <fontcolor name="number" default="number" foreColor="&YELLOW;">
+    <fontcolor name="number" default="number" foreColor="&ORANGE;">
     </fontcolor>
-    <fontcolor name="string" default="string" foreColor="&YELLOW;">
+    <fontcolor name="string" default="string" foreColor="&ORANGE;">
     </fontcolor>
-    <fontcolor name="character" default="string" foreColor="&YELLOW;">
+    <fontcolor name="character" default="string" foreColor="&ORANGE;">
     </fontcolor>
     <fontcolor name="string-escape" default="string">
         <font style="bold" />
@@ -63,7 +63,7 @@
     </fontcolor>
 
     <!-- Keywords, operators -->
-    <fontcolor name="keyword" default="keyword" foreColor="&ORANGE;">
+    <fontcolor name="keyword" default="keyword" foreColor="&MAGENTA;">
     </fontcolor>
     <fontcolor name="operator" default="operator">
     </fontcolor>
@@ -74,13 +74,13 @@
     <fontcolor name="mod-variable" default="identifier">
     </fontcolor>
     <!-- parameters are a bit darker -->
-    <fontcolor name="mod-parameter" default="identifier" foreColor="&PALEMAGENTA;">
+    <fontcolor name="mod-parameter" default="identifier" foreColor="&DARKBLUE;">
     </fontcolor>
-    <fontcolor name="mod-member" default="identifier" foreColor="&PALEYELLOW;">
+    <fontcolor name="mod-member" default="identifier" foreColor="&MARINEBLUE;">
         <font style="italic" />
     </fontcolor>
     <!-- the categories below are named after the semantic token types of clangd -->
-    <fontcolor name="mod-function" default="identifier" foreColor="&PALEYELLOW;">
+    <fontcolor name="mod-function" default="identifier" foreColor="&MARINEBLUE;">
         <font style="italic" />
     </fontcolor>
     <fontcolor name="mod-method" default="mod-function"/>
@@ -113,7 +113,7 @@
         <font style="bold" />
     </fontcolor> 
     
-    <fontcolor name="preprocessor" foreColor="&MAGENTA;"/>
+    <fontcolor name="preprocessor" foreColor="&BROWN;"/>
     <fontcolor name="preprocessor-keyword-directive" default="preprocessor"/>
     <fontcolor name="preprocessor-keyword" default="preprocessor" />
     <fontcolor name="preprocessor-system-include-literal" default="preprocessor"/>
@@ -135,4 +135,10 @@
     <fontcolor name="pragma-omp" foreColor="2E92C7"/>
     <fontcolor name="pragma-omp-keyword-directive" default="pragma-omp"/>
    
+    <!-- not coloured in this theme: hides the entries of the default profile -->
+    <fontcolor name="keyword-directive" default="keyword"/>
+    <fontcolor name="mod-comment"/>
+    <fontcolor name="mod-comment-declaration"/>
+    <fontcolor name="mod-type"/>
+    <fontcolor name="mod-type-declaration"/>
 </fontscolors>

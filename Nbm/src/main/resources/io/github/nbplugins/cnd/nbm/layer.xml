@@ -2214,11 +2214,24 @@
                             <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
+                            <file name="semantic-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-semanticColors.xml">
+                                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                            </file>
                         </folder>
                     </folder>
                     <folder name="NetBeans">
                         <folder name="Defaults">
                             <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors.xml">
+                                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                            </file>
+                            <file name="semantic-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-semanticColors.xml">
+                                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                            </file>
+                        </folder>
+                    </folder>
+                    <folder name="CppModern">
+                        <folder name="Defaults">
+                            <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Modern-CC-fontsColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
                         </folder>
@@ -2228,11 +2241,17 @@
                             <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
+                            <file name="semantic-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Earth-CC-semanticColors.xml">
+                                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                            </file>
                         </folder>
                     </folder>
                     <folder name="CityLights">
                         <folder name="Defaults">
                             <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors.xml">
+                                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                            </file>
+                            <file name="semantic-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-semanticColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
                         </folder>
@@ -2242,11 +2261,7 @@
                             <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
-                        </folder>
-                    </folder>
-                    <folder name="FlatLafDark">
-                        <folder name="Defaults">
-                            <file name="dark-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors-dark.xml">
+                            <file name="semantic-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Norway-CC-semanticColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
                         </folder>
@@ -2402,11 +2417,24 @@
                             <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
+                            <file name="semantic-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-semanticColors.xml">
+                                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                            </file>
                         </folder>
                     </folder>
                     <folder name="NetBeans">
                         <folder name="Defaults">
                             <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors.xml">
+                                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                            </file>
+                            <file name="semantic-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-semanticColors.xml">
+                                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                            </file>
+                        </folder>
+                    </folder>
+                    <folder name="CppModern">
+                        <folder name="Defaults">
+                            <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Modern-CC-fontsColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
                         </folder>
@@ -2416,11 +2444,17 @@
                             <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
+                            <file name="semantic-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Earth-CC-semanticColors.xml">
+                                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                            </file>
                         </folder>
                     </folder>
                     <folder name="CityLights">
                         <folder name="Defaults">
                             <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors.xml">
+                                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                            </file>
+                            <file name="semantic-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-semanticColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
                         </folder>
@@ -2430,11 +2464,7 @@
                             <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
-                        </folder>
-                    </folder>
-                    <folder name="FlatLafDark">
-                        <folder name="Defaults">
-                            <file name="dark-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors-dark.xml">
+                            <file name="semantic-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Norway-CC-semanticColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
                         </folder>
@@ -2590,11 +2620,24 @@
                             <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
+                            <file name="semantic-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-semanticColors.xml">
+                                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                            </file>
                         </folder>
                     </folder>
                     <folder name="NetBeans">
                         <folder name="Defaults">
                             <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors.xml">
+                                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                            </file>
+                            <file name="semantic-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-semanticColors.xml">
+                                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                            </file>
+                        </folder>
+                    </folder>
+                    <folder name="CppModern">
+                        <folder name="Defaults">
+                            <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Modern-CC-fontsColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
                         </folder>
@@ -2604,11 +2647,17 @@
                             <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
+                            <file name="semantic-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Earth-CC-semanticColors.xml">
+                                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                            </file>
                         </folder>
                     </folder>
                     <folder name="CityLights">
                         <folder name="Defaults">
                             <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors.xml">
+                                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                            </file>
+                            <file name="semantic-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-semanticColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
                         </folder>
@@ -2618,11 +2667,7 @@
                             <file name="coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
-                        </folder>
-                    </folder>
-                    <folder name="FlatLafDark">
-                        <folder name="Defaults">
-                            <file name="dark-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Netbeans-CC-fontsColors-dark.xml">
+                            <file name="semantic-coloring.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Norway-CC-semanticColors.xml">
                                 <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
                             </file>
                         </folder>
@@ -3144,6 +3189,14 @@
                 </folder>
                 <folder name="ToolTips">
                     <file name="org-netbeans-modules-cnd-debugger-common2-debugger-EvalAnnotation.instance" />
+                </folder>
+            </folder>
+        </folder>
+        <folder name="FontsColors">
+            <folder name="CppModern">
+                <attr name="SystemFileSystem.localizingBundle" stringvalue="org.netbeans.modules.cnd.editor.resources.cplusplus.Bundle" />
+                <folder name="Defaults">
+                    <file name="modern-profile.xml" url="nbres:/org/netbeans/modules/cnd/editor/resources/cplusplus/Modern-profile.xml" />
                 </folder>
             </folder>
         </folder>
