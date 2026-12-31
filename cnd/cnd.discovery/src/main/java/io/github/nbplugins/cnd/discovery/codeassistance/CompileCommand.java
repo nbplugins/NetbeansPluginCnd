@@ -30,6 +30,8 @@ final class CompileCommand {
 
     private static final Pattern SOURCE = Pattern.compile(".*\\.(c|cc|cpp|cxx|c\\+\\+|C)"); // NOI18N
 
+    private static final List<String> INCLUDE_OPTIONS = List.of("-I", "-iquote", "-isystem", "-idirafter"); // NOI18N
+
     final String file;
     final List<String> includes;
     final List<String> includeFiles;
@@ -54,22 +56,30 @@ final class CompileCommand {
      */
     static List<CompileCommand> parse(String directory, List<String> arguments) {
         List<String> files = new ArrayList<>();
-        List<String> includes = new ArrayList<>();
+        // the include directories of the options, in the order the compiler searches them
+        List<String> quoted = new ArrayList<>();
+        List<String> plain = new ArrayList<>();
+        List<String> system = new ArrayList<>();
+        List<String> after = new ArrayList<>();
         List<String> includeFiles = new ArrayList<>();
         List<String> macros = new ArrayList<>();
         String standard = null;
         for (int i = 1; i < arguments.size(); i++) {
             String argument = arguments.get(i);
             String next = i + 1 < arguments.size() ? arguments.get(i + 1) : null;
-            if (argument.equals("-I") || argument.equals("-isystem") || argument.equals("-iquote")) { // NOI18N
-                if (next != null) {
-                    includes.add(Paths2.resolve(directory, next));
+            String option = INCLUDE_OPTIONS.stream().filter(argument::startsWith).findFirst().orElse(null);
+            if (option != null) {
+                String path = argument.substring(option.length());
+                if (path.isEmpty()) {
+                    path = next;
                     i++;
                 }
-            } else if (argument.startsWith("-I")) { // NOI18N
-                includes.add(Paths2.resolve(directory, argument.substring(2)));
-            } else if (argument.startsWith("-isystem")) { // NOI18N
-                includes.add(Paths2.resolve(directory, argument.substring("-isystem".length()))); // NOI18N
+                if (path != null) {
+                    List<String> list = option.equals("-iquote") ? quoted // NOI18N
+                            : option.equals("-isystem") ? system // NOI18N
+                            : option.equals("-idirafter") ? after : plain; // NOI18N
+                    list.add(Paths2.resolve(directory, path));
+                }
             } else if (argument.equals("-D")) { // NOI18N
                 if (next != null) {
                     macros.add(next);
@@ -92,6 +102,10 @@ final class CompileCommand {
             }
         }
         // only now all include directories are known
+        List<String> includes = new ArrayList<>(quoted);
+        includes.addAll(plain);
+        includes.addAll(system);
+        includes.addAll(after);
         includeFiles.replaceAll(name -> findIncludeFile(directory, includes, name));
         List<CompileCommand> result = new ArrayList<>(files.size());
         for (String file : files) {

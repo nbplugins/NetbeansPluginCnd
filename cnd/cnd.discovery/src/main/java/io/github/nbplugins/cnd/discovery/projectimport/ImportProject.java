@@ -672,8 +672,7 @@ final class ImportProject implements PropertyChangeListener {
         vars.add("LC_MESSAGES=C"); // NOI18N
         // keep what the jobs of a parallel build print together with their directory;
         // only GNU make reads this variable
-        String makeFlags = System.getenv("GNUMAKEFLAGS"); // NOI18N
-        vars.add("GNUMAKEFLAGS=" + (makeFlags == null ? "" : makeFlags + " ") + "--output-sync=target"); // NOI18N
+        addMakeFlag(vars, "--output-sync=target"); // NOI18N
         LOG.log(Level.FINE, "#{0}", buildCommand); // NOI18N
         try {
             ExecuteCommand ec = new ExecuteCommand(makeProject, workingDir, buildCommand);
@@ -684,6 +683,23 @@ final class ImportProject implements PropertyChangeListener {
         } catch (Throwable ex) {
             Exceptions.printStackTrace(ex);
         }
+    }
+
+    /**
+     * Adds a flag to GNUMAKEFLAGS, keeping the value that the build would have:
+     * that of the configure arguments, else that of the IDE.
+     */
+    private static void addMakeFlag(List<String> vars, String flag) {
+        String prefix = "GNUMAKEFLAGS="; // NOI18N
+        String value = System.getenv("GNUMAKEFLAGS"); // NOI18N
+        for (Iterator<String> it = vars.iterator(); it.hasNext();) {
+            String var = it.next();
+            if (var.startsWith(prefix)) {
+                value = var.substring(prefix.length());
+                it.remove();
+            }
+        }
+        vars.add(prefix + (value == null || value.isEmpty() ? flag : value + ' ' + flag));
     }
 
     private void readCompilationDatabases() {

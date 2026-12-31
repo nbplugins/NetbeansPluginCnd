@@ -66,8 +66,7 @@ final class BuildLogParser {
                     }
                     continue;
                 }
-                List<String> candidates = new ArrayList<>(directories);
-                candidates.add(buildDirectory);
+                List<String> candidates = candidates(directories, buildDirectory);
                 List<String> changes = new ArrayList<>();
                 for (List<String> command : CommandLineSplitter.split(full)) {
                     if (command.size() == 2 && "cd".equals(command.get(0))) { // NOI18N
@@ -81,6 +80,24 @@ final class BuildLogParser {
                 }
             }
         }
+        return result;
+    }
+
+    /**
+     * The directories that a command may run in. That is the latest entered one,
+     * unless directories that are not inside each other are open at once: only
+     * the jobs of a parallel build do that, and then any of them may be meant.
+     */
+    private static List<String> candidates(Deque<String> directories, String buildDirectory) {
+        String latest = directories.peek();
+        if (latest == null) {
+            return List.of(buildDirectory);
+        }
+        if (directories.stream().allMatch(d -> latest.equals(d) || latest.startsWith(d + '/'))) {
+            return List.of(latest);
+        }
+        List<String> result = new ArrayList<>(directories);
+        result.add(buildDirectory);
         return result;
     }
 
