@@ -1,10 +1,12 @@
+- Added the publication of the plugin to Maven Central.
+- Explained in the README why `clangd` is required and how to install it.
 - Restored the Call Graph window and "Show Call Graph" in the menu of the C/C++ editor; the calls are reported by clangd.
 - Restored the creation of projects from existing sources; code assistance takes include directories and macros from the build.
 - Added "Find Usages" and "Refactor" with renaming to the menu of the C/C++ editor.
 - Added support for Meson projects.
 - Restored the C/C++ colours of the old plugin in the standard profiles and added the "C/C++ Modern" profile with the newer ones. Restart the IDE after switching the profile to update the semantic highlighting.
 - Added the C, C++ and header formatting settings to the Options dialog.
-- Added code completion, error marks, navigation and semantic highlighting in C/C++ projects through clangd, which has to be installed. The plugin writes `compile_commands.json` to the project directory.
+- Added code completion, error marks, navigation and semantic highlighting in C/C++ projects through clangd, which has to be installed. A notification tells when clangd is not found, cannot be started or stops at once; a click on it opens the clangd settings. The plugin writes `compile_commands.json` to the project directory.
 - Added building of projects from the IDE.
 - Added the gdb debugger for C/C++ projects.
 - Added support for existing C/C++ makefile projects created by earlier NetBeans versions: they open again and show their folders and files.

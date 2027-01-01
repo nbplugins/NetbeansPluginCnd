@@ -5,15 +5,15 @@
 
     <parent>
         <groupId>io.github.nbplugins</groupId>
-        <artifactId>cnd-parent</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
+        <artifactId>netbeans-plugin-cnd-parent</artifactId>
+        <version>0.1.9-SNAPSHOT</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
 
-    <artifactId>org.netbeans.modules.cnd.makeproject.source.bridge</artifactId>
+    <artifactId>netbeans-plugin-cnd-makeproject-source-bridge</artifactId>
     <packaging>jar</packaging>
 
-    <name>CND - Make Project Source Bridge</name>
+    <name>NetBeans Plugin C/C++ Make Project Source Bridge</name>
     <description>NetBeans C/C++ Development plugin Make Project Source Bridge</description>
 
     <properties>
@@ -71,19 +71,19 @@
 
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.api.project</artifactId>
+            <artifactId>netbeans-plugin-cnd-api-project</artifactId>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.lexer</artifactId>
+            <artifactId>netbeans-plugin-cnd-lexer</artifactId>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.source</artifactId>
+            <artifactId>netbeans-plugin-cnd-source</artifactId>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.utils</artifactId>
+            <artifactId>netbeans-plugin-cnd-utils</artifactId>
         </dependency>
     </dependencies>
 
