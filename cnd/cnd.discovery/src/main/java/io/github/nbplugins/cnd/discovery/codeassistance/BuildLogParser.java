@@ -42,6 +42,8 @@ final class BuildLogParser {
 
     static List<CompileCommand> parse(File log, String buildDirectory) throws IOException {
         List<CompileCommand> result = new ArrayList<>();
+        // the directories that make has entered and not left, the latest first;
+        // the jobs of a parallel build enter and leave them in any order
         Deque<String> directories = new ArrayDeque<>();
         // a log may contain bytes that are not valid UTF-8, they must not stop reading
         try (BufferedReader reader = new BufferedReader(
@@ -60,24 +62,69 @@ final class BuildLogParser {
                     if ("Entering".equals(directory.group(1))) { // NOI18N
                         directories.push(directory.group(2));
                     } else {
-                        directories.poll();
+                        directories.removeFirstOccurrence(directory.group(2));
                     }
                     continue;
                 }
-                String current = directories.isEmpty() ? buildDirectory : directories.peek();
+                List<String> candidates = candidates(directories, buildDirectory);
+                List<String> changes = new ArrayList<>();
                 for (List<String> command : CommandLineSplitter.split(full)) {
                     if (command.size() == 2 && "cd".equals(command.get(0))) { // NOI18N
-                        current = Paths2.resolve(current, command.get(1));
+                        changes.add(command.get(1));
                         continue;
                     }
                     int start = compilerIndex(command);
                     if (start >= 0) {
-                        result.addAll(CompileCommand.parse(current, command.subList(start, command.size())));
+                        result.addAll(parse(candidates, changes, command.subList(start, command.size())));
                     }
                 }
             }
         }
         return result;
+    }
+
+    /**
+     * The directories that a command may run in. That is the latest entered one,
+     * unless directories that are not inside each other are open at once: only
+     * the jobs of a parallel build do that, and then any of them may be meant.
+     */
+    private static List<String> candidates(Deque<String> directories, String buildDirectory) {
+        String latest = directories.peek();
+        if (latest == null) {
+            return List.of(buildDirectory);
+        }
+        if (directories.stream().allMatch(d -> latest.equals(d) || latest.startsWith(d + '/'))) {
+            return List.of(latest);
+        }
+        List<String> result = new ArrayList<>(directories);
+        result.add(buildDirectory);
+        return result;
+    }
+
+    /**
+     * Parses a compiler command line in the first of the candidate directories
+     * that has its sources, or in the first one if none has them: in the log of
+     * a parallel build the latest entered directory may be that of another job.
+     *
+     * @param changes the directories of the {@code cd} commands before it
+     */
+    private static List<CompileCommand> parse(List<String> candidates, List<String> changes,
+            List<String> command) {
+        List<CompileCommand> first = null;
+        for (String candidate : candidates) {
+            String directory = candidate;
+            for (String change : changes) {
+                directory = Paths2.resolve(directory, change);
+            }
+            List<CompileCommand> found = CompileCommand.parse(directory, command);
+            if (found.stream().allMatch(c -> new File(c.file).isFile())) {
+                return found;
+            }
+            if (first == null) {
+                first = found;
+            }
+        }
+        return first;
     }
 
     /** The compiler may follow a wrapper such as ccache or libtool. */

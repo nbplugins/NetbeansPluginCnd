@@ -115,6 +115,14 @@ public final class CodeAssistance {
                 includes.add(CndPathUtilities.normalizeSlashes(CndPathUtilities.toRelativePath(base, include)));
             }
             compiler.getIncludeDirectories().setValue(includes);
+            List<String> includeFiles = new ArrayList<>(command.includeFiles.size());
+            for (String name : command.includeFiles) {
+                String include = notShadowed(base, name, command.foundFiles.get(name));
+                includeFiles.add(new File(include).isAbsolute()
+                        ? CndPathUtilities.normalizeSlashes(CndPathUtilities.toRelativePath(base, include))
+                        : include);
+            }
+            compiler.getIncludeFiles().setValue(includeFiles);
             compiler.getPreprocessorConfiguration().setValue(new ArrayList<>(command.macros));
             count++;
         }
@@ -126,6 +134,20 @@ public final class CodeAssistance {
         LOG.log(Level.INFO, "Code assistance: {0} of {1} known compilations applied", // NOI18N
                 new Object[]{count, commands.size()});
         return count;
+    }
+
+    /**
+     * The code model runs the compiler in the project directory and looks there
+     * first: a name that stands for another file must not be found there.
+     *
+     * @param found the file of the name, null if the name is all that is known
+     */
+    private static String notShadowed(String base, String name, String found) {
+        if (found == null) {
+            return name;
+        }
+        String local = Paths2.resolve(base, name);
+        return new File(local).isFile() && !local.equals(found) ? found : name;
     }
 
     private static int cStandard(String standard) {
