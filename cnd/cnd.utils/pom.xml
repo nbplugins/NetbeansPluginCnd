@@ -5,15 +5,15 @@
 
     <parent>
         <groupId>io.github.nbplugins</groupId>
-        <artifactId>cnd-parent</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
+        <artifactId>netbeans-plugin-cnd-parent</artifactId>
+        <version>0.1.9-SNAPSHOT</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
 
-    <artifactId>org.netbeans.modules.cnd.utils</artifactId>
+    <artifactId>netbeans-plugin-cnd-utils</artifactId>
     <packaging>jar</packaging>
 
-    <name>CND - Utils</name>
+    <name>NetBeans Plugin C/C++ Utils</name>
     <description>NetBeans C/C++ Development plugin Utils</description>
 
     <properties>
@@ -44,7 +44,7 @@
         <!-- Using local dlight.libs.common instead of dlight-nativeexecution -->
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.dlight.libs.common</artifactId>
+            <artifactId>netbeans-plugin-cnd-dlight-libs-common</artifactId>
         </dependency>
     </dependencies>
 

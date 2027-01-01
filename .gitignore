@@ -1,6 +1,7 @@
 
 # Maven build output
 target/
+.flattened-pom.xml
 
 # NetBeans module packages
 *.nbm

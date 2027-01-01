@@ -73,6 +73,7 @@ The `cnd.highlight` and `cnd.modelutil` sources are in the history of the origin
 
 - New classes go to `io.github.nbplugins.cnd.<module code>` plus a functional subpackage. The code is the directory name without `cnd.` (`cnd.debugger.gdb2` → `...cnd.debugger.gdb2`, `Nbm` → `...cnd.nbm`, the module `cnd` → `...cnd.core`).
 - Upstream classes without substantial changes stay in `org.netbeans.*`. A substantially changed class moves to the new package and names the original in its comment: `Based on {@code org.netbeans.modules.cnd.<...>.Foo} (apache/netbeans, branch cnd).` Update references in `layer.xml`, manifests and `META-INF/services`. Build-only edits (imports, annotations, replaced API calls) are not substantial.
+- The Maven coordinates of a module are `io.github.nbplugins:netbeans-plugin-cnd-<code>`, with hyphens for the dots of the code (`netbeans-plugin-cnd-api-remote`, `netbeans-plugin-cnd-dlight-remote` for `dlight.remote`); its `<name>` starts with `NetBeans Plugin C/C++ `.
 - A test mirrors the package of its class: `Foo` → `FooTest`.
 
 ## Copyright headers
@@ -85,9 +86,9 @@ Modified or repackaged upstream files keep the ASF header and get `Modifications
 
 Commit subjects start with a past-tense verb too.
 
-Releases are published on GitHub only, in [nbplugins/NetbeansPluginCnd](https://github.com/nbplugins/NetbeansPluginCnd) (`.github/workflows/build.yml`, `build-scripts/autotag.sh`); the scheme is that of [NetbeansPluginKotlin](https://github.com/nbplugins/NetbeansPluginKotlin).
+Releases are published on GitHub and in Maven Central (only the NBM, as `io.github.nbplugins:netbeans-plugin-cnd-nbm`), from [nbplugins/NetbeansPluginCnd](https://github.com/nbplugins/NetbeansPluginCnd) (`.github/workflows/build.yml`, `build-scripts/autotag.sh`); the scheme is that of [NetbeansPluginKotlin](https://github.com/nbplugins/NetbeansPluginKotlin).
 
-CI computes the version from git tags: the base tag `MAJOR.MINOR` plus the commit count, or the last release tag `MAJOR.MINOR.N` plus the commits after it. The POMs hold `MAJOR.MINOR.0-SNAPSHOT`, of which CI reads only `MAJOR.MINOR`. Change it only with Maven, never by hand:
+CI computes the version from git tags: the base tag `MAJOR.MINOR` plus the commit count, or the last release tag `MAJOR.MINOR.N` plus the commits after it. The POMs hold `MAJOR.MINOR.PATCH-SNAPSHOT`, of which CI reads only `MAJOR.MINOR`. A release starts with patch `0`. To build a package with a new version, raise the patch number to what CI would give the next commit, keep `-SNAPSHOT` and leave the POMs at that version. CI does not commit the version of a release. Change the version only with Maven, never by hand:
 
     mvn versions:set -DnewVersion=0.2.0-SNAPSHOT -DgenerateBackupPoms=false
 
@@ -98,6 +99,7 @@ CI creates tags and releases only in `nbplugins/NetbeansPluginCnd`, on a push to
 
 - The release notes are the bullets under the new heading, up to the next one. Without a date the heading gets that of the release.
 - CI commits "Released MAJOR.MINOR.N" to the branch it releases from: pull it before further work.
+- The `central` job runs `mvn deploy -P release -pl Nbm` after the GitHub release, with the repository secrets `CENTRAL_TOKEN_USERNAME`, `CENTRAL_TOKEN_PASSWORD`, `MAVEN_GPG_KEY` and `MAVEN_GPG_PASSPHRASE`. To publish again, re-run the job, or run the workflow manually on the release tag. The published POM has no parent and no dependencies. Locally `-P release` signs from the `verify` phase on: use `package`, or `-Dgpg.skip`.
 - If publishing fails, the next run on that branch removes the draft release and its tag. The heading is already renamed by then, so request the release again.
 
 ## Working rules

@@ -4,12 +4,35 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>io.github.nbplugins</groupId>
-    <artifactId>cnd-parent</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <artifactId>netbeans-plugin-cnd-parent</artifactId>
+    <version>0.1.9-SNAPSHOT</version>
     <packaging>pom</packaging>
 
-    <name>NetBeans C/C++ Plugin Parent</name>
+    <name>NetBeans Plugin C/C++ Parent</name>
     <description>Parent POM for NetBeans C/C++ Plugin</description>
+    <url>https://github.com/nbplugins/NetbeansPluginCnd</url>
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <organization>
+        <name>nbplugins contributors</name>
+        <url>https://github.com/nbplugins</url>
+    </organization>
+    <developers>
+        <developer>
+            <name>nbplugins contributors</name>
+            <url>https://github.com/nbplugins/NetbeansPluginCnd</url>
+        </developer>
+    </developers>
+    <scm>
+        <url>https://github.com/nbplugins/NetbeansPluginCnd</url>
+        <connection>scm:git:git://github.com/nbplugins/NetbeansPluginCnd.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/nbplugins/NetbeansPluginCnd.git</developerConnection>
+    </scm>
 
     <modules>
         <module>cnd/cnd</module>
@@ -39,7 +62,9 @@
     </modules>
 
     <properties>
+        <central.publishing.maven.plugin.version>0.12.0</central.publishing.maven.plugin.version>
         <error_prone_annotations.version>2.41.0</error_prone_annotations.version>
+        <flatten.maven.plugin.version>1.6.0</flatten.maven.plugin.version>
         <gson.version>2.13.2</gson.version>
         <guava.version>33.4.6-jre</guava.version>
         <jcodings.version>1.0.63</jcodings.version>
@@ -50,8 +75,10 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <maven.deploy.plugin.version>3.1.2</maven.deploy.plugin.version>
+        <maven.gpg.plugin.version>3.2.4</maven.gpg.plugin.version>
         <maven.install.plugin.version>3.1.2</maven.install.plugin.version>
         <maven.jar.plugin.version>3.3.0</maven.jar.plugin.version>
+        <maven.javadoc.plugin.version>3.6.3</maven.javadoc.plugin.version>
         <maven.resources.plugin.version>3.3.1</maven.resources.plugin.version>
         <maven.site.plugin.version>3.12.1</maven.site.plugin.version>
         <maven.surefire.plugin.version>3.2.5</maven.surefire.plugin.version>
@@ -432,117 +459,117 @@
 
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd</artifactId>
+                <artifactId>netbeans-plugin-cnd-api-project</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.api.project</artifactId>
+                <artifactId>netbeans-plugin-cnd-api-remote</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.api.remote</artifactId>
+                <artifactId>netbeans-plugin-cnd-callgraph</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.callgraph</artifactId>
+                <artifactId>netbeans-plugin-cnd-core</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.debugger.common2</artifactId>
+                <artifactId>netbeans-plugin-cnd-debugger-common2</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.debugger.gdb2</artifactId>
+                <artifactId>netbeans-plugin-cnd-debugger-gdb2</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.discovery</artifactId>
+                <artifactId>netbeans-plugin-cnd-discovery</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.editor</artifactId>
+                <artifactId>netbeans-plugin-cnd-dlight-libs-common</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.lexer</artifactId>
+                <artifactId>netbeans-plugin-cnd-dlight-remote</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.lsp</artifactId>
+                <artifactId>netbeans-plugin-cnd-editor</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.makeproject</artifactId>
+                <artifactId>netbeans-plugin-cnd-lexer</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.makeproject.source.bridge</artifactId>
+                <artifactId>netbeans-plugin-cnd-lsp</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.makeproject.ui</artifactId>
+                <artifactId>netbeans-plugin-cnd-makeproject</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.meson</artifactId>
+                <artifactId>netbeans-plugin-cnd-makeproject-source-bridge</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.script</artifactId>
+                <artifactId>netbeans-plugin-cnd-makeproject-ui</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.source</artifactId>
+                <artifactId>netbeans-plugin-cnd-meson</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.toolchain</artifactId>
+                <artifactId>netbeans-plugin-cnd-script</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.toolchain.ui</artifactId>
+                <artifactId>netbeans-plugin-cnd-source</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.ui</artifactId>
+                <artifactId>netbeans-plugin-cnd-toolchain</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.utils</artifactId>
+                <artifactId>netbeans-plugin-cnd-toolchain-ui</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.cnd.utils.ui</artifactId>
+                <artifactId>netbeans-plugin-cnd-ui</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.dlight.libs.common</artifactId>
+                <artifactId>netbeans-plugin-cnd-utils</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>org.netbeans.modules.dlight.remote</artifactId>
+                <artifactId>netbeans-plugin-cnd-utils-ui</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>
@@ -609,6 +636,26 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-antrun-plugin</artifactId>
                     <version>${maven.antrun.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>flatten-maven-plugin</artifactId>
+                    <version>${flatten.maven.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-javadoc-plugin</artifactId>
+                    <version>${maven.javadoc.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-gpg-plugin</artifactId>
+                    <version>${maven.gpg.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.sonatype.central</groupId>
+                    <artifactId>central-publishing-maven-plugin</artifactId>
+                    <version>${central.publishing.maven.plugin.version}</version>
                 </plugin>
             </plugins>
         </pluginManagement>

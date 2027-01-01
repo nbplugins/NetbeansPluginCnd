@@ -5,15 +5,15 @@
 
     <parent>
         <groupId>io.github.nbplugins</groupId>
-        <artifactId>cnd-parent</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
+        <artifactId>netbeans-plugin-cnd-parent</artifactId>
+        <version>0.1.9-SNAPSHOT</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
 
-    <artifactId>org.netbeans.modules.cnd.discovery</artifactId>
+    <artifactId>netbeans-plugin-cnd-discovery</artifactId>
     <packaging>jar</packaging>
 
-    <name>CND - Discovery</name>
+    <name>NetBeans Plugin C/C++ Discovery</name>
     <description>NetBeans C/C++ Development plugin projects from existing sources</description>
 
     <dependencies>
@@ -84,35 +84,35 @@
 
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd</artifactId>
+            <artifactId>netbeans-plugin-cnd-api-project</artifactId>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.api.project</artifactId>
+            <artifactId>netbeans-plugin-cnd-core</artifactId>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.makeproject</artifactId>
+            <artifactId>netbeans-plugin-cnd-dlight-libs-common</artifactId>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.makeproject.ui</artifactId>
+            <artifactId>netbeans-plugin-cnd-makeproject</artifactId>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.toolchain</artifactId>
+            <artifactId>netbeans-plugin-cnd-makeproject-ui</artifactId>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.ui</artifactId>
+            <artifactId>netbeans-plugin-cnd-toolchain</artifactId>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.utils</artifactId>
+            <artifactId>netbeans-plugin-cnd-ui</artifactId>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.dlight.libs.common</artifactId>
+            <artifactId>netbeans-plugin-cnd-utils</artifactId>
         </dependency>
     </dependencies>
 

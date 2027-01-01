@@ -28,8 +28,22 @@ Remote development is not supported.
 
 - Apache NetBeans 29 on Java 17 or newer. The plugin has been tried on Linux only.
 - A compiler, `make` and `gdb` for building and debugging.
-- `clangd` for code assistance. The plugin writes `compile_commands.json` to the project directory, replacing an existing one.
 - `meson` for Meson projects.
+
+The plugin cannot parse code by itself, so it requires [clangd](https://clangd.llvm.org/) for code assistance: completion, error marks, navigation, semantic highlighting, finding usages, renaming and the call graph. `clangd` is found on the `PATH` unless configured otherwise. The plugin writes `compile_commands.json` to the project directory, replacing an existing one.
+
+To install `clangd`:
+
+| System | How to install |
+|---|---|
+| Fedora | `sudo dnf install clang-tools-extra` |
+| Debian, Ubuntu | `sudo apt install clangd` |
+| Arch Linux | `sudo pacman -S clang` |
+| openSUSE | `sudo zypper install clang-tools` |
+| macOS | `brew install llvm`, then add `$(brew --prefix llvm)/bin` to the `PATH` |
+| Windows | `winget install LLVM.LLVM` |
+
+For other systems see the [clangd installation guide](https://clangd.llvm.org/installation). The plugin itself has been tried on Linux only.
 
 ## Installation
 

@@ -5,15 +5,15 @@
 
     <parent>
         <groupId>io.github.nbplugins</groupId>
-        <artifactId>cnd-parent</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
+        <artifactId>netbeans-plugin-cnd-parent</artifactId>
+        <version>0.1.9-SNAPSHOT</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
 
-    <artifactId>org.netbeans.modules.cnd.source</artifactId>
+    <artifactId>netbeans-plugin-cnd-source</artifactId>
     <packaging>jar</packaging>
 
-    <name>CND - Source</name>
+    <name>NetBeans Plugin C/C++ Source</name>
     <description>NetBeans C/C++ Development plugin Source</description>
 
     <properties>
@@ -103,15 +103,15 @@
 
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.lexer</artifactId>
+            <artifactId>netbeans-plugin-cnd-lexer</artifactId>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.utils</artifactId>
+            <artifactId>netbeans-plugin-cnd-utils</artifactId>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.utils.ui</artifactId>
+            <artifactId>netbeans-plugin-cnd-utils-ui</artifactId>
         </dependency>
     </dependencies>
 

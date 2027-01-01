@@ -5,15 +5,15 @@
 
     <parent>
         <groupId>io.github.nbplugins</groupId>
-        <artifactId>cnd-parent</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
+        <artifactId>netbeans-plugin-cnd-parent</artifactId>
+        <version>0.1.9-SNAPSHOT</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
 
-    <artifactId>org.netbeans.modules.cnd.meson</artifactId>
+    <artifactId>netbeans-plugin-cnd-meson</artifactId>
     <packaging>jar</packaging>
 
-    <name>CND - Meson</name>
+    <name>NetBeans Plugin C/C++ Meson</name>
     <description>NetBeans C/C++ Development plugin Meson</description>
 
     <properties>
@@ -104,15 +104,15 @@
 
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.api.project</artifactId>
+            <artifactId>netbeans-plugin-cnd-api-project</artifactId>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.ui</artifactId>
+            <artifactId>netbeans-plugin-cnd-ui</artifactId>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>org.netbeans.modules.cnd.utils</artifactId>
+            <artifactId>netbeans-plugin-cnd-utils</artifactId>
         </dependency>
     </dependencies>
 
