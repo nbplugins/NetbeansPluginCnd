@@ -16,8 +16,12 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2027 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.lsp.server.options;
 
+import io.github.nbplugins.cnd.lsp.server.ClangdProcess;
 import java.awt.Desktop;
 import java.io.File;
 import java.net.URI;
@@ -30,7 +34,6 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.filechooser.FileFilter;
 import org.netbeans.modules.cnd.lsp.server.ClangdOptions;
-import org.netbeans.modules.cnd.lsp.server.ClangdProcess;
 import org.openide.util.Exceptions;
 
 final class LSPServerPanel extends javax.swing.JPanel {

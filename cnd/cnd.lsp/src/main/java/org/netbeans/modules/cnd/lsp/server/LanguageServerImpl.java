@@ -16,8 +16,12 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2027 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.lsp.server;
 
+import io.github.nbplugins.cnd.lsp.server.ClangdProcess;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -56,8 +60,6 @@ public class LanguageServerImpl implements MultiMimeLanguageServerProvider {
 
     private static final Map<Project, Pair<Process, LanguageServerDescription>> prj2Server = new HashMap<>();
 
-    private ServerRestarter serverRestarter;
-
     @Override
     public LanguageServerDescription startServer(Lookup lookup) {
 
@@ -66,7 +68,7 @@ public class LanguageServerImpl implements MultiMimeLanguageServerProvider {
             return null;
         }
 
-        this.serverRestarter = lookup.lookup(ServerRestarter.class);
+        ServerRestarter serverRestarter = lookup.lookup(ServerRestarter.class);
         if (serverRestarter == null) {
             LOG.log(Level.INFO, "Cannot restart LSP server because Project {0} has no SererRestarter", project.getProjectDirectory().toString());
             return null;
@@ -80,19 +82,12 @@ public class LanguageServerImpl implements MultiMimeLanguageServerProvider {
             return null;
         }
 
-        ClangdProcess clangd = ClangdProcess.getInstance();
-
-        if (clangd.getState() == LSPServerState.RUNNING) {
-            return clangd.getLanguageServerDescription();
-        } else {
-            try {
-                clangd.start(serverRestarter);
-            } catch (IOException ex) {
-                LOG.log(Level.SEVERE, "Failed to start clangd for project {0}", project.getProjectDirectory().toString());
-                return null;
-            }
+        try {
+            return ClangdProcess.getInstance().start(project, serverRestarter);
+        } catch (IOException ex) {
+            LOG.log(Level.SEVERE, "Failed to start clangd for project {0}", project.getProjectDirectory().toString());
+            return null;
         }
-        return clangd.getLanguageServerDescription();
     }
 
     private static final Set<String> MIME_TYPES = new HashSet<>(Arrays.asList(

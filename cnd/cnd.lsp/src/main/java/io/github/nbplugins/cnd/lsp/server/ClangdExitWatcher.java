@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * Watches a clangd process. It tells when the start has succeeded, that is the
  * process still runs after the start time, and whether its end is a failure: an
- * error exit before that, which nobody has asked for.
+ * error exit before that.
  */
 public final class ClangdExitWatcher extends Thread {
 
@@ -41,7 +41,6 @@ public final class ClangdExitWatcher extends Thread {
     private final Process process;
     private final Duration startTime;
     private final Listener listener;
-    private volatile boolean exitExpected;
 
     /**
      * @param process the process, which has just been started
@@ -55,11 +54,6 @@ public final class ClangdExitWatcher extends Thread {
         this.listener = listener;
     }
 
-    /** Tells that the process is going to be stopped on purpose. */
-    public void expectExit() {
-        exitExpected = true;
-    }
-
     @Override
     public void run() {
         try {
@@ -69,7 +63,7 @@ public final class ClangdExitWatcher extends Thread {
                 listener.running();
             }
             int exitCode = process.waitFor();
-            listener.exited(exitCode, early && exitCode != 0 && !exitExpected);
+            listener.exited(exitCode, early && exitCode != 0);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
