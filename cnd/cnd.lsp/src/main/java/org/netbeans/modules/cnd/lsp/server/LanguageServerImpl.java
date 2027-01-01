@@ -16,8 +16,12 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2027 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.lsp.server;
 
+import io.github.nbplugins.cnd.lsp.notification.ClangdNotification;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -89,6 +93,7 @@ public class LanguageServerImpl implements MultiMimeLanguageServerProvider {
                 clangd.start(serverRestarter);
             } catch (IOException ex) {
                 LOG.log(Level.SEVERE, "Failed to start clangd for project {0}", project.getProjectDirectory().toString());
+                ClangdNotification.show(ClangdOptions.load().getClangdExecutable());
                 return null;
             }
         }

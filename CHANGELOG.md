@@ -1,3 +1,6 @@
+- Added a notification shown when `clangd` is not found or cannot be run; a click on it opens the `clangd` settings.
+- Added the publication of the plugin to Maven Central.
+- Explained in the README why `clangd` is required and how to install it.
 - Restored the Call Graph window and "Show Call Graph" in the menu of the C/C++ editor; the calls are reported by clangd.
 - Restored the creation of projects from existing sources; code assistance takes include directories and macros from the build.
 - Added "Find Usages" and "Refactor" with renaming to the menu of the C/C++ editor.

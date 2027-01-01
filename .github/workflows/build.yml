@@ -146,7 +146,8 @@ jobs:
           fi
 
   # Runs after the GitHub release so that a Maven Central failure cannot block it.
-  # To publish again, re-run this job, or run the workflow manually on the release tag.
+  # To publish again, re-run this job only (re-running all jobs fails in calc_ver),
+  # or run the workflow manually on the release tag.
   central:
     needs: [calc_ver, build, release]
     if: needs.calc_ver.outputs.release_flag == 'ON' && github.repository == 'nbplugins/NetbeansPluginCnd'

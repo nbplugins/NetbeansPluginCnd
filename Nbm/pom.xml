@@ -133,6 +133,8 @@
               <doclint>none</doclint>
               <failOnError>false</failOnError>
               <quiet>true</quiet>
+              <!-- else a nested Maven build runs for each module of this project and fails -->
+              <detectOfflineLinks>false</detectOfflineLinks>
             </configuration>
             <executions>
               <execution>
@@ -164,6 +166,8 @@
             <configuration>
               <publishingServerId>central</publishingServerId>
               <autoPublish>true</autoPublish>
+              <!-- without it the job succeeds once the bundle is merely validated -->
+              <waitUntil>published</waitUntil>
             </configuration>
           </plugin>
           <!-- one sources jar with the sources of all modules -->

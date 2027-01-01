@@ -14,7 +14,7 @@ Remote development (`cnd.remote`, `cnd.remote.ui`, `cnd.remote.projectui`) was r
 
     mvn package                          # builds the plugin: Nbm/target/*.nbm
     mvn compile -pl cnd/cnd.utils -am    # one module and its in-reactor dependencies
-    mvn package -P release               # also a sources jar of all modules in Nbm/target
+    mvn package -P release               # also a sources jar of all modules and a javadoc jar in Nbm/target
 
 The dependencies and versions are checked with `maven-enforcer-plugin`, which is not bound to the build:
 
@@ -82,7 +82,7 @@ Modified or repackaged upstream files keep the ASF header and get `Modifications
 
 ## Changelog, commits and releases
 
-`CHANGELOG.md`: during development add bullets at the very top, newest first, without a heading. Each starts with a past-tense verb, describes the change as the user sees it and is committed together with that change. Every user-visible change needs one; refactorings, CI changes and fixes of unreleased features do not. A later change of an unreleased feature updates its bullet.
+`CHANGELOG.md`: during development add bullets at the very top, newest first, without a heading. Each starts with a past-tense verb, describes the change as the user sees it and is committed together with that change. Every user-visible change needs one, changes of the user documentation and of the publication in Maven Central included; refactorings, other CI changes and fixes of unreleased features do not. A later change of an unreleased feature updates its bullet.
 
 Commit subjects start with a past-tense verb too.
 
@@ -99,12 +99,13 @@ CI creates tags and releases only in `nbplugins/NetbeansPluginCnd`, on a push to
 
 - The release notes are the bullets under the new heading, up to the next one. Without a date the heading gets that of the release.
 - CI commits "Released MAJOR.MINOR.N" to the branch it releases from: pull it before further work.
-- The `central` job runs `mvn deploy -P release -pl Nbm` after the GitHub release, with the repository secrets `CENTRAL_TOKEN_USERNAME`, `CENTRAL_TOKEN_PASSWORD`, `MAVEN_GPG_KEY` and `MAVEN_GPG_PASSPHRASE`. To publish again, re-run the job, or run the workflow manually on the release tag. The published POM has no parent and no dependencies. Locally `-P release` signs from the `verify` phase on: use `package`, or `-Dgpg.skip`.
-- If publishing fails, the next run on that branch removes the draft release and its tag. The heading is already renamed by then, so request the release again.
+- The `central` job runs `mvn deploy -P release -pl Nbm` after the GitHub release, with the repository secrets `CENTRAL_TOKEN_USERNAME`, `CENTRAL_TOKEN_PASSWORD`, `MAVEN_GPG_KEY` and `MAVEN_GPG_PASSPHRASE`. To publish again, re-run only the failed jobs (not all jobs: `calc_ver` then fails), or run the workflow manually on the release tag. The published POM has no parent and no dependencies. Locally `-P release` signs from the `verify` phase on: use `package`, or `-Dgpg.skip`.
+- If publishing on GitHub fails, the next run on that branch removes the draft release and its tag. The heading is already renamed by then, so request the release again.
 
 ## Working rules
 
 - Commit, push and open a pull request only when asked, each of them separately: a request to commit is not a request to push.
+- After opening a pull request always request a review with a comment `@codex review`. After pushing fixes always reply to the Codex review findings, resolve their threads and request a new review.
 - The repository is public: no paths of a developer's machine, host names or other references to local resources in files or commit messages.
 - IDE files (`.classpath`, `.factorypath`, `.project`, `.settings/`) and generated files (such as an effective POM) are not committed.
 - No submodules. A module that is in the repository is a part of the build and of the plugin; remove one that nothing needs together with its sources.

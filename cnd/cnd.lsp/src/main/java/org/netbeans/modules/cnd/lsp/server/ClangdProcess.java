@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2027 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.lsp.server;
 
 import java.io.File;
@@ -117,7 +120,7 @@ public final class ClangdProcess {
         ClangdOptions options = ClangdOptions.load();
         if (options.isMisconfigured()) {
             fireStateChange(LSPServerState.MISCONFIGURED);
-            File clangd = options.getLogFile();
+            File clangd = options.getClangdExecutable();
             throw new IOException(String.format("Cannot execute clangd at path: %s", clangd == null ? "[NOT SET]" : clangd.getAbsolutePath()));
         } else {
             fireStateChange(LSPServerState.STOPPED);
