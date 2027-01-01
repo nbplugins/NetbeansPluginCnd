@@ -16,6 +16,7 @@
 package io.github.nbplugins.cnd.lsp.server;
 
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.time.Duration;
@@ -38,6 +39,8 @@ class DrainingProcessTest {
         private final InputStream answers = new ByteArrayInputStream(new byte[] {42});
         private final boolean endsWithItsInput;
         private volatile boolean killed;
+        /** Whether a blocked write keeps the input from being closed. */
+        private volatile boolean stopsReading;
 
         FakeServer(boolean endsWithItsInput) {
             this.endsWithItsInput = endsWithItsInput;
@@ -51,7 +54,14 @@ class DrainingProcessTest {
                 }
 
                 @Override
-                public void close() {
+                public void close() throws IOException {
+                    if (stopsReading) {
+                        try {
+                            ended.await();
+                        } catch (InterruptedException e) {
+                            throw new IOException(e);
+                        }
+                    }
                     inputClosed.countDown();
                     if (endsWithItsInput) {
                         ended.countDown();
@@ -109,10 +119,22 @@ class DrainingProcessTest {
 
         process.destroy();
 
-        assertEquals(0, server.inputClosed.getCount());
+        server.inputClosed.await();
         assertEquals(42, process.getInputStream().read());
         process.waitFor();
         assertTrue(!server.killed);
+    }
+
+    @Test
+    void destroyDoesNotWaitForAServerWhichStopsReading() throws Exception {
+        FakeServer server = new FakeServer(false);
+        server.stopsReading = true;
+        Process process = new DrainingProcess(server, Duration.ofMillis(10));
+
+        process.destroy();
+        process.waitFor();
+
+        assertTrue(server.killed);
     }
 
     @Test

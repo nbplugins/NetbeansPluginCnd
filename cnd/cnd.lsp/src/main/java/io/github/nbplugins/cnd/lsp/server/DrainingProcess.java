@@ -52,14 +52,23 @@ final class DrainingProcess extends Process {
             return;
         }
         destroyed = true;
+        start(this::killIfItStays, "clangd killer"); // NOI18N
+        // closing waits for a write which the server does not read, maybe for ever
+        start(this::closeInput, "clangd input closer"); // NOI18N
+    }
+
+    private static void start(Runnable task, String name) {
+        Thread thread = new Thread(task, name);
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    private void closeInput() {
         try {
             process.getOutputStream().close();
         } catch (IOException e) {
             LOG.log(Level.FINE, "Cannot close the input of the server", e);
         }
-        Thread killer = new Thread(this::killIfItStays, "clangd killer"); // NOI18N
-        killer.setDaemon(true);
-        killer.start();
     }
 
     private void killIfItStays() {
