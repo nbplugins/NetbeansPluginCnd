@@ -68,6 +68,7 @@
         <gson.version>2.13.2</gson.version>
         <guava.version>33.4.6-jre</guava.version>
         <jcodings.version>1.0.63</jcodings.version>
+        <junit.version>5.11.4</junit.version>
         <lsp4j.version>0.24.0</lsp4j.version>
         <maven.antrun.plugin.version>3.1.0</maven.antrun.plugin.version>
         <maven.clean.plugin.version>3.2.0</maven.clean.plugin.version>
@@ -119,6 +120,11 @@
                 <groupId>org.jruby.jcodings</groupId>
                 <artifactId>jcodings</artifactId>
                 <version>${jcodings.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter</artifactId>
+                <version>${junit.version}</version>
             </dependency>
 
             <dependency>

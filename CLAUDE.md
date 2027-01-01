@@ -21,7 +21,7 @@ The dependencies and versions are checked with `maven-enforcer-plugin`, which is
     mvn package org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce \
         -Denforcer.rules=banDuplicatePomDependencyVersions,dependencyConvergence,requireUpperBoundDeps,requirePluginVersions
 
-There are no tests and no lint configuration. Upstream tests (`cnd/<module>/test`) have not been ported.
+Unit tests (JUnit 5) are in `src/test/java` of a module; `mvn package` runs them. They are added lazily: a change or a fix of a class brings the tests for it. There is no lint configuration. Upstream tests (`cnd/<module>/test`) have not been ported.
 
 ## Architecture
 
@@ -74,7 +74,7 @@ The `cnd.highlight` and `cnd.modelutil` sources are in the history of the origin
 - New classes go to `io.github.nbplugins.cnd.<module code>` plus a functional subpackage. The code is the directory name without `cnd.` (`cnd.debugger.gdb2` → `...cnd.debugger.gdb2`, `Nbm` → `...cnd.nbm`, the module `cnd` → `...cnd.core`).
 - Upstream classes without substantial changes stay in `org.netbeans.*`. A substantially changed class moves to the new package and names the original in its comment: `Based on {@code org.netbeans.modules.cnd.<...>.Foo} (apache/netbeans, branch cnd).` Update references in `layer.xml`, manifests and `META-INF/services`. Build-only edits (imports, annotations, replaced API calls) are not substantial.
 - The Maven coordinates of a module are `io.github.nbplugins:netbeans-plugin-cnd-<code>`, with hyphens for the dots of the code (`netbeans-plugin-cnd-api-remote`, `netbeans-plugin-cnd-dlight-remote` for `dlight.remote`); its `<name>` starts with `NetBeans Plugin C/C++ `.
-- A test mirrors the package of its class: `Foo` → `FooTest`.
+- Tests mirror the tested classes: a test is in the package of its class and is named after it (`a.b.Foo` → `a.b.FooTest`).
 
 ## Copyright headers
 
@@ -99,7 +99,7 @@ CI creates tags and releases only in `nbplugins/NetbeansPluginCnd`, on a push to
 
 - The release notes are the bullets under the new heading, up to the next one. Without a date the heading gets that of the release.
 - CI commits "Released MAJOR.MINOR.N" to the branch it releases from: pull it before further work.
-- The `central` job runs `mvn deploy -P release -pl Nbm` after the GitHub release, with the repository secrets `CENTRAL_TOKEN_USERNAME`, `CENTRAL_TOKEN_PASSWORD`, `MAVEN_GPG_KEY` and `MAVEN_GPG_PASSPHRASE`. To publish again, re-run only the failed jobs (not all jobs: `calc_ver` then fails), or run the workflow manually on the release tag. The published POM has no parent and no dependencies. Locally `-P release` signs from the `verify` phase on: use `package`, or `-Dgpg.skip`.
+- The `central` job runs `mvn deploy -P release -pl Nbm` after the GitHub release, with the repository secrets `CENTRAL_TOKEN_USERNAME`, `CENTRAL_TOKEN_PASSWORD`, `MAVEN_GPG_KEY` and `MAVEN_GPG_PASSPHRASE`. To publish again, re-run only the failed jobs (not all jobs: `calc_ver` then fails), or run the workflow manually on the release tag. The job waits up to 30 minutes for the publication; before a re-run check the deployment at central.sonatype.com, as a version which is still being published must not be uploaded again. The published POM has no parent and no dependencies. Locally `-P release` signs from the `verify` phase on: use `package`, or `-Dgpg.skip`.
 - If publishing on GitHub fails, the next run on that branch removes the draft release and its tag. The heading is already renamed by then, so request the release again.
 
 ## Working rules

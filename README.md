@@ -30,7 +30,7 @@ Remote development is not supported.
 - A compiler, `make` and `gdb` for building and debugging.
 - `meson` for Meson projects.
 
-The plugin cannot parse code by itself, so it requires [clangd](https://clangd.llvm.org/) for code assistance: completion, error marks, navigation, semantic highlighting, finding usages, renaming and the call graph. The plugin finds `clangd` on the `PATH`. If it is not there, set the path to the executable (on Windows usually `C:\Program Files\LLVM\bin\clangd.exe`) in **Tools → Options → C/C++ → LSP Server**. If `clangd` cannot be run, the plugin shows a notification which opens these settings. The plugin writes `compile_commands.json` to the project directory, replacing an existing one.
+The plugin cannot parse code by itself, so it requires [clangd](https://clangd.llvm.org/) for code assistance: completion, error marks, navigation, semantic highlighting, finding usages, renaming and the call graph. The plugin finds `clangd` on the `PATH`. If it is not there, set the path to the executable (on Windows usually `C:\Program Files\LLVM\bin\clangd.exe`) in **Tools → Options → C/C++ → LSP Server**. If `clangd` is not found, cannot be started or stops at once, the plugin shows a notification which opens these settings. The plugin writes `compile_commands.json` to the project directory, replacing an existing one.
 
 To install `clangd`:
 
