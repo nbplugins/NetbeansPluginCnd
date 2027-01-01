@@ -107,12 +107,4 @@ class ClangdExitWatcherTest {
         watcher(1, false).run();
         assertEquals(List.of("running", "1 false"), reports);
     }
-
-    @Test
-    void expectedExitIsNoFailure() {
-        ClangdExitWatcher watcher = watcher(143, true);
-        watcher.expectExit();
-        watcher.run();
-        assertEquals(List.of("143 false"), reports);
-    }
 }

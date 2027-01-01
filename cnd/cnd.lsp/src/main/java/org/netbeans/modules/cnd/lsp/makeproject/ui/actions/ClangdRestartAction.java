@@ -16,9 +16,12 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2027 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.lsp.makeproject.ui.actions;
 
-import org.netbeans.modules.cnd.lsp.server.ClangdProcess;
+import io.github.nbplugins.cnd.lsp.server.ClangdProcess;
 import org.netbeans.modules.cnd.lsp.server.LSPServerState;
 import org.openide.nodes.Node;
 import org.openide.util.HelpCtx;

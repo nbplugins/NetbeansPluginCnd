@@ -47,7 +47,10 @@ public final class ClangdNotification {
     private String shown;
     private Runnable dismiss;
 
-    ClangdNotification(Function<String, Runnable> presenter) {
+    /**
+     * @param presenter shows a message and returns what removes it
+     */
+    public ClangdNotification(Function<String, Runnable> presenter) {
         this.presenter = presenter;
     }
 

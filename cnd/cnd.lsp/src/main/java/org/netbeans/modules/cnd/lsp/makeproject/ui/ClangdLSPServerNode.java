@@ -16,8 +16,12 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2027 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.lsp.makeproject.ui;
 
+import io.github.nbplugins.cnd.lsp.server.ClangdProcess;
 import java.awt.Image;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -27,7 +31,6 @@ import javax.swing.SwingUtilities;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.cnd.lsp.makeproject.ui.actions.ClangdConfigureAction;
 import org.netbeans.modules.cnd.lsp.makeproject.ui.actions.ClangdRestartAction;
-import org.netbeans.modules.cnd.lsp.server.ClangdProcess;
 import org.netbeans.modules.cnd.lsp.server.LSPServerState;
 import org.netbeans.modules.cnd.lsp.server.LSPServerSupport;
 import org.openide.nodes.AbstractNode;
