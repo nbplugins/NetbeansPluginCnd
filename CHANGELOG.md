@@ -1,3 +1,4 @@
+# 0.1
 - Added the publication of the plugin to Maven Central.
 - Explained in the README why `clangd` is required and how to install it.
 - Restored the Call Graph window and "Show Call Graph" in the menu of the C/C++ editor; the calls are reported by clangd.
