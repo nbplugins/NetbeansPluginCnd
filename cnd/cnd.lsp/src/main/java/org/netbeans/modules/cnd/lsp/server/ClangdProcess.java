@@ -136,13 +136,24 @@ public final class ClangdProcess {
     }
 
     private void watch(Process started) {
-        this.processWatcher = new ClangdExitWatcher(started, START_TIME, (exitCode, failed) -> {
-            LOG.log(Level.INFO, "clangd process exited with code {0}", exitCode);
-            // an older process must not change the state of its successor
-            if (started == this.process) {
-                fireStateChange(failed ? LSPServerState.ERROR : LSPServerState.STOPPED);
-                if (failed) {
-                    ClangdNotification.getInstance().exited(exitCode);
+        this.processWatcher = new ClangdExitWatcher(started, START_TIME, new ClangdExitWatcher.Listener() {
+            @Override
+            public void running() {
+                // a message about an earlier failure is out of date
+                if (started == process) {
+                    ClangdNotification.getInstance().reset();
+                }
+            }
+
+            @Override
+            public void exited(int exitCode, boolean failed) {
+                LOG.log(Level.INFO, "clangd process exited with code {0}", exitCode);
+                // an older process must not change the state of its successor
+                if (started == process) {
+                    fireStateChange(failed ? LSPServerState.ERROR : LSPServerState.STOPPED);
+                    if (failed) {
+                        ClangdNotification.getInstance().exited(exitCode);
+                    }
                 }
             }
         });

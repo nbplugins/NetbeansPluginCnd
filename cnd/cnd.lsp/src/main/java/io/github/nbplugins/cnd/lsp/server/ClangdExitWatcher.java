@@ -16,15 +16,20 @@
 package io.github.nbplugins.cnd.lsp.server;
 
 import java.time.Duration;
+import java.util.concurrent.TimeUnit;
 
 /**
- * Waits for the end of a clangd process and tells whether it is a failure: an
- * error exit soon after the start, which nobody has asked for.
+ * Watches a clangd process. It tells when the start has succeeded, that is the
+ * process still runs after the start time, and whether its end is a failure: an
+ * error exit before that, which nobody has asked for.
  */
 public final class ClangdExitWatcher extends Thread {
 
-    /** Receives the end of the watched process. */
+    /** Receives what happens to the watched process. */
     public interface Listener {
+
+        /** The process still runs after the start time. */
+        void running();
 
         /**
          * @param exitCode the exit code of the process
@@ -36,13 +41,12 @@ public final class ClangdExitWatcher extends Thread {
     private final Process process;
     private final Duration startTime;
     private final Listener listener;
-    private final long started = System.nanoTime();
     private volatile boolean exitExpected;
 
     /**
      * @param process the process, which has just been started
-     * @param startTime how long after the start an error exit is a failure
-     * @param listener is called from this thread when the process ends
+     * @param startTime how long the process has to run for a successful start
+     * @param listener is called from this thread
      */
     public ClangdExitWatcher(Process process, Duration startTime, Listener listener) {
         super("clangd process watcher"); // NOI18N
@@ -60,8 +64,11 @@ public final class ClangdExitWatcher extends Thread {
     public void run() {
         try {
             // returns at once if the process has ended already
+            boolean early = process.waitFor(startTime.toNanos(), TimeUnit.NANOSECONDS);
+            if (!early) {
+                listener.running();
+            }
             int exitCode = process.waitFor();
-            boolean early = System.nanoTime() - started < startTime.toNanos();
             listener.exited(exitCode, early && exitCode != 0 && !exitExpected);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

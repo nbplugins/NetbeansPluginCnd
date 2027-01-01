@@ -20,19 +20,27 @@ import java.io.OutputStream;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class ClangdExitWatcherTest {
 
-    /** A process which has ended before anybody looked at it. */
-    private static final class EndedProcess extends Process {
+    /** A process which ends either before or after the start time. */
+    private static final class FakeProcess extends Process {
 
         private final int exitCode;
+        private final boolean early;
 
-        EndedProcess(int exitCode) {
+        FakeProcess(int exitCode, boolean early) {
             this.exitCode = exitCode;
+            this.early = early;
+        }
+
+        @Override
+        public boolean waitFor(long timeout, TimeUnit unit) {
+            return early;
         }
 
         @Override
@@ -67,32 +75,42 @@ class ClangdExitWatcherTest {
 
     private final List<String> reports = new ArrayList<>();
 
-    private ClangdExitWatcher watcher(int exitCode, Duration startTime) {
-        return new ClangdExitWatcher(new EndedProcess(exitCode), startTime,
-                (code, failed) -> reports.add(code + " " + failed));
+    private ClangdExitWatcher watcher(int exitCode, boolean early) {
+        return new ClangdExitWatcher(new FakeProcess(exitCode, early), Duration.ofSeconds(1),
+                new ClangdExitWatcher.Listener() {
+            @Override
+            public void running() {
+                reports.add("running");
+            }
+
+            @Override
+            public void exited(int code, boolean failed) {
+                reports.add(code + " " + failed);
+            }
+        });
     }
 
     @Test
     void earlyErrorExitIsAFailure() {
-        watcher(127, Duration.ofMinutes(1)).run();
+        watcher(127, true).run();
         assertEquals(List.of("127 true"), reports);
     }
 
     @Test
-    void normalExitIsNoFailure() {
-        watcher(0, Duration.ofMinutes(1)).run();
+    void earlyNormalExitIsNoFailure() {
+        watcher(0, true).run();
         assertEquals(List.of("0 false"), reports);
     }
 
     @Test
-    void lateErrorExitIsNoFailure() {
-        watcher(1, Duration.ZERO).run();
-        assertEquals(List.of("1 false"), reports);
+    void afterTheStartTimeTheStartHasSucceededAndAnExitIsNoFailure() {
+        watcher(1, false).run();
+        assertEquals(List.of("running", "1 false"), reports);
     }
 
     @Test
     void expectedExitIsNoFailure() {
-        ClangdExitWatcher watcher = watcher(143, Duration.ofMinutes(1));
+        ClangdExitWatcher watcher = watcher(143, true);
         watcher.expectExit();
         watcher.run();
         assertEquals(List.of("143 false"), reports);
