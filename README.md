@@ -1,5 +1,9 @@
 # C/C++ plugin for Apache NetBeans
 
+![Build](https://github.com/nbplugins/NetbeansPluginCnd/actions/workflows/build.yml/badge.svg)
+[![Release](https://img.shields.io/github/v/release/nbplugins/NetbeansPluginCnd)](https://github.com/nbplugins/NetbeansPluginCnd/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/nbplugins/NetbeansPluginCnd/total)](https://github.com/nbplugins/NetbeansPluginCnd/releases)
+
 C/C++ support for current Apache NetBeans releases: a port of the CND modules from the [`cnd` branch of apache/netbeans](https://github.com/apache/netbeans/tree/cnd). The port is incomplete.
 
 ## History
