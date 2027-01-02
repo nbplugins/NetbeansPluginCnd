@@ -404,7 +404,7 @@ public class BuildActionsPanel extends javax.swing.JPanel implements HelpCtx.Pro
     private void buildCommandWorkingDirBrowseButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buildCommandWorkingDirBrowseButtonActionPerformed
         String seed;
         if (!buildCommandWorkingDirTextField.getText().isEmpty()) {
-            seed = buildCommandWorkingDirTextField.getText();
+            seed = NewProjectWizardUtils.resolveFolder(buildCommandWorkingDirTextField.getText(), controller.getWizardDescriptor());
 //        } else if (makefileNameTextField.getText().length() > 0) {
 //            seed = makefileNameTextField.getText();
         } else if (FileChooser.getCurrentChooserFile() != null) {

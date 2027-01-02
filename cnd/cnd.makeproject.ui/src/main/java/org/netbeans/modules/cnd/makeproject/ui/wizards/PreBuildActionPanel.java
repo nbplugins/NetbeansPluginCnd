@@ -534,7 +534,7 @@ public class PreBuildActionPanel extends javax.swing.JPanel implements HelpCtx.P
     }//GEN-LAST:event_predefinedCommandRadioButtonActionPerformed
 
     private void runInFolderBrowseButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_runInFolderBrowseButtonActionPerformed
-        String seed = configureRunFolderTextField.getText();
+        String seed = NewProjectWizardUtils.resolveFolder(configureRunFolderTextField.getText(), controller.getWizardDescriptor());
         if (seed.isEmpty()) {
             String root = WizardConstants.PROPERTY_SIMPLE_MODE_FOLDER.get(controller.getWizardDescriptor());
             if (root != null && !root.isEmpty()) {

@@ -18,6 +18,8 @@ package org.netbeans.modules.cnd.makeproject.ui.wizards;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
+import org.netbeans.modules.cnd.makeproject.api.ui.wizard.WizardConstants;
+import org.openide.WizardDescriptor;
 
 class NewProjectWizardUtilsTest {
 
@@ -28,9 +30,24 @@ class NewProjectWizardUtilsTest {
     }
 
     @Test
-    void absoluteAndEmptyFoldersAreKept() {
+    void absoluteFolderIsKept() {
         assertEquals("/tmp/build", NewProjectWizardUtils.resolveFolder("/tmp/build", "/src/app"));
-        assertEquals("", NewProjectWizardUtils.resolveFolder("", "/src/app"));
+    }
+
+    @Test
+    void emptyFolderIsTheSourceRoot() {
+        assertEquals("/src/app", NewProjectWizardUtils.resolveFolder("", "/src/app"));
+    }
+
+    @Test
+    void folderIsKeptWithoutSourceRoot() {
         assertEquals("build", NewProjectWizardUtils.resolveFolder("build", (String) null));
+    }
+
+    @Test
+    void sourceRootIsTheFolderOfTheWizard() {
+        WizardDescriptor wizard = new WizardDescriptor(new WizardDescriptor.Panel[0]);
+        WizardConstants.PROPERTY_SIMPLE_MODE_FOLDER.put(wizard, "/src/app");
+        assertEquals("/src/app/build", NewProjectWizardUtils.resolveFolder("build", wizard));
     }
 }

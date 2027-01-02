@@ -52,15 +52,21 @@ public class NewProjectWizardUtils {
 
     /**
      * Resolves a folder typed in the wizard against the source root: the folder
-     * of a new project is not the current directory of the IDE.
+     * of a new project is not the current directory of the IDE. An empty folder
+     * is the source root.
      */
     static String resolveFolder(String folder, WizardDescriptor wizardDescriptor) {
         return resolveFolder(folder, WizardConstants.PROPERTY_SIMPLE_MODE_FOLDER.get(wizardDescriptor));
     }
 
     static String resolveFolder(String folder, String root) {
-        if (folder == null || folder.isEmpty() || root == null || root.isEmpty()
-                || CndPathUtilities.isPathAbsolute(folder)) {
+        if (root == null || root.isEmpty()) {
+            return folder;
+        }
+        if (folder == null || folder.isEmpty()) {
+            return root;
+        }
+        if (CndPathUtilities.isPathAbsolute(folder)) {
             return folder;
         }
         return CndFileUtils.normalizeAbsolutePath(root + '/' + folder);
