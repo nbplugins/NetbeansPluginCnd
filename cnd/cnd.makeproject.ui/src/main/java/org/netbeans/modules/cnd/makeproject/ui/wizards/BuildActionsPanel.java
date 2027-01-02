@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2027 nbplugins contributors
+ */
 
 package org.netbeans.modules.cnd.makeproject.ui.wizards;
 
@@ -174,7 +177,8 @@ public class BuildActionsPanel extends javax.swing.JPanel implements HelpCtx.Pro
     }
     
     void store(WizardDescriptor wizardDescriptor) {
-        WizardConstants.PROPERTY_WORKING_DIR.put(wizardDescriptor, buildCommandWorkingDirTextField.getText()); 
+        WizardConstants.PROPERTY_WORKING_DIR.put(wizardDescriptor,
+                NewProjectWizardUtils.resolveFolder(buildCommandWorkingDirTextField.getText(), wizardDescriptor));
         WizardConstants.PROPERTY_BUILD_COMMAND.put(wizardDescriptor, buildCommandTextField.getText()); 
         WizardConstants.PROPERTY_CLEAN_COMMAND.put(wizardDescriptor, cleanCommandTextField.getText()); 
         WizardConstants.PROPERTY_BUILD_RESULT.put(wizardDescriptor, "");
@@ -190,8 +194,9 @@ public class BuildActionsPanel extends javax.swing.JPanel implements HelpCtx.Pro
             //return false;
         }
         if (buildCommandWorkingDirTextField.getText().length() > 0) {
-            if (!CndPathUtilities.isPathAbsolute(buildCommandWorkingDirTextField.getText()) 
-                    || !NewProjectWizardUtils.fileExists(buildCommandWorkingDirTextField.getText(), controller.getWizardDescriptor())) {
+            String workingDir = NewProjectWizardUtils.resolveFolder(buildCommandWorkingDirTextField.getText(), settings);
+            if (!CndPathUtilities.isPathAbsolute(workingDir)
+                    || !NewProjectWizardUtils.fileExists(workingDir, controller.getWizardDescriptor())) {
                 String msg = NbBundle.getMessage(BuildActionsPanel.class, "WORKINGDIRDOESNOTEXIST"); // NOI18N
                 controller.getWizardDescriptor().putProperty(WizardDescriptor.PROP_ERROR_MESSAGE, msg);
                 //return false;

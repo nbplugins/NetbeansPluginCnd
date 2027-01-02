@@ -17,7 +17,7 @@
  * under the License.
  */
 /*
- * Modifications Copyright 2026 nbplugins contributors
+ * Modifications Copyright 2026-2027 nbplugins contributors
  */
 
 package org.netbeans.modules.cnd.makeproject.ui.wizards;
@@ -31,6 +31,7 @@ import org.netbeans.modules.cnd.api.remote.RemoteFileUtil;
 import org.netbeans.modules.cnd.api.remote.RemoteProject;
 import org.netbeans.modules.cnd.api.remote.ServerList;
 import io.github.nbplugins.cnd.utils.ui.chooser.LocalFileChooserUtil;
+import org.netbeans.modules.cnd.utils.CndPathUtilities;
 import org.netbeans.modules.cnd.utils.CndUtils;
 import org.netbeans.modules.cnd.utils.cache.CndFileUtils;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
@@ -47,6 +48,22 @@ public class NewProjectWizardUtils {
 
     public static boolean isFullRemote(WizardDescriptor wizardDescriptor) {
         return WizardConstants.PROPERTY_REMOTE_FILE_SYSTEM_ENV.get(wizardDescriptor) != null;
+    }
+
+    /**
+     * Resolves a folder typed in the wizard against the source root: the folder
+     * of a new project is not the current directory of the IDE.
+     */
+    static String resolveFolder(String folder, WizardDescriptor wizardDescriptor) {
+        return resolveFolder(folder, WizardConstants.PROPERTY_SIMPLE_MODE_FOLDER.get(wizardDescriptor));
+    }
+
+    static String resolveFolder(String folder, String root) {
+        if (folder == null || folder.isEmpty() || root == null || root.isEmpty()
+                || CndPathUtilities.isPathAbsolute(folder)) {
+            return folder;
+        }
+        return CndFileUtils.normalizeAbsolutePath(root + '/' + folder);
     }
 
     public static FileSystem getFileSystem(WizardDescriptor wizardDescriptor) {
