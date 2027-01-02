@@ -1,3 +1,4 @@
+- Added badges of the build, the latest release and the downloads to the README.
 # 0.1.19 (2027-01-01)
 - Added the publication of the plugin to Maven Central.
 - Explained in the README why `clangd` is required and how to install it.
