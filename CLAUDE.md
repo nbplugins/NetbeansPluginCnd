@@ -82,9 +82,7 @@ Modified or repackaged upstream files keep the ASF header and get `Modifications
 
 ## Changelog, commits and releases
 
-`CHANGELOG.md`: during development add bullets at the very top, newest first, without a heading. Each starts with a past-tense verb, describes the change as the user sees it and is committed together with that change. Every user-visible change needs one, changes of the user documentation and of the publication in Maven Central included; refactorings, other CI changes and fixes of unreleased features do not. A later change of an unreleased feature updates its bullet.
-
-Commit subjects start with a past-tense verb too.
+`CHANGELOG.md`: during development add bullets at the very top, newest first, without a heading. Each starts with a past-tense verb, describes the change as the user sees it and is committed together with that change. Every user-visible change needs one, changes of the user documentation and of the publication in Maven Central included; refactorings, other CI changes and fixes of unreleased features do not. A later change of an unreleased feature updates its bullet. A bullet is one short sentence: it is also a commit subject. Details go to the commit body.
 
 Releases are published on GitHub and in Maven Central (only the NBM, as `io.github.nbplugins:netbeans-plugin-cnd-nbm`), from [nbplugins/NetbeansPluginCnd](https://github.com/nbplugins/NetbeansPluginCnd) (`.github/workflows/build.yml`, `build-scripts/autotag.sh`); the scheme is that of [NetbeansPluginKotlin](https://github.com/nbplugins/NetbeansPluginKotlin).
 
@@ -101,6 +99,18 @@ CI creates tags and releases only in `nbplugins/NetbeansPluginCnd`, on a push to
 - CI commits "Released MAJOR.MINOR.N" to the branch it releases from: pull it before further work.
 - The `central` job runs `mvn deploy -P release -pl Nbm` after the GitHub release, with the repository secrets `CENTRAL_TOKEN_USERNAME`, `CENTRAL_TOKEN_PASSWORD`, `MAVEN_GPG_KEY` and `MAVEN_GPG_PASSPHRASE`. To publish again, re-run only the failed jobs (not all jobs: `calc_ver` then fails), or run the workflow manually on the release tag. The job waits up to 30 minutes for the publication; before a re-run check the deployment at central.sonatype.com, as a version which is still being published must not be uploaded again. The published POM has no parent and no dependencies. Locally `-P release` signs from the `verify` phase on: use `package`, or `-Dgpg.skip`.
 - If publishing on GitHub fails, the next run on that branch removes the draft release and its tag. The heading is already renamed by then, so request the release again.
+
+## Commit messages and pull requests
+
+Pull requests are merged only by squash: the title and the description of a pull request become the message of the commit in `main` (GitHub adds `(#N)` to the subject).
+
+- Commit subjects and pull request titles start with a past-tense verb.
+- If a change adds a `CHANGELOG.md` bullet, the subject of the first commit of the branch is that bullet verbatim, without `- `. With several new bullets it is the main one, and the body repeats the others verbatim. Without a new bullet the subject describes the change.
+- The body of the first commit says what was wrong or missing and what was changed, so that it is understandable without the pull request. It does not list files or repeat the diff.
+- The title and the description of a pull request are the subject and the body of its first commit verbatim, not a "Summary/Test plan" template. Write them without hard wraps inside a paragraph.
+- What was checked and what was not goes into a comment of the pull request, not into its description.
+- The body of a commit, and so the description of a pull request, ends with a `Co-Authored-By` line for every model that took part, one line per model. It names the model and its version, not the tool: `Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>`, not `Claude Code`. Nothing follows these lines, a "Generated with" line included. A later commit of another model adds its line to the description too.
+- Later commits (review findings, fixes) have their own past-tense subjects. They are lost in the squash, so a change of the behaviour or of a bullet updates the title and the description before the merge.
 
 ## Working rules
 
