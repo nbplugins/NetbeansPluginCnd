@@ -1,3 +1,4 @@
+# 0.1
 - Fixed the first build of a project from existing sources failing with a relative build folder.
 - Made the builds of new projects from existing sources run in parallel.
 - Removed -gdwarf-2 from the default compiler flags of configured projects.
