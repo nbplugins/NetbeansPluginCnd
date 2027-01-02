@@ -16,9 +16,13 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2027 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.makeproject.ui.wizards;
 
 import org.netbeans.modules.cnd.makeproject.api.ui.wizard.WizardConstants;
+import io.github.nbplugins.cnd.makeproject.ui.wizards.ScriptSearch;
 import java.awt.event.ItemEvent;
 import java.util.ArrayList;
 import java.util.List;
@@ -683,6 +687,10 @@ public class PreBuildActionPanel extends javax.swing.JPanel implements HelpCtx.P
                             // look at source root
                             FileObject root = NewProjectWizardUtils.getFileObject(WizardConstants.PROPERTY_SIMPLE_MODE_FOLDER.get(controller.getWizardDescriptor()), controller.getWizardDescriptor());
                             otherArtifact = item.provider.findScriptInFolder(root, ee, cs);
+                            if (otherArtifact == null) {
+                                // a script which cannot be processed: validate() below tells why
+                                otherArtifact = ScriptSearch.find(item.provider, folder, root);
+                            }
                             if (otherArtifact == null) {
                                 String msg = NbBundle.getMessage(BuildActionsPanel.class, "NOTFOUNDCONFIGUREFILE", item.provider.getDisplayName(), cs == null? "" : cs.getName()); // NOI18N
                                 controller.getWizardDescriptor().putProperty(WizardDescriptor.PROP_ERROR_MESSAGE, msg);
