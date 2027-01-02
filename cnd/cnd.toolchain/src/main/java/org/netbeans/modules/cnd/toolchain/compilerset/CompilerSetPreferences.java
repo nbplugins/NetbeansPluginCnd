@@ -16,9 +16,13 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2027 nbplugins contributors
+ */
 
 package org.netbeans.modules.cnd.toolchain.compilerset;
 
+import io.github.nbplugins.cnd.toolchain.detection.MissingTools;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,6 +37,10 @@ import org.netbeans.modules.cnd.spi.toolchain.CompilerProvider;
 import org.netbeans.modules.cnd.api.toolchain.CompilerSet;
 import org.netbeans.modules.cnd.api.toolchain.PlatformTypes;
 import org.netbeans.modules.cnd.api.toolchain.PredefinedToolKind;
+import org.netbeans.modules.cnd.api.toolchain.ToolKind;
+import org.netbeans.modules.cnd.api.toolchain.ToolchainManager.ToolDescriptor;
+import org.netbeans.modules.cnd.api.toolchain.ToolchainManager.ToolchainDescriptor;
+import org.netbeans.modules.cnd.utils.CndPathUtilities;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironmentFactory;
 import org.openide.util.Exceptions;
@@ -236,6 +244,17 @@ public final class CompilerSetPreferences {
                 int toolKind = getPreferences().getInt(CSM + executionEnvironmentKey + TOOL_KIND + setCount + '.' + toolCount, -1);
                 String toolPath = getPreferences().get(CSM + executionEnvironmentKey + TOOL_PATH + setCount + '.' + toolCount, null);
                 String toolFlavorName = getPreferences().get(CSM + executionEnvironmentKey + TOOL_FLAVOR + setCount + '.' + toolCount, null);
+                ToolKind kind = PredefinedToolKind.getTool(toolKind);
+                if (MissingTools.isToSearchAgain(env.isLocal(), kind, toolPath)) {
+                    ToolchainDescriptor descriptor = cs.getCompilerFlavor().getToolchainDescriptor();
+                    ToolDescriptor searched = kind == PredefinedToolKind.CMakeTool ? descriptor.getCMake() : descriptor.getQMake();
+                    toolPath = searched == null ? null : MissingTools.findInFolder(cs.getDirectory(), searched.getNames());
+                    if (toolPath == null) {
+                        // the constructor of the manager searches for a tool which is not in the collection
+                        continue;
+                    }
+                    toolName = CndPathUtilities.getBaseName(toolPath);
+                }
                 CompilerFlavor toolFlavor = null;
                 if (toolFlavorName != null) {
                     toolFlavor = CompilerFlavorImpl.toFlavor(toolFlavorName, pform);

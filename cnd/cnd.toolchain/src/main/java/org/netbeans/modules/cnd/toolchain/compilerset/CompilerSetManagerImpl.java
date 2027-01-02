@@ -16,9 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-/*
- * Modifications Copyright 2027 nbplugins contributors
- */
 package org.netbeans.modules.cnd.toolchain.compilerset;
 
 import java.io.File;
@@ -1103,24 +1100,11 @@ public final class CompilerSetManagerImpl extends CompilerSetManager {
         if (cs.findTool(PredefinedToolKind.DebuggerTool) == null) {
             autoComplete(env, cs, sets, cs.getCompilerFlavor().getToolchainDescriptor().getDebugger(), PredefinedToolKind.DebuggerTool);
         }
-        forgetMissingTool(env, cs, PredefinedToolKind.QMakeTool);
         if (cs.findTool(PredefinedToolKind.QMakeTool) == null) {
             autoComplete(env, cs, sets, cs.getCompilerFlavor().getToolchainDescriptor().getQMake(), PredefinedToolKind.QMakeTool);
         }
-        forgetMissingTool(env, cs, PredefinedToolKind.CMakeTool);
         if (cs.findTool(PredefinedToolKind.CMakeTool) == null) {
             autoComplete(env, cs, sets, cs.getCompilerFlavor().getToolchainDescriptor().getCMake(), PredefinedToolKind.CMakeTool);
-        }
-    }
-
-    /**
-     * Removes a local tool which was saved without a path, so that it is searched for again:
-     * it may have been installed since then.
-     */
-    private static void forgetMissingTool(ExecutionEnvironment env, CompilerSetImpl cs, ToolKind kind) {
-        Tool tool = cs.findTool(kind);
-        if (tool != null && env.isLocal() && tool.getPath().isEmpty()) {
-            cs.removeTool(tool);
         }
     }
 
