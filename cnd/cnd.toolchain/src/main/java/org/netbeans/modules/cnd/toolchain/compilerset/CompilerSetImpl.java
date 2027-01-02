@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2027 nbplugins contributors
+ */
 
 package org.netbeans.modules.cnd.toolchain.compilerset;
 
@@ -371,6 +374,12 @@ public final class CompilerSetImpl extends CompilerSet {
     /*package-local*/ void addTool(Tool tool) {
         tools.add(tool);
         APIAccessor.get().setCompilerSet(tool, this);
+    }
+
+    /*package-local*/ void removeTool(Tool tool) {
+        synchronized (tools) {
+            tools.remove(tool);
+        }
     }
 
     /*package-local*/ Tool addNewTool(ExecutionEnvironment env, String name, String path, ToolKind kind, CompilerFlavor aFlavor) {

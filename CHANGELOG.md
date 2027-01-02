@@ -1,3 +1,5 @@
+- Fixed the CMake and QMake tools installed after the first IDE start not being found.
+- Fixed the New Project wizard reporting a missing CMake or QMake as a missing script.
 - Added badges of the build, the latest release and the downloads to the README.
 # 0.1.19 (2027-01-01)
 - Added the publication of the plugin to Maven Central.
