@@ -194,7 +194,8 @@ public class PreBuildActionPanel extends javax.swing.JPanel implements HelpCtx.P
     
     void store(WizardDescriptor wizardDescriptor) {
         WizardConstants.PROPERTY_RUN_CONFIGURE.put(wizardDescriptor, runConfigureCheckBox.isSelected());
-        WizardConstants.PROPERTY_CONFIGURE_RUN_FOLDER.put(wizardDescriptor, configureRunFolderTextField.getText());
+        String runFolder = NewProjectWizardUtils.resolveFolder(configureRunFolderTextField.getText(), wizardDescriptor);
+        WizardConstants.PROPERTY_CONFIGURE_RUN_FOLDER.put(wizardDescriptor, runFolder);
         if (customCommandRadioButton.isSelected()) {
             WizardConstants.PROPERTY_CONFIGURE_COMMAND.put(wizardDescriptor, customCommandTextField.getText());
             WizardConstants.PROPERTY_CONFIGURE_SCRIPT_PATH.put(wizardDescriptor, null);
@@ -207,7 +208,7 @@ public class PreBuildActionPanel extends javax.swing.JPanel implements HelpCtx.P
                 if (configureScript != null) {
                     String arguments = configureArgumentsTextField.getText();
                     WizardConstants.PROPERTY_CONFIGURE_COMMAND.put(wizardDescriptor,
-                            configureScript.getCommandLine(arguments, configureRunFolderTextField.getText()));
+                            configureScript.getCommandLine(arguments, runFolder));
                 }
             }
             WizardConstants.PROPERTY_CONFIGURE_SCRIPT_PATH.put(wizardDescriptor, configureNameTextField.getText());
@@ -533,7 +534,7 @@ public class PreBuildActionPanel extends javax.swing.JPanel implements HelpCtx.P
     }//GEN-LAST:event_predefinedCommandRadioButtonActionPerformed
 
     private void runInFolderBrowseButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_runInFolderBrowseButtonActionPerformed
-        String seed = configureRunFolderTextField.getText();
+        String seed = NewProjectWizardUtils.resolveFolder(configureRunFolderTextField.getText(), controller.getWizardDescriptor());
         if (seed.isEmpty()) {
             String root = WizardConstants.PROPERTY_SIMPLE_MODE_FOLDER.get(controller.getWizardDescriptor());
             if (root != null && !root.isEmpty()) {
@@ -681,7 +682,8 @@ public class PreBuildActionPanel extends javax.swing.JPanel implements HelpCtx.P
                 if (predefinedCommandRadioButton.isSelected()) {
                     if ("provider".equals(changedField)) { // NOI18N
                         ScriptTypeItem item = (ScriptTypeItem) scriptTypeComboBox.getSelectedItem();
-                        FileObject folder = NewProjectWizardUtils.getFileObject(configureRunFolderTextField.getText(), controller.getWizardDescriptor());
+                        FileObject folder = NewProjectWizardUtils.getFileObject(NewProjectWizardUtils.resolveFolder(
+                                configureRunFolderTextField.getText(), controller.getWizardDescriptor()), controller.getWizardDescriptor());
                         PreBuildArtifact otherArtifact = item.provider.findScriptInFolder(folder, ee, cs);
                         if (otherArtifact == null) {
                             // look at source root
@@ -746,7 +748,8 @@ public class PreBuildActionPanel extends javax.swing.JPanel implements HelpCtx.P
                         "provider".equals(changedField)) { //NOI18N
                         String commandLine = configureScript.getCommandLine(
                                 newConfigureArgumentsTextField == null ? configureArgumentsTextField.getText() : newConfigureArgumentsTextField,
-                                newConfigureRunFolderTextField == null ? configureRunFolderTextField.getText() : newConfigureRunFolderTextField);
+                                NewProjectWizardUtils.resolveFolder(newConfigureRunFolderTextField == null
+                                        ? configureRunFolderTextField.getText() : newConfigureRunFolderTextField, controller.getWizardDescriptor()));
                         newCommandText = PreBuildSupport.expandMacros(commandLine, cs, null);
                     }
                 } else if (customCommandRadioButton.isSelected()) {

@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2027 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.makeproject.ui.wizards;
 
 import javax.swing.filechooser.FileFilter;
@@ -91,6 +94,21 @@ public class MakeScriptSupport implements BuildFileProvider {
         return NbBundle.getMessage(SelectModePanel.class, "SelectModeSimpleInstructionExtraText_Make"); // NOI18N
     }
 
+    /** The build command of a makefile, with a job per processor. */
+    static String buildCommandLine(String name, String arguments, int processors) {
+        String res = MakeArtifact.MAKE_MACRO;
+        if (processors > 1) {
+            res += " -j" + processors; // NOI18N
+        }
+        if (name != null) {
+            res += " -f " + name; // NOI18N
+        }
+        if (arguments != null && !arguments.isEmpty()) {
+            res += " " + arguments; // NOI18N
+        }
+        return res;
+    }
+
     private static final class MakeScriptArtifact implements BuildFile {
         private final String script;
         
@@ -120,17 +138,8 @@ public class MakeScriptSupport implements BuildFileProvider {
 
         @Override
         public String getBuildCommandLine(String arguments, String workingDir) {
-            String res;
-            String name = CndPathUtilities.getBaseName(script);
-            if (name == null) {
-                res = MakeArtifact.MAKE_MACRO;
-            } else {
-                res = MakeArtifact.MAKE_MACRO+" -f "+name; // NOI18N
-            }
-            if (arguments != null && !arguments.isEmpty()) {
-                res+=" "+arguments; // NOI18N
-            }
-            return res;
+            return buildCommandLine(CndPathUtilities.getBaseName(script), arguments,
+                    Runtime.getRuntime().availableProcessors());
         }
 
         @Override

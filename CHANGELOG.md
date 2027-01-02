@@ -1,3 +1,6 @@
+- Fixed the first build of a project from existing sources failing with a relative build folder.
+- Made the builds of new projects from existing sources run in parallel.
+- Removed -gdwarf-2 from the default compiler flags of configured projects.
 - Fixed the CMake and QMake tools installed after the first IDE start not being found.
 - Fixed the New Project wizard reporting a missing CMake or QMake as a missing script.
 - Added badges of the build, the latest release and the downloads to the README.

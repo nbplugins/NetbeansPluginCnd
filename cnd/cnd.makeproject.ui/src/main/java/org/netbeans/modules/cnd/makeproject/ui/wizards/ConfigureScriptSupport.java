@@ -16,6 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+/*
+ * Modifications Copyright 2027 nbplugins contributors
+ */
 package org.netbeans.modules.cnd.makeproject.ui.wizards;
 
 import javax.swing.filechooser.FileFilter;
@@ -43,7 +46,7 @@ import org.openide.util.lookup.ServiceProvider;
  */
 @ServiceProvider(service = PreBuildArtifactProvider.class, position = 1000)
 public final class ConfigureScriptSupport implements PreBuildArtifactProvider {
-    private static final String PREDEFINED_FLAGS_GNU = "\"-g3 -gdwarf-2\""; // NOI18N
+    private static final String PREDEFINED_FLAGS_GNU = "-g3"; // NOI18N
     private static final String PREDEFINED_FLAGS_SUN = "-g"; // NOI18N
     private static final String pattern[] = new String[]{"configure"}; // NOI18N
 
