@@ -112,10 +112,19 @@ Pull requests are merged only by squash: the title and the description of a pull
 - The body of a commit, and so the description of a pull request, ends with a `Co-Authored-By` line for every model that took part, one line per model. It names the model and its version, not the tool: `Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>`, not `Claude Code`. Nothing follows these lines, a "Generated with" line included. A later commit of another model adds its line to the description too.
 - Later commits (review findings, fixes) have their own past-tense subjects. They are lost in the squash, so a change of the behaviour or of a bullet updates the title and the description before the merge.
 
+## Workflow
+
+A change goes through these steps in this order. Commit, push and the pull request are done only as far as the task asks for them (see Working rules).
+
+1. Create a branch for the pull request from the up-to-date `main` of `nbplugins/NetbeansPluginCnd` (the `main` of a fork may be behind).
+2. Make the change with its tests and `CHANGELOG.md` bullet, build, run the enforcer if dependencies changed, check in a running IDE, and commit.
+3. Review cycle with Claude Opus 5.6 (a subagent that gets the diff against `main`): fix the findings, commit and review again, until there are none left to fix.
+4. Push and open the pull request; put what was checked and what was not into a comment.
+5. Codex review cycle: request a review with a comment `@codex review`. After pushing fixes reply to the findings, resolve their threads and request a new review, until there are no new findings.
+
 ## Working rules
 
 - Commit, push and open a pull request only when asked, each of them separately: a request to commit is not a request to push.
-- After opening a pull request always request a review with a comment `@codex review`. After pushing fixes always reply to the Codex review findings, resolve their threads and request a new review.
 - The repository is public: no paths of a developer's machine, host names or other references to local resources in files or commit messages.
 - IDE files (`.classpath`, `.factorypath`, `.project`, `.settings/`) and generated files (such as an effective POM) are not committed.
 - No submodules. A module that is in the repository is a part of the build and of the plugin; remove one that nothing needs together with its sources.
